@@ -1,0 +1,780 @@
+% Friday report on Schur dephasing and canonical rates.
+% Build from this meeting folder:
+%   pdflatex -synctex=1 -interaction=nonstopmode -halt-on-error friday_beamer.tex
+%   bibtex friday_beamer
+%   pdflatex -synctex=1 -interaction=nonstopmode -halt-on-error friday_beamer.tex
+%   pdflatex -synctex=1 -interaction=nonstopmode -halt-on-error friday_beamer.tex
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\graphicspath{{./}{../../}{../../Figures/}}
+\usepackage{amsmath,amssymb,mathtools,booktabs,array}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[numbers,sort&compress]{natbib}
+\renewcommand{\bibsection}{}
+\providecommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}
+
+\definecolor{ink}{RGB}{25,43,60}
+\definecolor{accent}{RGB}{0,110,125}
+\definecolor{muted}{RGB}{95,110,125}
+\definecolor{brick}{RGB}{185,55,45}
+\setbeamercolor{normal text}{fg=ink,bg=white}
+\setbeamercolor{structure}{fg=accent}
+\setbeamercolor{frametitle}{fg=accent}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{bibliography item}[text]
+\setbeamertemplate{footline}[frame number]
+\setbeamersize{text margin left=8mm,text margin right=8mm}
+\setbeamertemplate{itemize item}{\small$\bullet$}
+
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\ZZ}{\mathrm{ZZ}}
+\newcommand{\dmat}{\mathsf d}
+\newcommand{\Heff}{H_{\mathrm{eff}}}
+
+
+\title{Two edge spins with Ising coupling to an XXZ bulk}
+\subtitle{Schur dephasing and canonical rates}
+\author{Spin transport project}
+\date{27 November 2026}
+
+\begin{document}
+
+\begin{frame}[plain]
+\titlepage
+\end{frame}
+
+\begin{frame}{Model and initial conditions}
+\small
+Two spin-$\tfrac12$ probes $A,B$ sit at opposite ends of an open $N$-spin XXZ chain $E$,
+in the order $A,1,\ldots,N,B$. The Hilbert space is
+$\mathcal H_{AB}\otimes\mathcal H_E=(\mathbb C^2)^{\otimes 2}\otimes(\mathbb C^2)^{\otimes N}$.
+Take $S_j^\alpha=\sigma_j^\alpha/2$ and $\hbar=1$.
+\begin{align*}
+H_E &= J\sum_{j=1}^{N-1}
+  \bigl(S_j^xS_{j+1}^x+S_j^yS_{j+1}^y+\Delta S_j^zS_{j+1}^z\bigr)
+  +H_{\mathrm{bnd}},\\
+H^{(\ZZ)} &= I_{AB}\otimes H_E+g_A S_A^zS_1^z+g_B S_N^zS_B^z .
+\end{align*}
+$H_{\mathrm{bnd}}$ denotes optional bulk boundary fields. The probes interact with the chain through the Ising couplings.
+\medskip
+
+\textbf{Initial state.} $\rho_{ABE}(0)=\rho_{AB}(0)\otimes\omega_E$, with arbitrary probe state $\rho_{AB}(0)$ and arbitrary pure or mixed bulk state $\omega_E$.
+The reduced state is $\rho_{AB}(t)=\Tr_E[U_t\rho_{ABE}(0)U_t^\dagger]$, with $U_t=e^{-itH^{(\ZZ)}}$.
+\medskip
+
+\textbf{Conditional evolution.} Both probe $z$ projections are conserved.
+For $a=a_Aa_B\in\{00,01,10,11\}$, define $s_i^a=(-1)^{a_i}/2$ for $i=A,B$.
+\[
+H_a=H_E+g_A s_A^aS_1^z+g_B s_B^aS_N^z,\qquad
+U_t=\sum_a\ket a\bra a\otimes U_a(t),\qquad U_a(t)=e^{-itH_a}.
+\]
+\end{frame}
+
+
+\begin{frame}{From the dynamical map to Schur dephasing}
+\small
+For the fixed initial bulk state $\omega_E$, the reduced dynamical map sends
+$\rho_{AB}(0)$ to $\rho_{AB}(t)=\Lambda_t[\rho_{AB}(0)]$. For any probe operator $X$,
+\[
+\Lambda_t(X)=\Tr_E\!\left[U_t(X\otimes\omega_E)U_t^\dagger\right].
+\]
+Write $X=\sum_{a,b}X_{ab}\ket a\bra b$ in the probe $z$ basis and insert
+$U_t=\sum_a\ket a\bra a\otimes U_a(t)$ from slide 2. Each matrix unit evolves as
+\[
+\begin{aligned}
+U_t\bigl(\ket a\bra b\otimes\omega_E\bigr)U_t^\dagger
+ &= \ket a\bra b\otimes U_a(t)\omega_E  U_b^\dagger(t),\\
+\Lambda_t(\ket a\bra b)
+ &= \underbrace{\Tr_E[\omega_E U_b^\dagger(t)U_a(t)]}_{\Gamma_{ab}(t)}
+    \ket a\bra b .
+\end{aligned}
+\]
+By linearity, the map multiplies each entry of $X$ by the corresponding conditional bulk overlap:
+\[
+\boxed{\Lambda_t(X)=\Gamma(t)\circ X,\qquad [\Lambda_t(X)]_{ab}=\Gamma_{ab}(t)X_{ab}.}
+\]
+\end{frame}
+
+\begin{frame}{The exact Schur dephasing channel}
+\small
+Use the edge basis $(00,01,10,11)$, with $\ket0=\ket\uparrow$ and $\ket1=\ket\downarrow$.
+For the product preparation $\rho_{ABE}(0)=\rho_{AB}(0)\otimes\omega_E$,
+let $U_a(t)$ be the bulk unitary conditioned on edge configuration $a$.
+\[
+\boxed{\Lambda_t(X)=\Gamma(t)\circ X,\qquad
+ [\rho_{AB}(t)]_{ab}=\Gamma_{ab}(t)[\rho_{AB}(0)]_{ab},\qquad
+ \Gamma_{ab}(t)=\Tr_E[\omega_E U_b^\dagger(t)U_a(t)].}
+\]
+Let $c_1,\ldots,c_6$ denote the six upper-triangular entries in lexicographic order, with $c_i=c_i(t)$.
+\[
+\Gamma(t)=
+\begin{pmatrix}
+1 & c_1 & c_2 & c_3\\
+c_1^* & 1 & c_4 & c_5\\
+c_2^* & c_4^* & 1 & c_6\\
+c_3^* & c_5^* & c_6^* & 1
+\end{pmatrix},
+\qquad
+\Lambda_t(\ket{++}\bra{++})=\tfrac14\Gamma(t).
+\]
+For $a=b$, unitarity gives $U_a^\dagger(t)U_a(t)=I_E$, so
+$\Gamma_{aa}(t)=\Tr_E(\omega_E)=1$. Hence every population stays fixed,
+$[\rho_{AB}(t)]_{aa}=[\rho_{AB}(0)]_{aa}$.
+The bound $\lvert\Gamma_{ab}\rvert\le1$ limits each coherence magnitude to its initial value.
+\end{frame}
+
+\begin{frame}{The canonical master equation}
+\small
+For the two-edge state $\rho=\rho_{AB}$, the target time-local equation in canonical form is \cite{Hall2014}
+\[
+\boxed{\dot\rho=-i[\Heff(t),\rho]
++\sum_{k=1}^{15}\gamma_k(t)
+\left(L_k(t)\rho L_k^\dagger(t)-\tfrac12\{L_k^\dagger(t)L_k(t),\rho\}\right).}
+\]
+\begin{itemize}
+\item $\Heff(t)$ acts on the two probes and generates the coherent part of their reduced evolution. It is Hermitian and chosen traceless.
+\item The $L_k(t)$ are traceless and Hilbert--Schmidt orthonormal,
+      $\Tr(L_j^\dagger L_k)=\delta_{jk}$. The $\gamma_k(t)$ are real.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Why the Schur Hamiltonian and jumps share a basis}
+\begin{columns}[c,onlytextwidth]
+\column{.54\textwidth}
+\footnotesize
+\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}
+The generator commutes with every diagonal phase rotation. This symmetry
+forces $\Heff$ to be diagonal and puts each transition $\ket a\bra b$ ($a\ne b$)
+in its own dissipative sector. Each such transition would transfer population
+from $b$ to $a$. Since the Schur channel fixes every population, its coefficient is zero.
+
+\smallskip
+The Hamiltonian and the remaining jumps therefore lie in the traceless diagonal space:
+\[
+F_1=\tfrac12\sigma_A^z\otimes I,\quad
+F_2=\tfrac12 I\otimes\sigma_B^z,\quad
+F_3=\tfrac12\sigma_A^z\otimes\sigma_B^z.
+\]
+\[
+\boxed{\begin{aligned}
+\Heff(t)&=\Omega_A F_1+\Omega_B F_2+J_{zz}F_3=\sum_a h_a\ket a\bra a,\\
+L_k(t)&=\sum_{\mu=1}^3 V_{\mu k}(t)F_\mu,\qquad k=1,2,3
+          \;\text{(active).}
+\end{aligned}}
+\]
+$\Omega_A,\Omega_B$ are local $z$ fields and $J_{zz}$ is the bulk-mediated Ising term.
+The columns of $V$ are the eigenvectors of the $3\times3$ dissipator matrix.
+
+\column{.445\textwidth}
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm]
+  % --- Panel 1: 15x15 Kossakowski block decomposition ---
+  \node[anchor=west,font=\scriptsize\bfseries,text=ink] at (0,64.2)
+    {1. Symmetry $U_\phi=\sum_a e^{i\phi_a}\ket a\bra a$};
+
+  % Full 15x15 matrix background (24.6 x 24.6 mm: 6.6mm for 3x3 + 12*1.5mm for 1x1)
+  \fill[ink!4] (1,36.2) rectangle (25.6,60.8);
+
+  % Active 3x3 diagonal block
+  \fill[accent!20] (1,54.2) rectangle (7.6,60.8);
+  \draw[accent!45,line width=0.25pt]
+    (3.2,54.2) -- (3.2,60.8) (5.4,54.2) -- (5.4,60.8)
+    (1,56.4) -- (7.6,56.4) (1,58.6) -- (7.6,58.6);
+  \draw[accent,line width=0.65pt] (1,54.2) rectangle (7.6,60.8);
+  \node[font=\scriptsize\bfseries,text=accent,fill=accent!12,inner sep=0.6pt] at (4.3,57.5) {$\dmat$};
+
+  % 12 isolated 1x1 transition sectors |a><b| (a != b), killed
+  \foreach \i in {0,...,11} {
+    \pgfmathsetmacro{\xa}{7.6 + 1.5*\i}
+    \pgfmathsetmacro{\ya}{54.2 - 1.5*\i}
+    \fill[brick!15] (\xa,\ya-1.5) rectangle (\xa+1.5,\ya);
+    \draw[brick!75,line width=0.3pt] (\xa,\ya-1.5) rectangle (\xa+1.5,\ya);
+    \draw[brick,line width=0.4pt] (\xa+0.22,\ya-1.28) -- (\xa+1.28,\ya-0.22);
+  }
+
+  % Zero off-block markers and outer frame
+  \node[font=\scriptsize,text=muted!80] at (18.2,55.2) {$0$};
+  \node[font=\scriptsize,text=muted!80] at (7.0,42.5) {$0$};
+  \draw[ink!65,line width=0.45pt] (1,36.2) rectangle (25.6,60.8);
+  \node[font=\tiny,text=muted] at (13.3,34.0) {$15\times 15$ operator sectors};
+
+  % Swatch legend for Panel 1
+  \fill[accent!20] (27.4,56.6) rectangle (29.8,59.0);
+  \draw[accent,line width=0.55pt] (27.4,56.6) rectangle (29.8,59.0);
+  \node[anchor=west,align=left,font=\scriptsize,inner sep=0pt] at (30.8,57.1)
+    {\textcolor{accent}{\textbf{Phase $1$ ($a=b$):}}\\[-1pt]
+     $\{F_1,F_2,F_3\}$ ($\Heff,L_{1..3}$)};
+
+  \fill[ink!4] (27.4,47.4) rectangle (29.8,49.8);
+  \draw[ink!50,line width=0.35pt] (27.4,47.4) rectangle (29.8,49.8);
+  \node[font=\tiny,text=muted] at (28.6,48.6) {$0$};
+  \node[anchor=west,align=left,font=\scriptsize,text=muted,inner sep=0pt] at (30.8,48.0)
+    {\textbf{Off-block $=0$:}\\[-1pt]
+     distinct $e^{i(\phi_a-\phi_b)}$};
+
+  \fill[brick!15] (27.4,38.2) rectangle (29.8,40.6);
+  \draw[brick!75,line width=0.4pt] (27.4,38.2) rectangle (29.8,40.6);
+  \draw[brick,line width=0.45pt] (27.7,38.5) -- (29.5,40.3);
+  \node[anchor=west,align=left,font=\scriptsize,text=brick,inner sep=0pt] at (30.8,38.8)
+    {\textbf{12 sectors $\ket a\bra b$:}\\[-1pt]
+     $1\times 1$ each, $\gamma_{ab}=0$};
+
+  % Divider
+  \draw[ink!18,line width=0.4pt] (0,31.2) -- (62.2,31.2);
+
+  % --- Panel 2: 4-state population-transfer diagram ---
+  \node[anchor=west,font=\scriptsize\bfseries,text=ink] at (0,28.4)
+    {2. Fixed populations kill $\ket a\bra b$ ($a\ne b$)};
+
+  \tikzset{
+    pstate/.style={draw=accent,line width=0.6pt,fill=accent!10,rounded corners=1.1mm,
+                   minimum width=9.6mm,minimum height=5.0mm,inner sep=1pt,
+                   font=\scriptsize,text=ink},
+    tjump/.style={brick!80,densely dashed,line width=0.45pt,
+                  {Stealth[length=1.3mm,width=1.0mm]}-{Stealth[length=1.3mm,width=1.0mm]}},
+    xkill/.style={font=\scriptsize\bfseries,text=brick,fill=white,inner sep=0.35pt}
+  }
+
+  \node[pstate] (s00) at (6.2,20.4) {$\ket{00}$};
+  \node[pstate] (s01) at (25.0,20.4) {$\ket{01}$};
+  \node[pstate] (s10) at (6.2,5.4)  {$\ket{10}$};
+  \node[pstate] (s11) at (25.0,5.4)  {$\ket{11}$};
+
+  % All 6 bidirectional pairs = 12 off-diagonal jumps |a><b|
+  \draw[tjump] (s00) -- (s01) node[midway,xkill] {$\times$};
+  \draw[tjump] (s10) -- (s11) node[midway,xkill] {$\times$};
+  \draw[tjump] (s00) -- (s10) node[midway,xkill] {$\times$};
+  \draw[tjump] (s01) -- (s11) node[midway,xkill] {$\times$};
+  \draw[tjump] (s00.south east) -- (s11.north west);
+  \draw[tjump] (s10.north east) -- (s01.south west);
+  \node[xkill] at (15.6,12.9) {$\times$};
+
+  % Right-side explanation for Panel 2
+  \node[anchor=west,align=left,font=\scriptsize,text=ink,inner sep=0pt] at (32.5,18.8)
+    {\textcolor{brick}{\textbf{Jump $\ket a\bra b$:}}\\[-1pt]
+     transfers $\rho_{bb}\!\to\!\rho_{aa}$,\\[-1pt]
+     $\dot\rho_{aa}\!=\!0 \Rightarrow \textcolor{brick}{\mathbf{\gamma_{ab}=0}}$};
+
+  \node[anchor=west,align=left,font=\scriptsize,text=ink,inner sep=0pt] at (32.5,6.8)
+    {\textcolor{accent}{\textbf{Diagonal $\Heff,L_k$:}}\\[-1pt]
+     fix every $\rho_{aa}(t)$,\\[-1pt]
+     evolve $\rho_{ab}(t)$ ($a\ne b$)};
+\end{tikzpicture}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Explicit form of \texorpdfstring{$\Omega_A,\Omega_B,J_{zz}$ and $V_{\mu k}$}{Omega\_A, Omega\_B, J\_zz and V\_muk}}
+\footnotesize
+For $a<b$, write $\eta_{ab}(t)=\dot\Gamma_{ab}(t)/\Gamma_{ab}(t)=-\kappa_{ab}(t)+i\omega_{ab}(t)$ ($\eta_{ba}=\eta_{ab}^*$, $\eta_{aa}=0$), with $\kappa_{ab}=-\tfrac{d}{dt}\ln\lvert\Gamma_{ab}\rvert$ and $\omega_{ab}=\operatorname{Im}(\dot\Gamma_{ab}/\Gamma_{ab})$.
+\begin{columns}[T,onlytextwidth]
+\column{.51\textwidth}
+\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
+\textbf{Hamiltonian coefficients} ($\Heff=\Omega_A F_1+\Omega_B F_2+J_{zz}F_3$):
+\[
+\boxed{\begin{aligned}
+\Omega_A(t)&=-\tfrac14(\omega_{00,10}+\omega_{01,11}+\omega_{00,11}+\omega_{01,10}),\\
+\Omega_B(t)&=-\tfrac14(\omega_{00,01}+\omega_{10,11}+\omega_{00,11}-\omega_{01,10}),\\
+J_{zz}(t)&=-\tfrac14(\omega_{00,01}-\omega_{10,11}+\omega_{00,10}-\omega_{01,11}).
+\end{aligned}}
+\]
+\textbf{Dissipator} $\dmat=S+iA$ ($S^{\mathsf T}=S$, $A^{\mathsf T}=-A$ real), $K_A=\kappa_{00,10}+\kappa_{01,11}$, $K_B=\kappa_{00,01}+\kappa_{10,11}$, $K_{AB}=\kappa_{00,11}+\kappa_{01,10}$:
+\[
+{\setlength{\jot}{1pt}\begin{aligned}
+S_{11,22}&=\tfrac12\bigl(K_{AB}\pm(K_A-K_B)\bigr),\\
+S_{33}&=\tfrac12(K_A+K_B-K_{AB}),\, S_{23}=\tfrac12(\kappa_{00,01}-\kappa_{10,11}),\\
+S_{12}&=\tfrac12(\kappa_{00,11}-\kappa_{01,10}),\, S_{13}=\tfrac12(\kappa_{00,10}-\kappa_{01,11}),\\
+A_{12}&=\tfrac12(-\omega_{00,01}+\omega_{10,11}+\omega_{00,10}-\omega_{01,11}),\\
+A_{13}&=\tfrac12(-\omega_{00,01}-\omega_{10,11}+\omega_{00,11}-\omega_{01,10}),\\
+A_{23}&=\tfrac12(-\omega_{00,10}-\omega_{01,11}+\omega_{00,11}+\omega_{01,10}).
+\end{aligned}}
+\]
+\column{.47\textwidth}
+\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
+\textbf{Jump basis $V_{\mu k}(t)$ (general $\omega_E$):} for simple $\tilde\gamma_k\in\spec(\dmat)$ ($\det(\dmat-\tilde\gamma I_3)=0$), $V_{\mu k}=c_{\mu k}/\|\mathbf c_k\|$ (unique up to $e^{i\phi_k}$) from $\operatorname{adj}(\dmat-\tilde\gamma_k I_3)$:
+\[
+\boxed{{\setlength{\arraycolsep}{3pt}\mathbf c_k(t)=\begin{pmatrix}
+\dmat_{12}\dmat_{23}-\dmat_{13}(\dmat_{22}-\tilde\gamma_k)\\
+\dmat_{13}\dmat_{21}-(\dmat_{11}-\tilde\gamma_k)\dmat_{23}\\
+(\dmat_{11}-\tilde\gamma_k)(\dmat_{22}-\tilde\gamma_k)-\lvert\dmat_{12}\rvert^2
+\end{pmatrix}.}}
+\]
+\textbf{Symmetric $g_A=g_B$ (helix, N\'eel):} $\Omega_B=-\Omega_A$, $\dmat_{11}=\dmat_{22}$, $A_{12}=0$, $\dmat_{23}=-\dmat_{13}$. With $\sqrt2\,\dmat_{13}=\lvert w\rvert e^{i\varphi}$ and $\vartheta=\operatorname{atan2}\!\bigl(\lvert w\rvert,\tfrac12(\kappa_{01,10}-S_{33})\bigr)$, $\tilde\gamma_+=\kappa_{00,11}$ decouples and (up to phases/sorting)
+\[
+{\setlength{\arraycolsep}{3pt}V_{\mathrm{sym}}(t)=\begin{pmatrix}
+\tfrac1{\sqrt2} & \tfrac1{\sqrt2}\cos\tfrac\vartheta2 & -\tfrac1{\sqrt2}e^{i\varphi}\sin\tfrac\vartheta2\\
+\tfrac1{\sqrt2} & -\tfrac1{\sqrt2}\cos\tfrac\vartheta2 & \tfrac1{\sqrt2}e^{i\varphi}\sin\tfrac\vartheta2\\
+0 & e^{-i\varphi}\sin\tfrac\vartheta2 & \cos\tfrac\vartheta2
+\end{pmatrix}.}
+\]
+\end{columns}
+\end{frame}
+
+\begin{frame}{Time-local generator of the Schur channel}
+\small
+At times when every $\Gamma_{ab}(t)\ne0$, the channel is invertible. The generator
+first applies $\Lambda_t^{-1}$ to recover the input and then applies $\dot\Lambda_t$:
+\[
+\bigl[\Lambda_t^{-1}(X)\bigr]_{ab}=\frac{X_{ab}}{\Gamma_{ab}(t)},
+\qquad [\dot\Lambda_t(Y)]_{ab}=\dot\Gamma_{ab}(t)Y_{ab}.
+\]
+\[
+\boxed{\mathcal L_t(X)=\dot\Lambda_t\bigl[\Lambda_t^{-1}(X)\bigr]
+ =\eta(t)\circ X,\qquad
+ \eta_{ab}(t)=\frac{\dot\Gamma_{ab}(t)}{\Gamma_{ab}(t)}.}
+\]
+Thus $\dot\rho_{ab}=\eta_{ab}\rho_{ab}$, with $\eta_{aa}=0$ and $\eta_{ba}=\eta_{ab}^*$.
+In the diagonal basis $\{F_\mu\}_{\mu=1}^3$ from slide~6, $F_\mu\ket a=G_{a\mu}\ket a$, where
+\[
+G=\tfrac12\begin{pmatrix}1&1&1\\1&-1&-1\\-1&1&-1\\-1&-1&1\end{pmatrix},
+\qquad
+\boxed{\dmat=G^{\mathsf T}\eta G,\qquad
+ h_a=-\tfrac14\sum_b\operatorname{Im}\eta_{ab}.}
+\]
+Here $\dmat$ is the Hermitian dissipator matrix and $h_a$ are the diagonal entries of $\Heff$.
+\end{frame}
+
+\begin{frame}{Schur master equation and the rates in the plot}
+\small
+Diagonalize $\dmat=V\diag(\tilde\gamma_1,\tilde\gamma_2,\tilde\gamma_3)V^\dagger$ with $V$ unitary.
+The full equation in the active sector is
+\[
+\boxed{\dot\rho=-i[\Heff,\rho]+\sum_{k=1}^3\tilde\gamma_k
+ \bigl(L_k\rho L_k^\dagger-\tfrac12\{L_k^\dagger L_k,\rho\}\bigr),
+ \qquad L_k=\sum_{\mu=1}^3 V_{\mu k}F_\mu.}
+\]
+The two local fields and the bulk-mediated Ising term are
+\[
+\Heff=\sum_a h_aP_a=\Omega_A F_1+\Omega_B F_2+J_{zz}F_3,
+\qquad (\Omega_A,\Omega_B,J_{zz})^{\mathsf T}=G^{\mathsf T}h .
+\]
+\textbf{Canonical rates plotted, in ascending order at each time}
+\[
+\boxed{(\gamma_1,\ldots,\gamma_{15})
+ =\operatorname{sort}\!\left(
+ \underbrace{\operatorname{spec}(G^{\mathsf T}\eta G)}_{\text{three eigenvalues}},
+ \underbrace{0,\ldots,0}_{\text{twelve structural zeros}}\right).}
+\]
+Eigenvalues are counted with multiplicity. Wherever $\Lambda_t$ is invertible,
+the time-local equation is valid for either sign of the rates.
+If $\gamma_1(t)<0$, the infinitesimal propagator from $t$ to $t+dt$ fails
+complete positivity. The map $\Lambda_t$ from the initial time is still CPTP.
+\end{frame}
+
+
+\begin{frame}{When do the two probes become entangled?}
+\small
+\begin{columns}[c]
+\column{.52\textwidth}\includegraphics[width=\linewidth]{Channel_CanonicalRates.png}
+\column{.46\textwidth}
+Last week the $N=10$ helix run showed a sharp canonical-rate excursion near $Jt=223$. Every conditional overlap was nonzero at the sampled times, so we could evaluate the time-local generator there.
+
+\medskip
+This week we followed the same trajectory in the bulk, in the Schur matrix, and in the master equation. Do the rate spikes coincide with the births and deaths of probe entanglement?
+\end{columns}
+\end{frame}
+
+\begin{frame}{Reproducing the archived run and changing the bulk preparation}
+\small
+We loaded the uploaded $N=10$ phantom ket and the archived settings.
+\textbf{Only the initial bulk ket varies.} Every run starts probes $A,B$ in
+$\ket{+}_A\ket{+}_B$ with the same $J=1$, $\Delta=1/2$, $g_A=g_B=0.1$,
+XXZ bonds, and transverse bulk boundary fields:
+\[
+H_{\rm bnd}=\tfrac J2 S_1^x+
+\tfrac J2[\cos(\pi/3) S_{10}^x+\sin(\pi/3) S_{10}^y].
+\]
+\begin{itemize}
+\item The reference is the family-1, positive-handed PMC helix with pitch $\pi/3$. We checked $H_E\ket{\psi_0}=(7/8)\ket{\psi_0}$ numerically.
+\item The three controls are one fixed random product of Bloch-sphere spinors (seed 271828), all spins up along $z$, and an alternating N\'eel state beginning with spin up.
+\end{itemize}
+We evaluated 50,001 times, $Jt=0,0.01,\ldots,500$.
+\end{frame}
+
+\begin{frame}{Following the four conditional bulk states}
+\small
+We diagonalized the four $H_a$ once and evolved each preparation as
+$\ket{\phi_a(t)}=e^{-itH_a}\ket{\psi_0}$. With $a=00,01,10,11$,
+\[
+\ket{\Psi(t)}=\tfrac12\sum_a\ket a\ket{\phi_a(t)},\qquad
+\rho_{AB}(t)=\tfrac14\Gamma(t),\qquad
+\Gamma_{ab}(t)=\langle\phi_b(t)|\phi_a(t)\rangle .
+\]
+To track memory of the preparation, we recorded the four return amplitudes
+$r_a(t)=\langle\psi_0|\phi_a(t)\rangle$. The bulk and full-system return probabilities are
+\[
+F_E(t)=\tfrac14\sum_a|r_a(t)|^2,\qquad
+F_{ABE}(t)=\left|\tfrac14\sum_a r_a(t)\right|^2.
+\]
+We also tracked the transverse spin pattern every $0.25/J$. With $S_j^+=S_j^x+iS_j^y$,
+$m_{\rm hel}(t)=-\tfrac{2}{N}\sum_j e^{-i(j-2)\pi/3}\langle S_j^+\rangle_t$
+equals one for the initial helix. Its phase measures the rotation of the projected pattern.
+\end{frame}
+
+\begin{frame}{Reading a birth or death from either reduced description}
+\small
+Let $\lambda(t)$ be the smallest eigenvalue of $\rho_{AB}^{T_B}(t)$. For two qubits the negativity is $\mathcal N(t)=\max(0,-\lambda(t))$. We located sign changes on the grid and refined each crossing by bisection with fresh bulk evolutions.
+\medskip
+
+For a simple eigenvalue with normalized eigenvector $w$, the two descriptions give additive contributions to its slope:
+\begin{align*}
+\dot\lambda &= \langle w|(\dot\Gamma/4)^{T_B}|w\rangle,
+&\dot\Gamma_{ab}&=\Gamma_{ab}\bigl(\operatorname{Re}\eta_{ab}+i\operatorname{Im}\eta_{ab}\bigr),\\
+\dot\lambda &= s_H+s_D,
+&s_H&=\langle w|(-i[H_{\rm eff},\rho])^{T_B}|w\rangle,\quad
+s_D=\langle w|\mathcal D_t(\rho)^{T_B}|w\rangle .
+\end{align*}
+The first line separates changes in overlap magnitude and phase, pair by pair. The second separates coherent and dissipative motion of the same state. At a crossing, a negative slope marks birth and a positive slope marks death.
+\end{frame}
+
+\begin{frame}{Only the helix produces detectable probe entanglement}
+\small
+\centering
+\begin{tabular}{lrrr}
+\toprule Bulk preparation & Peak negativity & Lowest rate ($J$) & $\min_{t,a<b}|\Gamma_{ab}|$\\
+\midrule
+Helix & 0.058688 & $-9.6870$ & 0.000107\\
+Fixed random product & $<10^{-14}$ & $-0.3516$ & 0.00503\\
+Polarized along $+z$ & $<10^{-14}$ & $-0.6006$ & 0.00705\\
+N\'eel along $z$ & $<10^{-14}$ & $-0.0437$ & 0.22376\\
+\bottomrule
+\end{tabular}
+\par\medskip\raggedright
+All four runs contain negative canonical rates. Only the helix crosses the entanglement threshold of $10^{-8}$ on the archived grid. A diagnostic ensemble of 20 Park--Miller random-product seeds likewise yields $0/20$ entangled runs ($\max\mathcal N = 2.57\times10^{-16}$).
+
+\medskip
+Across all runs, the largest entrywise difference between $\dot\Gamma/4$ and the reconstructed Hamiltonian plus dissipator was $1.3\times10^{-16}$.
+\end{frame}
+
+\begin{frame}{Entanglement, canonical rates and bulk memory across preparations}
+\centering\includegraphics[width=\linewidth,height=.85\textheight,keepaspectratio]{../../../bulk_state_comparison/four_preparations.pdf}
+\end{frame}
+
+\begin{frame}{Bulk helix state}
+\centering
+\includegraphics[width=\linewidth,height=.73\textheight,keepaspectratio]{../../../bulk_state_comparison/Helix_dynamics.pdf}
+
+\small\raggedright
+The bulk retains a finite projected helical order while its conditional branches
+separate. The deepest $01,10$ overlap minimum occurs near $Jt=222.60$.
+The partial-transpose eigenvalue first becomes negative at $Jt=278.6396$.
+\end{frame}
+
+\begin{frame}{Resolving the local spin pattern of the helix}
+\centering
+\includegraphics[width=\linewidth,height=.60\textheight,keepaspectratio]{../../../bulk_state_comparison/Helix_spin_components.pdf}
+
+\small\raggedright
+All panels show the bulk marginal, averaged over the four conditional branches.
+The longitudinal colour scale is expanded to $\pm0.031$, while the transverse
+scales span $\pm1$. Over $0\le Jt\le40$, $\max_{j,t}|2\langle S_j^z\rangle|=0.0300$.
+\[
+2\langle S_j^x(0)\rangle=-\cos[(j-2)\pi/3],\qquad
+2\langle S_j^y(0)\rangle=-\sin[(j-2)\pi/3].
+\]
+The transverse panels resolve the initial spatial winding and its subsequent evolution.
+\end{frame}
+
+\begin{frame}{Fixed random product state}
+\centering
+\includegraphics[width=\linewidth,height=.73\textheight,keepaspectratio]{../../../bulk_state_comparison/RandomProduct_dynamics.pdf}
+
+\small\raggedright
+The bulk return $F_E$ first drops below $0.1$ at $Jt=1.36$. The Schur overlaps
+continue to fluctuate, and $\gamma_1/J$ reaches $-0.352$ near $Jt=436$.
+The partial-transpose eigenvalue stays nonnegative within numerical precision.
+\end{frame}
+
+\begin{frame}{Bulk fully polarized along \texorpdfstring{$+z$}{+z}}
+\centering
+\includegraphics[width=\linewidth,height=.73\textheight,keepaspectratio]{../../../bulk_state_comparison/PolarizedZ_dynamics.pdf}
+
+\small\raggedright
+The transverse boundary fields tip the end spins and the magnetization
+changes at interior sites. The projected helical order reaches $0.415$ at $Jt=7.75$.
+Probe negativity stays below $10^{-14}$ on the grid.
+\end{frame}
+
+\begin{frame}{Bulk N\'eel state}
+\centering
+\includegraphics[width=\linewidth,height=.73\textheight,keepaspectratio]{../../../bulk_state_comparison/NeelZ_dynamics.pdf}
+
+\small\raggedright
+The staggered magnetization changes rapidly. $F_E$ first drops below $0.1$
+at $Jt=0.95$, while every conditional overlap stays above $0.223$ in magnitude
+throughout the sampled run. The smallest canonical rate reaches $-0.0437J$.
+\end{frame}
+
+\begin{frame}{Five crossings resolve the helix entanglement windows}
+\small
+Contributions to $d\lambda/d(Jt)$ at each crossing, in units of $10^{-3}$. Each pair of columns sums to the same slope.
+\begin{center}
+\begin{tabular}{rlrrrr}
+\toprule $Jt$ & Event & Magnitude & Phase & Hamiltonian & Dissipator\\\midrule
+278.6396 & Birth & $-2.129$ & $-1.351$ & $-0.076$ & $-3.403$\\
+344.7238 & Death & $1.996$ & $0.025$ & $-0.041$ & $2.061$\\
+477.3746 & Birth & $-0.185$ & $-0.279$ & $-0.010$ & $-0.455$\\
+490.7473 & Death & $1.106$ & $-0.284$ & $-0.167$ & $0.990$\\
+499.3189 & Birth & $-0.975$ & $-0.426$ & $-0.393$ & $-1.009$\\\bottomrule
+\end{tabular}
+\end{center}
+At the first birth the $00,11$ pair gives the largest individual contribution, and the dissipator supplies about $98\%$ of the downward slope. Negativity peaks at $Jt=298.23$. At the first death, changing overlap magnitudes account for nearly all the upward slope. The last window extends to the end of the run.
+\end{frame}
+
+\begin{frame}{The strongest rate spike precedes the first entangled window}
+\begin{columns}[c]
+\column{.56\textwidth}\centering\includegraphics[height=.80\textheight,width=\linewidth,keepaspectratio]{../../../bulk_state_comparison/helix_entanglement.pdf}
+\column{.42\textwidth}\small
+At $Jt=222.60$, $|\Gamma_{01,10}|=1.07\times10^{-4}$. This near-orthogonality amplifies $\dot\Gamma_{01,10}/\Gamma_{01,10}$.
+
+\medskip
+The smallest partial-transpose eigenvalue is still positive, $\lambda=0.04864$. The dotted line marks the spike. Shading marks the later entangled intervals.
+
+\medskip
+The first crossing occurs while the bulk return probability is $0.295$, and the first death occurs at $0.222$.
+\end{columns}
+\end{frame}
+
+\begin{frame}{Conditional eigenstate interference explains the recurring overlap dips}
+\begin{columns}[c]
+\column{.53\textwidth}\includegraphics[width=\linewidth]{../../../bulk_state_comparison/helix_branch_spectrum.pdf}
+\column{.45\textwidth}\small
+We projected the initial helix onto the eight most populated eigenstates of each of $H_{01}$ and $H_{10}$. They carry $98.4\%$ of its weight in each branch.
+
+\medskip
+Interference at the conditional energy differences reproduces $|\Gamma_{01,10}|$ with correlation $0.9991$ over the full grid. The omitted amplitudes matter at the deepest minimum (lower panel).
+
+\medskip
+The averaged helical order stays real to numerical precision on its sampled grid. The branch spectrum explains the recurring overlap dips without requiring rigid rotation of the entire helix.
+\end{columns}
+\end{frame}
+
+
+% --- Why only the helix entangles the edge probes ---
+
+\begin{frame}{Entanglement needs a non-local phase}
+\small
+\[
+\rho_{AB}(t)=\tfrac14\Gamma(t),\qquad \rho_{aa}(t)=\tfrac14,\qquad |\Gamma_{ab}(t)|\le 1.
+\]
+\[
+\rho_X=\tfrac14\begin{pmatrix}
+1 & 0 & 0 & \Gamma_{00,11}\\
+0 & 1 & \Gamma_{01,10} & 0\\
+0 & \Gamma_{01,10}^* & 1 & 0\\
+\Gamma_{00,11}^* & 0 & 0 & 1
+\end{pmatrix}
+\;\Longrightarrow\;
+\lambda_{\min}(\rho_X^{T_B})=\tfrac14\bigl(1-\max(|\Gamma_{00,11}|,|\Gamma_{01,10}|)\bigr)\ge 0.
+\]
+\[
+\Gamma_{ab}=e^{-i(\theta_a-\theta_b)}
+\;\Longrightarrow\;
+\rho_{AB}\simeq_{\mathrm{loc}}\mathrm{CZ}(\chi)\ket{++}\bra{++}\mathrm{CZ}^\dagger(\chi),\qquad
+C_{\mathrm{ideal}}(t)=\bigl|\sin\bigl(\tfrac12\chi(t)\bigr)\bigr|.
+\]
+\[
+\boxed{\begin{aligned}
+\chi(t)&=\arg\bigl[\Gamma_{00,01}(t)\Gamma_{10,11}^*(t)\bigr],\qquad
+\chi_{\mathrm{alt}}(t)=\arg\bigl[\Gamma_{00,10}(t)\Gamma_{01,11}^*(t)\bigr],\\
+-2J_{zz}(t)&=\tfrac12\bigl[\dot\chi(t)+\dot\chi_{\mathrm{alt}}(t)\bigr].
+\end{aligned}}
+\]
+\end{frame}
+
+\begin{frame}{Entangling phase and local coherence across preparations}
+\small
+\centering
+\includegraphics[width=\linewidth,height=.73\textheight,keepaspectratio]{why_helix/figures/fig_chi_coherence.pdf}
+
+\raggedright
+The helix reaches $\max|\chi|=2.467$~rad with $|\chi-\chi_{\mathrm{alt}}|<10^{-12}$ and peak concurrence $C=0.1177$ at $Jt=298.16$. All three controls lose local coherence ($\min\mathrm{coh}_A\in[0.039,0.284]$) without reviving correlated overlaps.
+\end{frame}
+
+\begin{frame}{Bulk-mediated ZZ coupling versus local dephasing}
+\small
+\centering
+{\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{lrrrrrr}
+\toprule
+Preparation & $\mathrm{PR}$ ($\mathrm{PR}_{\mathrm{eig}}$) & $\sigma_1$ & $\tau_{\mathrm{deph}}J$ & $\langle\omega\rangle/J$ ($10^{-3}$) & $w_+/w_-$ & $t_\chi J$\\
+\midrule
+Helix$^*$ & $8.00$ ($1.00$) & $0.1576$ & $126.9$ & $+2.183$ & $1.00/0.00$ & $179.9$\\
+Random product & $417.6$ ($254.9$) & $0.0853$ & $234.4$ & $-0.841$ & $0.36/0.64$ & $466.7$\\
+Polarized $+z$ & $86.9$ ($39.5$) & $0.1245$ & $160.7$ & $-0.380$ & $0.42/0.58$ & $1034.5$\\
+N\'eel $z$ & $48.2$ ($37.5$) & $0.0732$ & $273.2$ & $-0.772$ & $0.36/0.64$ & $508.7$\\
+\bottomrule
+\end{tabular}}
+\par\medskip\raggedright
+\textbf{Verdict.} Controls spread across $38$--$255$ eigenspaces with cancelling $\omega_n$ signs and $\tau_{\mathrm{deph}}\ll t_\chi$ (H2 supported). $^*$For the helix ($E=7/8$, mult.\ $8$, gap $1.99\times10^{-3}J$, dressed $\omega_{\mathrm{dr}}=-2.900\times10^{-3}J$, $t_{\chi,\mathrm{dr}}=135.4$), $P(S_1^z+S_N^z)P=0$ protects $\Gamma_{00,11}$ while $O(g)$ splitting in $01,10$ revives (H1 qualified).
+\end{frame}
+
+\begin{frame}{Eigenstate spectrum: who can entangle}
+\small
+\begin{columns}[c]
+\column{.49\textwidth}\centering
+\includegraphics[width=\linewidth,height=.70\textheight,keepaspectratio]{why_helix/figures/fig_eigenstate_scan.pdf}
+\column{.49\textwidth}\centering
+\includegraphics[width=\linewidth,height=.70\textheight,keepaspectratio]{why_helix/figures/fig_helix_perturbation.pdf}
+\end{columns}
+\par\smallskip\raggedright
+\textbf{Diagnostics.} $979/1024$ ($95.6\%$) of $H_E$ eigenstates entangle the probes ($\max\mathcal N=0.4907$). Leaving the $E=7/8$ eigenspace smoothly erases $\mathcal N(t)$, and removing $H_{\mathrm{bnd}}$ ($\mathrm{PR}=56.25$) gives $\max\mathcal N=1.35\times10^{-16}$.
+\end{frame}
+
+\begin{frame}{Light cone and correlations}
+\small
+\centering
+\includegraphics[width=\linewidth,height=.72\textheight,keepaspectratio]{why_helix/figures/fig_global.pdf}
+
+\raggedright
+Far-end response $|\mathrm{signal}_N|$ crosses $10^{-6}$ only at $Jt=5.87$ (helix) and $3.79$--$4.02$ (controls), confirming the Lieb--Robinson delay (H3). At $Jt\approx298$, helix $\mathcal N_{A|E}$ dips to $0.230$ as $I(A:B)$ peaks at $0.7058$~bits ($S(A|B)\ge0$).
+\end{frame}
+
+\begin{frame}{An exactly solvable two-site bulk}
+\small
+\[
+\omega_{\ket S}=\sqrt{J^2+g^2}-J\simeq\frac{g^2}{2J},\quad
+\lambda_{\min}^{\ket S,\ket{T_0}}=\tfrac12\bigl(A_t-\sqrt{A_t^2+4B_t^2}\bigr)
+\simeq -\frac{g^2J^2}{288}t^4,\quad
+\lambda_{\min}^{\ket{\uparrow\downarrow},\ket{\uparrow\uparrow}}\equiv 0.
+\]
+\centering
+\includegraphics[width=\linewidth,height=.53\textheight,keepaspectratio]{why_helix/figures/fig_toy_two_site.pdf}
+
+\raggedright
+Analytic curves match numerics to $5.7\times10^{-14}$. For $\rho(\theta,p,q,r)$, $\lambda_{\min}=\tfrac14\bigl(1-pqr-\sqrt{(p-q)^2+4pq\sin^2(\theta/2)}\bigr)$.
+\end{frame}
+
+\begin{frame}{Predicted versus observed birth time}
+\small
+\centering
+{\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrr}
+\toprule
+Quantity & Model / setting & Pred. & Obs. & Note\\
+\midrule
+$\chi$ slope $[0,250]$ ($10^{-3}J$) & $-\omega_{\mathrm{pert}}$ (ket) & $+5.654$ & $+7.906$ & archival\\
+$\chi$ slope $[0,500]$ ($10^{-3}J$) & $-\omega_{\mathrm{dr}}$ (top-8 $H_a$) & $+2.900$ & $+2.839$ & $2.1\%$ diff.\\
+Birth $Jt^*$ ($g=0.10$) & B3 $\theta_c(\bar Z)/|\omega_{\mathrm{pert}}|$ & $396.40$ & $278.64$ & $+42\%$ (8-mode)\\
+Birth $Jt^*$ ($g=0.10$) & Correlated B1 $\theta(t)>\theta_c(t)$ & $266.50$ & $278.64$ & $-4.4\%$\\
+\midrule
+$g=0.05$ helix (diag.) & $[0,500]$ / $[0,2000]^\dagger$ & $1114.6$ & $477.56$ & $\mathcal N_{\max}{=}0.2263^\dagger$\\
+$g=0.20$ helix (diag.) & $[0,500]$ & $69.66$ & $485.54$ & $\mathcal N_{\max}{=}0.0114$\\
+\bottomrule
+\end{tabular}}
+\par\smallskip\raggedright
+Static B3 overpredicts $Jt^*$ because $E=7/8$ is 8-fold degenerate and $g/\Delta_{\mathrm{gap}}=50.2$: birth waits for $|\Gamma_{01,10}|$ to revive after the $Jt=222.60$ dip, giving $gJt^*\approx24$--$28$ for $g\le0.1$ rather than $1/g^2$ ($^\dagger$outside $[0,500]$).
+\end{frame}
+
+\begin{frame}{Minimum conditions for entanglement}
+\small
+\begin{enumerate}
+\item \textbf{Non-additive conditional energies} (\emph{necessary}, B2/A3): $\omega=E_{00}+E_{11}-E_{01}-E_{10}\ne0$ ($K_{1N}\ne0$); rules out $\ket{\uparrow\uparrow}$ ($\omega\equiv0$) and symmetric $\pm\omega$ superpositions such as two-site N\'eel $\ket{\uparrow\downarrow}$ ($\chi\equiv0$).
+\item \textbf{Phase exceeds correlated mixedness threshold} (\emph{necessary \& sufficient in B1}):
+$\sqrt{(p-q)^2+4pq\sin^2(\theta/2)}>1-pqr$. For uncorrelated dephasing ($r=1$, $p=q$), requires $p>\sqrt2-1\approx0.414$; the helix ($p\approx0.27$) entangles only because correlated noise keeps $R=pqr\approx0.67$.
+\item \textbf{Causal and observation-window bounds} (\emph{necessary}, A2/B3): $t_{\mathrm{LR}}<t^*\le t_{\mathrm{window}}$, with Lieb--Robinson arrival $Jt_{\mathrm{LR}}\approx3.8$--$5.9$ for $N=10$.
+\item \textbf{Isolated eigenstate regime} (\emph{sufficient}, B3/A4.1): a non-degenerate $H_E$ eigenstate with $\Delta_{\mathrm{gap}}\gg g$ and $\theta_c(Z)/|\omega|<t_{\mathrm{window}}$ entangles ($979/1024$ eigenstates succeed on $[0,500]$).
+\item \textbf{Degenerate eigenspace survival} (\emph{empirical/structural}, A3/A4.5): inside a degenerate subspace, entanglement survives if $P(S_1^z+S_N^z)P=0$ protects $\Gamma_{00,11}$ and few-mode $O(g)$ splittings ($\mathrm{PR}=8$) coherently revive.
+\end{enumerate}
+\end{frame}
+
+
+% --- Analytical dependence on the initial bulk state \omega_E ---
+
+\begin{frame}{General bulk state \texorpdfstring{$\omega_E$}{omega\_E}: linearity and separability bounds}
+\small
+Fix $(H_E,g_A,g_B)$ and any pure product probe input $\rho_{AB}(0)$ with coherence on both spins. By the local-filter identity \cite{Wootters1998}, $\mathcal N(t)>0$ iff $\rho_{AB}(t)=\Lambda_t(\ket{++}\bra{++})=\tfrac14\Gamma(t)$ has $\lambda(t)<0$, where $\lambda(t)$ is the smallest eigenvalue of $\rho_{AB}^{T_B}(t)$.
+\medskip
+\begin{itemize}\setlength\itemsep{4pt}
+\item \textbf{Convexity in $\omega_E$:} $\Gamma_{ab}(t)=\Tr_E[\omega_E U_b^\dagger(t)U_a(t)]$ is affine in $\omega_E$, so $\omega_E=\sum_k p_k\omega_E^{(k)}$ obeys $\mathcal N(t)\le\sum_k p_k\mathcal N^{(k)}(t)$; mixing bulk states can only suppress entanglement.
+\item \textbf{Single-flip coherence bound:} splitting $\Gamma=\Gamma_{\mathrm X}+\Gamma_{\mathrm{single}}$ into $(c_3,c_4)=(\Gamma_{00,11},\Gamma_{01,10})$ and $(c_1,c_2,c_5,c_6)$, Weyl's inequality gives $\lambda(t)\ge\tfrac14\bigl(1-\max(|c_3|,|c_4|)-\|\Gamma_{\mathrm{single}}^{T_B}\|_\infty\bigr)$. In particular, $c_1=c_2=c_5=c_6=0\implies\mathcal N(t)=0$.
+\item \textbf{Phase-independent purity ball:} since $\Tr\rho_{AB}^{T_B}=1$ and $\Tr[(\rho_{AB}^{T_B})^2]=\Tr[\rho_{AB}^2]$, Cauchy--Schwarz on $\spec[\rho_{AB}^{T_B}(t)]$ gives $\Tr[\rho_{AB}^2(t)]\le\tfrac13\implies\lambda(t)\ge0$, i.e.
+\[
+\boxed{\sum_{a<b}|\Gamma_{ab}(t)|^2\le\frac23 \;\Longrightarrow\; \mathcal N(t)=0\quad\text{for all phases of }\Gamma_{ab}(t).}
+\]
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Why bulk purity alone is neither necessary nor sufficient}
+\small
+Bulk purity $\Tr_E(\omega_E^2)$ alone cannot determine whether $\mathcal N(t)>0$:
+\medskip
+\begin{itemize}\setlength\itemsep{6pt}
+\item \textbf{$\Tr_E(\omega_E^2)=1$ is not sufficient (pure states need not entangle):}
+\begin{enumerate}\footnotesize\setlength\itemsep{3pt}
+\item \emph{Factorized conditional action:} if $\omega_E=\ket{\psi_0}\bra{\psi_0}$ obeys $U_a(t)\ket{\psi_0}=U_A(s_A^a,t)U_B(s_B^a,t)\ket{\psi_0}$ (e.g.\ a conserved boundary spin or zero mediated Ising splitting), $\Gamma(t)$ factorizes across $A,B$ and $\mathcal N(t)\equiv0$ for all $t\ge0$.
+\item \emph{Self-dephasing of pure non-eigenstates:} a pure superposition $\ket{\psi_0}=\sum_\alpha c_\alpha\ket{E_\alpha}$ across $M\gg1$ gapped $H_E$ levels has $\Tr_E(\omega_E^2)=1$, yet rapid oscillation of $\alpha\ne\beta$ cross terms reduces $\Gamma(t)$ to the diagonal mixture $\bar\omega_E=\sum_\alpha|c_\alpha|^2\ket{E_\alpha}\bra{E_\alpha}$ with effective purity $\sim 1/M$.
+\end{enumerate}
+\item \textbf{$\Tr_E(\omega_E^2)=1$ is not necessary (mixed states can entangle):}
+\begin{itemize}\footnotesize\setlength\itemsep{3pt}
+\item Because $\lambda(t)$ is continuous in $\omega_E$, any entangling pure preparation $\ket{\psi_0}$ remains entangling under finite noise or thermal mixing ($\omega_E\propto e^{-\beta H_E}$ at large $\beta$, or degenerate projectors $P_{\mathcal D}/d$ at small $d$) until $\Gamma(t)$ enters the separability bounds on the previous slide.
+\end{itemize}
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Why bulk degeneracy alone separates regimes, not \texorpdfstring{$\mathcal N(t)>0$}{N(t)>0}}
+\small
+For $g_A,g_B\ll\Delta E$ (gap to coupled levels outside the initial eigenspace), degeneracy $d$ is neither necessary nor sufficient for $\mathcal N(t)>0$; it distinguishes two mechanisms:
+\smallskip
+\begin{itemize}\setlength\itemsep{4pt}
+\item \textbf{Non-degenerate eigenstate ($d=1$): dispersive regime (no rate spikes).}
+$H_a$ dresses $\ket{E_0}$ with energy $E_0^a$ while $|\Gamma_{ab}(t)|=1-O(g^2/\Delta E^2)$. Local $s_{A,B}^a$ phases cancel from $\mathcal N(t)$, leaving
+{\footnotesize\[
+E_0^{00}+E_0^{11}-E_0^{01}-E_0^{10}=g_Ag_B\chi_{1N}(E_0)+O(g^4/\Delta E^3),\quad
+\chi_{1N}(E_0)=2\operatorname{Re}\sum_{m\ne0}\frac{\bra{E_0}S_1^z\ket{E_m}\bra{E_m}S_N^z\ket{E_0}}{E_0-E_m}.
+\]}%
+Any $d=1$ eigenstate entangles once $|g_Ag_B\chi_{1N}(E_0)|$ overcomes the $O(g^2/\Delta E^2)$ leakage floor.
+\item \textbf{Degenerate eigenspace ($d\ge2$, projector $P_{\mathcal D}$): subspace holonomy regime.}
+With $A_{\mathcal D}=P_{\mathcal D}S_1^zP_{\mathcal D}$ and $B_{\mathcal D}=P_{\mathcal D}S_N^zP_{\mathcal D}$, $P_{\mathcal D}(H_a-H_E)P_{\mathcal D}=g_As_A^aA_{\mathcal D}+g_Bs_B^aB_{\mathcal D}$.
+\begin{itemize}\footnotesize\setlength\itemsep{2pt}
+\item \emph{First-order no-go:} if $[A_{\mathcal D},B_{\mathcal D}]=0$ (including $A_{\mathcal D}+B_{\mathcal D}=0$), a joint eigenbasis $\{\ket{u_m}\}$ factorizes $e^{-it(g_As_A^aA_{\mathcal D}+g_Bs_B^aB_{\mathcal D})}\ket{u_m}$ across $A,B$, so $\mathcal N^{(1)}(t)\equiv0$ for every $\omega_E$ on $\mathcal D$.
+\item $O(g)$ entanglement requires $[A_{\mathcal D},B_{\mathcal D}]\ne0$; when $[A_{\mathcal D},B_{\mathcal D}]=0$, second-order virtual excursions must coincide with an overlap revival, controlled by relative phases in $\{\ket{u_m}\}$.
+\end{itemize}
+\end{itemize}
+\end{frame}
+
+\begin{frame}{General criteria on \texorpdfstring{$\omega_E$}{omega\_E} (I): causal commutator vs.\ boundary noise}
+\small
+Write $S_j^z(\tau)=e^{i\tau H_E}S_j^ze^{-i\tau H_E}$ in the $H_E$ interaction picture, so $e^{-itH_E}$ cancels from $U_b^\dagger(t)U_a(t)$. Expanding $\ln\Gamma_{ab}(t)$ in cumulants for arbitrary $\omega_E$:
+\medskip
+\begin{itemize}\setlength\itemsep{4pt}
+\item \textbf{First order $O(g_{A,B})$:} produces only local $z$ rotations on $A$ and $B$ (never entangling).
+\item \textbf{Symmetric $O(g^2)$ correlators} $\langle\{S_j^z(\tau_1),S_k^z(\tau_2)\}\rangle_{\omega_E}^c$: represent classical correlated dephasing fields---an LOCC mixture of local $z$ rotations that only damps $|\Gamma_{ab}(t)|$.
+\item \textbf{Quantum non-commutativity required:} leading-order entanglement requires a nonzero retarded commutator exceeding integrated local noise $\langle\delta S_{1,N}^z(\tau_1)\delta S_{1,N}^z(\tau_2)\rangle_{\omega_E}^c$:
+\[
+\Phi_{1N}(t;\omega_E)\propto g_Ag_B\int_0^t d\tau_1\int_0^{\tau_1}d\tau_2\,
+i\,\Tr_E\!\Bigl\{\omega_E\bigl([S_1^z(\tau_1),S_N^z(\tau_2)]+[S_N^z(\tau_1),S_1^z(\tau_2)]\bigr)\Bigr\}.
+\]
+\item \textbf{Universal consequences:} $\Phi_{1N}$ is exponentially small before the Lieb--Robinson arrival time for \emph{every} $\omega_E$, and vanishes identically at $\omega_E=I_E/2^N$ by cyclicity of $\Tr_E$.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{General criteria on \texorpdfstring{$\omega_E$}{omega\_E} (II): spectral sum rule and concentration}
+\small
+From the exact operator identity $H_{00}+H_{11}-H_{01}-H_{10}=0$, taking $\Tr_E$ yields a non-perturbative zero-sum rule alongside the eigenspace concentration $\mathrm{PR}_{\mathrm{eig}}^{-1}(\omega_E)$:
+\[
+\boxed{\sum_{n=1}^{2^N}\bigl(E_n^{00}+E_n^{11}-E_n^{01}-E_n^{10}\bigr)=0,\qquad
+\mathrm{PR}_{\mathrm{eig}}^{-1}(\omega_E)=\sum_{\mathcal C}\bigl(\Tr_E[P_{\mathcal C}\omega_E]\bigr)^2.}
+\]
+\begin{itemize}\setlength\itemsep{5pt}
+\item \textbf{Opposite signs across $\spec(H_E)$:} bulk eigenstates carry both positive and negative mediated Ising splittings summing to zero (perturbatively, $\sum_n\chi_{1N}(E_n)=0$).
+\item \textbf{Spectrally concentrated states ($\mathrm{PR}_{\mathrm{eig}}\sim1$):} eigenstates or few-level preparations avoid multi-level averaging and entangle unless blocked by $\chi_{1N}=0$ or $[A_{\mathcal D},B_{\mathcal D}]=0$ without second-order dressing.
+\item \textbf{Spectrally delocalized states ($\mathrm{PR}_{\mathrm{eig}}\gg1$, mixed or pure):} convex averaging across levels simultaneously cancels opposite-sign entangling phases and damps single-flip coherences as $O(\mathrm{PR}_{\mathrm{eig}}^{-1/2})$ into the separability ball until long-time finite-size recurrences.
+\end{itemize}
+\end{frame}
+
+
+\begin{frame}{References}
+\footnotesize
+\bibliographystyle{unsrtnat}
+\bibliography{../../references}
+\end{frame}
+
+\end{document}

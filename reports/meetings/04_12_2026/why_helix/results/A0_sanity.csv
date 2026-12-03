@@ -1,0 +1,5 @@
+Preparation,CheckedPoints,KetNormError,MaxAbsGammaError,MaxAbsBulkReturnError,HelixEigenstateResidual,H_E_ReconstructError,Multiplicity_E_0p875,Gap_Helix
+Helix,501,0.000000e+00,1.261856e-13,4.005130e-14,3.227589e-16,9.275538e-14,8,0.001990094479
+RandomProduct,501,1.110223e-16,5.935873e-14,1.176836e-14,,,,
+PolarizedZ,501,0.000000e+00,6.423966e-14,1.931788e-14,,,,
+NeelZ,501,0.000000e+00,2.231314e-13,3.334832e-14,,,,

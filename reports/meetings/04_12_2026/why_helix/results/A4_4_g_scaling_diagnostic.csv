@@ -1,0 +1,5 @@
+mode,g,window,Jt_max,peak_negativity,time_peak_negativity,first_birth_grid_dJt0p5,first_birth_refined,g2_times_t_birth,g_times_t_birth
+diagnostic,0.05,"main_window_[0,500]",500,0.009106803024,492.5,478,477.55892063,1.19389730,23.87794603
+diagnostic,0.05,"outside_main_window_[0,2000]",2000,0.2263058168,1215,478,477.55892063,1.19389730,23.87794603
+diagnostic,0.1,"main_window_[0,500]_archived",500,0.05868062032,298,279,278.63960081,2.78639601,27.86396008
+diagnostic,0.2,"main_window_[0,500]",500,0.01135867343,491,486,485.54486031,19.42179441,97.10897206
