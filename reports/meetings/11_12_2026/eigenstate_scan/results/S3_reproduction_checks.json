@@ -1,0 +1,49 @@
+{
+  "maj_associativity_max_err": 1.700029006457271e-16,
+  "checks": [
+    {
+      "archived_name": "Helix",
+      "checked_points": 50001,
+      "max_abs_err_Gamma_every100": 1.0105591633607475e-13,
+      "max_abs_err_Gamma_all": 1.1984110367111096e-13,
+      "max_abs_err_BulkReturn": 4.6657122609872204e-14,
+      "max_abs_err_FullReturn": 4.9307780081164765e-14,
+      "max_abs_err_MinPPT": 2.51985932120391e-14,
+      "max_abs_err_Rate1Active": 2.0451480509109388e-09,
+      "max_abs_err_Jzz": 5.498379529456088e-14
+    },
+    {
+      "archived_name": "RandomProduct",
+      "checked_points": 50001,
+      "max_abs_err_Gamma_every100": 5.923258105520022e-14,
+      "max_abs_err_Gamma_all": 6.271402405946439e-14,
+      "max_abs_err_BulkReturn": 1.2434497875801753e-14,
+      "max_abs_err_FullReturn": 1.2323475573339238e-14,
+      "max_abs_err_MinPPT": 7.532169332691296e-15,
+      "max_abs_err_Rate1Active": 2.6253443863311077e-12,
+      "max_abs_err_Jzz": 9.76607683611519e-13
+    },
+    {
+      "archived_name": "PolarizedZ",
+      "checked_points": 50001,
+      "max_abs_err_Gamma_every100": 9.972815102471429e-14,
+      "max_abs_err_Gamma_all": 1.0641280666919652e-13,
+      "max_abs_err_BulkReturn": 1.9317880628477724e-14,
+      "max_abs_err_FullReturn": 1.9539925233402755e-14,
+      "max_abs_err_MinPPT": 9.242606680004428e-15,
+      "max_abs_err_Rate1Active": 2.3058221998439876e-12,
+      "max_abs_err_Jzz": 1.4885315202661786e-13
+    },
+    {
+      "archived_name": "NeelZ",
+      "checked_points": 50001,
+      "max_abs_err_Gamma_every100": 1.1330437586430708e-13,
+      "max_abs_err_Gamma_all": 1.3248285872510068e-13,
+      "max_abs_err_BulkReturn": 3.6561031979687186e-14,
+      "max_abs_err_FullReturn": 3.1384617127372394e-14,
+      "max_abs_err_MinPPT": 1.3268899867746597e-14,
+      "max_abs_err_Rate1Active": 2.512226537909612e-14,
+      "max_abs_err_Jzz": 7.186959360971912e-15
+    }
+  ]
+}

@@ -1,0 +1,621 @@
+% Friday 11 Dec 2026: product eigenstates of the bulk vs. the helix.
+% Build from this meeting folder:
+%   pdflatex -synctex=1 -interaction=nonstopmode -halt-on-error friday_beamer.tex
+%   bibtex friday_beamer
+%   pdflatex -synctex=1 -interaction=nonstopmode -halt-on-error friday_beamer.tex
+%   pdflatex -synctex=1 -interaction=nonstopmode -halt-on-error friday_beamer.tex
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\graphicspath{{./}{eigenstate_scan/figures/}{../../}{../../Figures/}}
+\usepackage{amsmath,amssymb,mathtools,booktabs,array}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[numbers,sort&compress]{natbib}
+\renewcommand{\bibsection}{}
+\providecommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}
+
+\definecolor{ink}{RGB}{25,43,60}
+\definecolor{accent}{RGB}{0,110,125}
+\definecolor{muted}{RGB}{95,110,125}
+\definecolor{brick}{RGB}{185,55,45}
+\setbeamercolor{normal text}{fg=ink,bg=white}
+\setbeamercolor{structure}{fg=accent}
+\setbeamercolor{frametitle}{fg=accent}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{bibliography item}[text]
+\setbeamertemplate{footline}[frame number]
+\setbeamersize{text margin left=8mm,text margin right=8mm}
+\setbeamertemplate{itemize item}{\small$\bullet$}
+
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\ZZ}{\mathrm{ZZ}}
+\newcommand{\dmat}{\mathsf d}
+\newcommand{\Heff}{H_{\mathrm{eff}}}
+
+
+\title{Two edge spins with Ising coupling to an XXZ bulk}
+\subtitle{Which bulk eigenstates entangle the probes?}
+\author{Spin transport project}
+\date{11 December 2026}
+
+\begin{document}
+
+\begin{frame}[plain]
+\titlepage
+\end{frame}
+
+\begin{frame}{Where we left off, and today's question}
+\small
+\textbf{Last week (4 Dec).} With the same Hamiltonian and probes in $\ket{+}_A\ket{+}_B$, only the phantom-helix bulk entangled the probes
+($\mathcal N_{\max}=0.0587$). Random product, polarized and N\'eel bulks never crossed the threshold.
+The helix also showed a sharp canonical-rate spike, $\gamma_1\approx-9.7J$ at $Jt\approx222.6$.
+The helix lies in an \textbf{8-fold degenerate} level $E=7/8$.
+
+\bigskip
+\begin{tikzpicture}
+\node[draw=accent!60,fill=accent!6,rounded corners=1.4mm,inner sep=5pt,text width=.9\linewidth,align=left]{%
+\textbf{Today.} Is the helix special, or does being a bulk eigenstate do the job?
+\begin{enumerate}\setlength\itemsep{2pt}
+\item Compute the entanglement entropy of every bulk eigenstate and find all product states ($S=0$) like the helix.
+\item Run all 8 states of the helix level $E=7/8$, and 20 eigenstates from the ground state to the top of the spectrum.
+\item Use the same parameters and the \textbf{same window} $0\le Jt\le500$ for every quantity.
+\end{enumerate}};
+\end{tikzpicture}
+
+\medskip
+\textbf{Answer:} the helix is not special. \textbf{33 of 36} bulk eigenstates entangle the probes, most of them entangled themselves.
+None of the 3 non-eigenstate controls does. The rate spike belongs to the helix alone.
+\end{frame}
+
+\begin{frame}{Model and initial conditions}
+\label{fr:model}
+\small
+\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
+\setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{2pt}
+\setlength{\jot}{1.5pt}
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm]
+  % Shaded bulk box E
+  \fill[accent!6,rounded corners=2mm] (25,-5.0) rectangle (101,5.0);
+  \draw[accent!45,line width=0.55pt,rounded corners=2mm] (25,-5.0) rectangle (101,5.0);
+
+  % Ising probe-bulk couplings
+  \draw[brick!80,densely dashed,line width=0.9pt] (7.3,0) -- (26.7,0);
+  \draw[brick!80,densely dashed,line width=0.9pt] (99.3,0) -- (118.7,0);
+  \node[font=\scriptsize,text=brick,anchor=south] at (16.2,1.1) {$g_A S_A^z S_1^z$};
+  \node[font=\scriptsize,text=brick,anchor=south] at (109.8,1.1) {$g_B S_N^z S_B^z$};
+
+  % XXZ bulk bonds
+  \draw[accent!75,line width=0.9pt] (33.3,0) -- (43.7,0);
+  \draw[accent!75,line width=0.9pt] (50.3,0) -- (56.5,0);
+  \draw[accent!75,line width=0.9pt] (69.5,0) -- (75.7,0);
+  \draw[accent!75,line width=0.9pt] (82.3,0) -- (92.7,0);
+  \node[font=\scriptsize,text=accent,anchor=south] at (38.5,0.8) {$J,\Delta$};
+  \node[font=\scriptsize,text=accent,anchor=south] at (87.5,0.8) {$J,\Delta$};
+  \node[font=\small,text=accent] at (63,0) {$\cdots$};
+
+  % Probe spins A, B
+  \node[circle,draw=brick!85,fill=brick!12,line width=0.75pt,minimum size=6.6mm,inner sep=0pt,
+        font=\scriptsize\bfseries,text=brick] at (4,0) {$A$};
+  \node[circle,draw=brick!85,fill=brick!12,line width=0.75pt,minimum size=6.6mm,inner sep=0pt,
+        font=\scriptsize\bfseries,text=brick] at (122,0) {$B$};
+
+  % Bulk spins 1, 2, ..., N-1, N
+  \node[circle,draw=accent!85,fill=white,line width=0.65pt,minimum size=6.6mm,inner sep=0pt,
+        font=\scriptsize,text=ink] at (30,0) {$1$};
+  \node[circle,draw=accent!85,fill=white,line width=0.65pt,minimum size=6.6mm,inner sep=0pt,
+        font=\scriptsize,text=ink] at (47,0) {$2$};
+  \node[circle,draw=accent!85,fill=white,line width=0.65pt,minimum size=6.6mm,inner sep=0pt,
+        font=\tiny,text=ink] at (79,0) {$N\!-\!1$};
+  \node[circle,draw=accent!85,fill=white,line width=0.65pt,minimum size=6.6mm,inner sep=0pt,
+        font=\scriptsize,text=ink] at (96,0) {$N$};
+
+  % Captions under probes and bulk
+  \node[font=\scriptsize,text=brick,anchor=north] at (4,-4.0) {probe $A$};
+  \node[font=\scriptsize,text=brick,anchor=north] at (122,-4.0) {probe $B$};
+  \node[font=\scriptsize,text=accent,anchor=north] at (63,-5.4)
+    {open $N$-spin XXZ bulk $E$ (initial state $\omega_E$, optional $H_{\mathrm{bnd}}$)};
+\end{tikzpicture}
+
+\raggedright\vspace{2pt}
+Hilbert space $\mathcal H_{AB}\otimes\mathcal H_E=(\mathbb C^2)^{\otimes 2}\otimes(\mathbb C^2)^{\otimes N}$, with $S_j^\alpha=\sigma_j^\alpha/2$ and $\hbar=1$:
+\begin{align*}
+H_E &= J\sum_{j=1}^{N-1}
+  \bigl(S_j^xS_{j+1}^x+S_j^yS_{j+1}^y+\Delta S_j^zS_{j+1}^z\bigr)
+  +H_{\mathrm{bnd}},\\
+H^{(\ZZ)} &= I_{AB}\otimes H_E+g_A S_A^zS_1^z+g_B S_N^zS_B^z .
+\end{align*}
+\vspace{2pt}
+
+\textbf{Initial state.} $\rho_{ABE}(0)=\rho_{AB}(0)\otimes\omega_E$ (arbitrary probe $\rho_{AB}(0)$ and pure or mixed bulk $\omega_E$);
+$\rho_{AB}(t)=\Tr_E[U_t\rho_{ABE}(0)U_t^\dagger]$ with $U_t=e^{-itH^{(\ZZ)}}$.
+\vspace{2pt}
+
+\textbf{Conditional evolution.} Probe $z$ projections are conserved.
+For $a=a_Aa_B\in\{00,01,10,11\}$, $s_i^a=(-1)^{a_i}/2$ ($i=A,B$):
+\[
+\tikz[baseline=(Ha.base)]\node[draw=accent!65,fill=accent!8,rounded corners=1.2mm,inner sep=3.5pt](Ha){$\displaystyle H_a=H_E+g_A s_A^aS_1^z+g_B s_B^aS_N^z$};\,,\qquad
+U_a(t)=e^{-itH_a},\qquad U_t=\sum_a\ket a\bra a\otimes U_a(t).
+\]
+\end{frame}
+
+
+\begin{frame}{From the dynamical map to Schur dephasing}
+\small
+For the fixed initial bulk state $\omega_E$, the reduced dynamical map sends
+$\rho_{AB}(0)$ to $\rho_{AB}(t)=\Lambda_t[\rho_{AB}(0)]$. For any probe operator $X$,
+\[
+\Lambda_t(X)=\Tr_E\!\left[U_t(X\otimes\omega_E)U_t^\dagger\right].
+\]
+Write $X=\sum_{a,b}X_{ab}\ket a\bra b$ in the probe $z$ basis and insert
+$U_t=\sum_a\ket a\bra a\otimes U_a(t)$ from slide~\ref{fr:model}. Each matrix unit evolves as
+\[
+\begin{aligned}
+U_t\bigl(\ket a\bra b\otimes\omega_E\bigr)U_t^\dagger
+ &= \ket a\bra b\otimes U_a(t)\omega_E  U_b^\dagger(t),\\
+\Lambda_t(\ket a\bra b)
+ &= \underbrace{\Tr_E[\omega_E U_b^\dagger(t)U_a(t)]}_{\Gamma_{ab}(t)}
+    \ket a\bra b .
+\end{aligned}
+\]
+By linearity, the map multiplies each entry of $X$ by the corresponding conditional bulk overlap:
+\[
+\boxed{\Lambda_t(X)=\Gamma(t)\circ X,\qquad [\Lambda_t(X)]_{ab}=\Gamma_{ab}(t)X_{ab}.}
+\]
+\end{frame}
+
+\begin{frame}{The exact Schur dephasing channel}
+\small
+Use the edge basis $(00,01,10,11)$, with $\ket0=\ket\uparrow$ and $\ket1=\ket\downarrow$.
+For the product preparation $\rho_{ABE}(0)=\rho_{AB}(0)\otimes\omega_E$,
+let $U_a(t)$ be the bulk unitary conditioned on edge configuration $a$.
+\[
+\boxed{\Lambda_t(X)=\Gamma(t)\circ X,\qquad
+ [\rho_{AB}(t)]_{ab}=\Gamma_{ab}(t)[\rho_{AB}(0)]_{ab},\qquad
+ \Gamma_{ab}(t)=\Tr_E[\omega_E U_b^\dagger(t)U_a(t)].}
+\]
+Let $c_1,\ldots,c_6$ denote the six upper-triangular entries in lexicographic order, with $c_i=c_i(t)$.
+\[
+\Gamma(t)=
+\begin{pmatrix}
+1 & c_1 & c_2 & c_3\\
+c_1^* & 1 & c_4 & c_5\\
+c_2^* & c_4^* & 1 & c_6\\
+c_3^* & c_5^* & c_6^* & 1
+\end{pmatrix},
+\qquad
+\Lambda_t(\ket{++}\bra{++})=\tfrac14\Gamma(t).
+\]
+For $a=b$, unitarity gives $U_a^\dagger(t)U_a(t)=I_E$, so
+$\Gamma_{aa}(t)=\Tr_E(\omega_E)=1$. Hence every population stays fixed,
+$[\rho_{AB}(t)]_{aa}=[\rho_{AB}(0)]_{aa}$.
+The bound $\lvert\Gamma_{ab}\rvert\le1$ limits each coherence magnitude to its initial value.
+\end{frame}
+
+\begin{frame}{Schur master equation and the rates in the plot}
+\label{fr:schurme}
+\small
+\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
+\setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{2pt}
+Diagonalize $\dmat(t)=V(t)\diag(\tilde\gamma_1(t),\tilde\gamma_2(t),\tilde\gamma_3(t))V^\dagger(t)$ ($V(t)$ unitary) in the basis
+\[
+F_1=\tfrac12\sigma_A^z\otimes I,\qquad
+F_2=\tfrac12 I\otimes\sigma_B^z,\qquad
+F_3=\tfrac12\sigma_A^z\otimes\sigma_B^z.
+\]
+Active-sector equation with $L_k(t)=\sum_{\mu=1}^3 V_{\mu k}(t)F_\mu$, local fields $\Omega_{A,B}(t)$, and coupling $J_{zz}(t)$:
+\[
+\boxed{\dot\rho(t)=-i[\Heff(t),\rho(t)]+\sum_{k=1}^3\tilde\gamma_k(t)
+ \bigl(L_k(t)\rho(t)L_k^\dagger(t)-\tfrac12\{L_k^\dagger(t)L_k(t),\rho(t)\}\bigr),}
+\]
+{\footnotesize\[
+\Heff(t)=\sum_a h_a(t)P_a=\Omega_A(t)F_1+\Omega_B(t)F_2+J_{zz}(t)F_3,\quad
+\bigl(\Omega_A(t),\Omega_B(t),J_{zz}(t)\bigr)^{\mathsf T}=G^{\mathsf T}h(t).
+\]}%
+\textbf{Canonical rates plotted, in ascending order at each time} (counted with multiplicity):
+\[
+\boxed{\bigl(\gamma_1(t),\ldots,\gamma_{15}(t)\bigr)
+ =\operatorname{sort}\!\left(
+ \underbrace{\operatorname{spec}\bigl(G^{\mathsf T}\eta(t)G\bigr)}_{\text{three eigenvalues}},
+ \underbrace{0,\ldots,0}_{\text{twelve structural zeros}}\right).}
+\]
+Wherever $\Lambda_t$ is invertible, the equation holds for either sign; $\gamma_1(t)<0$ means the step $t\!\to\!t+dt$ is not CP, while $\Lambda_t$ from the initial time remains CPTP.
+\end{frame}
+
+
+% ===================================================================
+\section{Setup of the scan}
+
+\begin{frame}{Fixed parameters and what is computed}
+\small
+Every run uses $N=10$, $J=1$, $\Delta=1/2$, $g_A=g_B=0.1$, probes in $\ket{+}_A\ket{+}_B$, and
+\[
+H_{\rm bnd}=\tfrac J2 S_1^x+\tfrac J2\bigl[\cos(\pi/3) S_{10}^x+\sin(\pi/3) S_{10}^y\bigr].
+\]
+\textbf{Only the initial bulk state $\ket{\psi_0}$ changes.} Every quantity uses the same grid, $Jt=0,0.01,\dots,500$ (50\,001 points).
+\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{4pt}
+\begin{center}\footnotesize
+\begin{tabular}{@{}l>{$}l<{$}l@{}}
+\toprule
+Quantity & \text{Definition} & What it measures\\
+\midrule
+Schur overlaps & |\Gamma_{ab}(t)|=|\langle\phi_b(t)|\phi_a(t)\rangle| & coherence left in $\rho_{AB}=\Gamma/4$\\
+Partial transpose & \lambda_{\min}(t)=\min\spec\rho_{AB}^{T_B}(t) & $\lambda_{\min}<0\iff A,B$ entangled\\
+Smallest rate & \gamma_1(t)=\min\spec\bigl(G^{\mathsf T}\eta(t)G\bigr) & $\gamma_1<0$: non-CP step\\
+Returns & F_E=\tfrac14\sum_a|r_a|^2,\ F_{ABE}=\bigl|\tfrac14\sum_a r_a\bigr|^2 & memory of $\ket{\psi_0}$, $r_a=\langle\psi_0|\phi_a\rangle$\\
+Magnetization map & 2\langle S_j^z\rangle_t=\tfrac14\sum_a 2\langle\phi_a|S_j^z|\phi_a\rangle & bulk marginal, site by site\\
+\bottomrule
+\end{tabular}
+\end{center}
+The helical order $|m_{\rm hel}|$ is no longer shown. Its slot in each figure is a ``state card'' listing $E$, the level degeneracy and the entropy.
+The code reproduces last week's helix and control data to $\sim10^{-13}$.
+\end{frame}
+
+\begin{frame}{The helix on the full window}
+\centering
+\includegraphics[width=\linewidth,height=.72\textheight,keepaspectratio]{eigenstate_scan_v2/figures/fig_state_A0.pdf}
+
+\small\raggedright
+Same data as last week, now with the magnetization map and returns extended from $Jt\le40$ to $Jt\le500$.
+The edge magnetization builds up slowly, to $|2\langle S^z_j\rangle|\le0.18$.
+\end{frame}
+
+\begin{frame}{Selecting product eigenstates by entanglement entropy}
+\small
+For an eigenstate $\ket\psi$ and each bond cut $\ell=1,\dots,9$ (sites $1..\ell\,|\,\ell{+}1..10$):
+\[
+S_\ell=-\sum_i s_i^2\log_2 s_i^2,\qquad
+\text{\textbf{zero entropy}}\iff S_{\max}=\max_\ell S_\ell<10^{-10}\iff \ket\psi=\textstyle\bigotimes_j\ket{\psi_j}.
+\]
+\begin{itemize}\setlength\itemsep{4pt}
+\item \textbf{Non-degenerate levels ($d=1$):} the eigenvector is unique, so we compute $S_{\max}$ directly.
+\item \textbf{Degenerate levels ($d\ge2$):} any combination of the $d$ eigenvectors is also an eigenstate.
+The basis returned by the diagonalizer is arbitrary, so its entropy means nothing. We \emph{search} the level for product states instead:
+\[
+\max_{\ket{\psi_1},\dots,\ket{\psi_{10}}}\ \bigl\|P_k\,\ket{\psi_1}\otimes\cdots\otimes\ket{\psi_{10}}\bigr\|^2 = 1\ ?
+\]
+This uses alternating single-site updates from the analytic helices plus random starts:
+3\,000 starts in $E=7/8$ and 200 in every other degenerate level. The searches ran on 12 cores.
+\end{itemize}
+\end{frame}
+
+% ===================================================================
+\section{Part 1: product eigenstates}
+
+\begin{frame}{Almost every eigenstate is entangled}
+\begin{columns}[T]
+\column{.48\textwidth}\small
+$1024$ levels group into $605$ eigenspaces:
+\begin{center}\footnotesize
+\begin{tabular}{rrrr}
+\toprule
+$d$ & levels & states & product states\\
+\midrule
+1 & 324 & 324 & 0\\
+2 & 216 & 432 & 0\\
+4 & 63 & 252 & 0\\
+8 & 2 & 16 & \textbf{2}\\
+\midrule
+ & 605 & 1024 & \textbf{2}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}\footnotesize
+\item For $d=1$, $S_{\max}\ge0.37$ bits (median $2.4$).
+\item Outside the two $d=8$ levels, the best product fidelity reached is $0.74$.
+\item The only two $d=8$ levels are $E=7/8$ and $E=11/8$.
+\end{itemize}
+\column{.52\textwidth}
+\centering\includegraphics[width=\linewidth,height=.70\textheight,keepaspectratio]{fig_d1_entropy_hist.pdf}
+\end{columns}
+\end{frame}
+
+\begin{frame}{The helix is the only product state in its level}
+\small
+In the 8-dimensional level $E=7/8$:
+\begin{itemize}\setlength\itemsep{4pt}
+\item $2\,538$ of $3\,012$ searches reach unit fidelity ($1-f<10^{-12}$). \textbf{Every one} is the helix, with $|\langle\psi_{\rm helix}|\psi\rangle|=1$.
+\item The remaining runs stop at $f=0.29$, a local maximum that is not an eigenstate.
+\item A second batch of 2\,000 starts finds no new state. This is a single isolated state, not a continuous family.
+\end{itemize}
+\medskip
+The other 7 directions of the level are entangled. No other state ``like the helix'' exists there to compare with.
+
+\medskip
+\begin{tikzpicture}
+\node[draw=brick!45,fill=brick!6,rounded corners=1.4mm,inner sep=5pt,text width=.9\linewidth,align=left]{%
+\textbf{Why only one?} A uniform spin rotation about $z$ would carry one helix into a whole family.
+The transverse boundary fields $S_1^x$ and $\cos\varphi\,S_{10}^x+\sin\varphi\,S_{10}^y$ break that symmetry and pin a single orientation.};
+\end{tikzpicture}
+\end{frame}
+
+\begin{frame}{A second product eigenstate: the opposite helix at \texorpdfstring{$E=11/8$}{E=11/8}}
+\begin{columns}[T]
+\column{.50\textwidth}\small
+Both states are equatorial ($\theta_j=\pi/2$), with spinor $\ket{\psi_j}\propto\ket\uparrow+e^{i\phi_j}\ket\downarrow$:
+\begin{center}\footnotesize
+\begin{tabular}{lcc}
+\toprule
+ & helix $P_0$ & partner $P_{2,01}$\\
+\midrule
+$E/J$ & $7/8$ & $11/8$\\
+degeneracy & 8 & 8\\
+$\phi_{j+1}-\phi_j$ & $+\pi/3$ & $-\pi/3$\\
+$\phi_1$ & $2\pi/3$ & $-\pi/3$\\
+$S_{\max}$ (bits) & $10^{-15}$ & $0$\\
+$|\langle P_0|P_{2,01}\rangle|$ & \multicolumn{2}{c}{$3\times10^{-16}$}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\column{.50\textwidth}\small
+\textbf{A phantom helix of the opposite winding.}
+A helix fits the boundary fields only if its end spins match the field angle $\varphi=\pi/3$.
+For $\gamma=\pi/3$, both windings satisfy this at the same time iff
+\[
+2(N-1)\gamma\in2\pi\mathbb Z\iff N\equiv1\pmod 3,
+\]
+and $N=10$ satisfies it.
+
+\smallskip
+\textbf{Prediction (untested):} for $N=8$ or $9$ the helix should be the \emph{only} product eigenstate.
+\end{columns}
+\end{frame}
+
+\begin{frame}{Partner state \texorpdfstring{$P_{2,01}$}{P2,01}: dynamics on the full window}
+\centering
+\includegraphics[width=\linewidth,height=.72\textheight,keepaspectratio]{eigenstate_scan_v2/figures/fig_state_B0.pdf}
+
+\small\raggedright
+It entangles the probes in one window, $304.07\le Jt\le411.14$, with $\mathcal N_{\max}=0.0642$ at $Jt=382.1$.
+Its smallest rate never goes below $-0.33J$.
+\end{frame}
+
+\begin{frame}{Helix vs.\ partner: entanglement without the rate spike}
+\centering
+\includegraphics[width=\linewidth,height=.80\textheight,keepaspectratio]{fig_P0_vs_P2_overview.pdf}
+\end{frame}
+
+\begin{frame}{Product eigenstates vs.\ non-eigenstate controls}
+\small\centering
+\setlength{\tabcolsep}{3pt}\footnotesize
+\begin{tabular}{lrrrrrl}
+\toprule
+Bulk state & $E/J$ & $\mathcal N_{\max}$ & first birth & $\gamma_{1,\min}/J$ & $\min|\Gamma_{ab}|$ & at $Jt$ (pair)\\
+\midrule
+Helix $P_0$ ($d=8$) & $0.875$ & $0.0587$ & $278.64$ & $-9.687$ & $1.07\times10^{-4}$ & $222.60$ (01,10)\\
+Partner $P_{2,01}$ ($d=8$) & $1.375$ & $\mathbf{0.0642}$ & $304.07$ & $-0.333$ & $6.44\times10^{-3}$ & $83.32$ (01,10)\\
+\midrule
+Random product & $\langle H\rangle=-0.153$ & $0$ & -- & $-0.352$ & $5.03\times10^{-3}$ & $430.67$ (00,01)\\
+Polarized $+z$ & $\langle H\rangle=1.125$ & $0$ & -- & $-0.601$ & $7.05\times10^{-3}$ & $435.98$ (01,10)\\
+N\'eel $z$ & $\langle H\rangle=-1.125$ & $0$ & -- & $-0.044$ & $0.224$ & $147.52$ (01,10)\\
+\bottomrule
+\end{tabular}
+\par\medskip\raggedright\small
+Entangled means $\mathcal N>10^{-8}$. Entangled windows: helix $[278.64,344.72]$, $[477.37,490.75]$, $[499.32,500]$; partner $[304.07,411.14]$.
+No rate is undefined (all $|\Gamma_{ab}|>10^{-8}$). The canonical-form residual is $\le10^{-15}$.
+\end{frame}
+
+\begin{frame}{After Part 1: two hypotheses}
+\small
+Both product eigenstates entangle the probes. All three product \emph{non}-eigenstates fail. Two explanations are possible:
+\begin{enumerate}\setlength\itemsep{6pt}
+\item \textbf{Product + helix structure} matters: zero bulk entropy and the helical texture.
+\item \textbf{Being an eigenstate} matters: the bulk starts in a single level of $H_E$, whether entangled or not.
+\end{enumerate}
+\medskip
+Only eigenstates that are \emph{not} product states can tell these apart.
+\begin{itemize}
+\item The other 7 states of the helix level $E=7/8$, and the 7 of the partner level $E=11/8$.
+\item 20 eigenstates spread over the whole spectrum.
+\end{itemize}
+\medskip
+The rate spike is already ruled out as the cause: the partner entangles more strongly than the helix, with $|\gamma_1|\le0.33J$.
+\end{frame}
+
+% ===================================================================
+\section{Part 2: is being an eigenstate the culprit?}
+
+\begin{frame}{Which 36 eigenstates}
+\small
+\textbf{Set A (8 states), the helix level $E=7/8$.} The basis of a degenerate level is not unique, so we fix it physically:
+\begin{itemize}
+\item $A_0$ is the helix.
+\item $A_1..A_7$ diagonalize probe $A$'s coupling inside the rest of the level, $K=Q_\perp^\dagger S_1^z Q_\perp$, ordered by its eigenvalue $K$.
+\item Each $A_k$ therefore has a definite first-order energy shift $\pm gK/2$ when probe $A$ flips.
+\end{itemize}
+\textbf{Set A$'$ (8 states), the partner level $E=11/8$.} The same construction, starting from the partner state.
+
+\medskip
+\textbf{Set B (20 states), across the spectrum.} Levels $n_i=\operatorname{round}(1023\,i/19)$ for $i=0,\dots,19$, from the ground state ($E=-3.79J$) to the highest level ($E=+2.93J$).
+For a degenerate level we take the lowest-$K$ state.
+
+\medskip
+The bulk entropy $S_{\rm mean}$ (averaged over cuts) is $1.3$--$2.2$ bits for every state except the two helices.
+The edge states $B_{00}$ and $B_{19}$ have $0.6$ and $0.3$ bits.
+\end{frame}
+
+\begin{frame}{Helix level: 7 of 8 states entangle the probes}
+\centering
+\includegraphics[width=\linewidth,height=.52\textheight,keepaspectratio]{eigenstate_scan_v2/figures/fig_A_lambda_grid.pdf}
+
+\small\raggedright\vspace{-2pt}
+\begin{itemize}\setlength\itemsep{1pt}
+\item $A_3$ and $A_5$ (small $|K|=0.044$, entangled, $S_{\rm mean}=1.74$) beat the helix: $\mathcal N_{\max}=0.082$, entangled continuously from $Jt\approx90$.
+\item Only $A_4$ ($K=0$) never entangles. Its bulk memory is lost: $\min F_E=0.005$.
+\item None of $A_1..A_7$ has the spike: $\gamma_{1,\min}\in[-0.47,-0.01]J$, against $-9.69J$ for the helix.
+\item \textbf{Partner level $E=11/8$:} the same picture. 7 of 8 entangle, $B_1$ reaches $0.073$ (above the partner's $0.064$), and only $K=0$ fails.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Across the spectrum: 19 of 20 eigenstates entangle}
+\centering
+\includegraphics[width=\linewidth,height=.86\textheight,keepaspectratio]{eigenstate_scan_v2/figures/fig_B_lambda_grid.pdf}
+\end{frame}
+
+\begin{frame}{Entanglement versus energy}
+\begin{columns}[T]
+\column{.60\textwidth}
+\includegraphics[width=\linewidth,height=.80\textheight,keepaspectratio]{eigenstate_scan_v2/figures/fig_B_waterfall.pdf}
+\column{.40\textwidth}\small
+\begin{itemize}\setlength\itemsep{4pt}
+\item The strongest entanglers are in the lower-middle band, $E\in[-1,-0.3]J$: $B_{04}$ reaches $\mathcal N_{\max}=0.279$, \textbf{4.8$\times$ the helix}.
+\item Several states are still growing at $Jt=500$, so their $\mathcal N_{\max}$ is limited by the window.
+\item Entanglement is weak near the top of the spectrum. The highest state, $B_{19}$, stays separable on $[0,500]$.
+\item The ground state entangles from $Jt=19$.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+\begin{frame}{What correlates with probe entanglement?}
+\centering
+\includegraphics[width=\linewidth,height=.62\textheight,keepaspectratio]{eigenstate_scan_v2/figures/fig_summary_scatter.pdf}
+
+\small\raggedright
+\begin{itemize}\setlength\itemsep{1pt}
+\item Low bulk entropy is not what helps; the dependence is weakly positive if anything.
+\item Degeneracy does not help: mean $\mathcal N_{\max}$ is $0.11$ for $d=1$, $0.08$ for $d=2$, $0.05$ for $d=4$, and $0.04$ for $d=8$.
+\item The protection norm is zero for every level (panel d), so it cannot discriminate.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{A hidden symmetry protects every level}
+\small
+Combine reflection $\mathcal R:j\leftrightarrow 11-j$, global spin flip $\mathcal X=\prod_j\sigma_j^x$, and a $z$ rotation:
+\[
+\boxed{\mathcal S=e^{-i\frac\pi3 M_z}\,\mathcal X\,\mathcal R,\qquad
+[\mathcal S,H_E]=0,\qquad
+\mathcal S\,(S_1^z+S_{10}^z)\,\mathcal S^{-1}=-(S_1^z+S_{10}^z).}
+\]
+$\mathcal S$ swaps the two boundary fields, $\tfrac J2S_1^x\leftrightarrow\tfrac J2(\cos\tfrac\pi3S_{10}^x+\sin\tfrac\pi3S_{10}^y)$. I checked both relations independently, to $10^{-16}$.
+\begin{itemize}\setlength\itemsep{4pt}
+\item \textbf{Consequence:} $P_k(S_1^z+S_{10}^z)P_k=0$ in \emph{every} eigenspace. The branches $00$ and $11$ are never split at first order in $g$.
+\item \textbf{$d=1$:} also $\langle S_1^z\rangle=\langle S_{10}^z\rangle=0$, so no branch is shifted at first order. The overlaps stay large ($\min|\Gamma|\sim0.5$--$0.99$), and the second-order (bulk-mediated) $ZZ$ phase builds entanglement.
+\item \textbf{$d\ge2$:} $P_kS_1^zP_k=-P_kS_{10}^zP_k\neq0$ splits the branches $01$ and $10$ at first order. Small $|K|$ means little dephasing and strong entanglement ($A_3,A_5$). $K=0$ states spread over $\pm\mu$ and dephase ($A_4$).
+\end{itemize}
+\smallskip
+\footnotesize Last week's ``protected degenerate level'' is therefore a property of the whole spectrum of this $H_E$, not of the helix.
+\end{frame}
+
+\begin{frame}{Answer: is being an eigenstate the culprit?}
+\small
+\textbf{Observations} (window $0\le Jt\le500$, threshold $\mathcal N>10^{-8}$)
+\begin{itemize}\setlength\itemsep{2pt}
+\item Eigenstates: \textbf{33 of 36} entangle the probes. Non-eigenstates: 0 of 3 controls, and 0 of 20 random products (4 Dec).
+\item Bulk product structure is not needed: entangled eigenstates reach up to $4.8\times$ the helix.
+\item Degeneracy is not needed: non-degenerate levels entangle best.
+\item A large negative rate does not herald entanglement. The spike occurs only for the helix, and $K=0$ states have large $|\gamma_1|$ with no entanglement.
+\end{itemize}
+\medskip
+\textbf{Interpretation} (hypothesis)
+\begin{itemize}\setlength\itemsep{2pt}
+\item An eigenstate puts the bulk in a single level, so the conditional bulk states stay close ($|\Gamma_{ab}|$ large) while a coherent bulk-mediated $ZZ$ phase accumulates.
+\item A superposition of many levels dephases $\Gamma_{01},\Gamma_{10}$ before the phase builds up.
+\end{itemize}
+\medskip
+\textbf{Caveats:} 36 eigenstates out of 1024. The basis in degenerate levels is a convention. The window is finite: three eigenstates fail on $[0,500]$, and several are still rising at $Jt=500$. Only 23 non-eigenstate preparations were tested.
+\end{frame}
+
+\begin{frame}{Conclusions and next steps}
+\small
+\textbf{Conclusions}
+\begin{itemize}\setlength\itemsep{3pt}
+\item $H_E$ at $N=10$ has only two product eigenstates, two opposite-winding phantom helices. Neither is special for entanglement.
+\item Starting the bulk in an eigenstate entangles the probes in almost every case, whether the state is entangled or not. Non-degenerate levels do best.
+\item The $-9.7J$ rate spike is a property of the helix alone, not a precursor of entanglement.
+\item The symmetry $\mathcal S$ makes $P_k(S_1^z+S_{10}^z)P_k=0$ universal.
+\end{itemize}
+\medskip
+\textbf{Next steps}
+\begin{itemize}\setlength\itemsep{3pt}
+\item \textbf{Quantify ``how close to an eigenstate''}: interpolate $\ket\psi=\sqrt{1-\epsilon}\,\ket{n}+\sqrt\epsilon\,\ket{\rm rest}$, or vary the energy spread $\langle\Delta H_E^2\rangle$, and find where entanglement disappears.
+\item \textbf{Break $\mathcal S$}: use unequal boundary fields or $g_A\neq g_B$, and test the role of the protection.
+\item Extend the window beyond $Jt=500$ for the states still rising, and for $A_4$, $B_4$ and $B_{19}$.
+\item Second-order theory: predict $J_{zz}^{\rm eff}$ and the birth time from $\langle n|S_1^z\,G\,S_{10}^z|n\rangle$.
+\end{itemize}
+\end{frame}
+
+\appendix
+
+\begin{frame}[plain]
+\centering
+{\Large\bfseries\color{accent} Appendix}\\[10pt]
+\begin{minipage}{0.7\textwidth}\small\color{muted}
+\begin{enumerate}\setlength\itemsep{4pt}
+\item Part 1: summary heat map and controls on the full window
+\item Part 2: extra figures (partner level, rates, single states)
+\item Numerical checks and run details
+\end{enumerate}
+\end{minipage}
+\end{frame}
+
+\begin{frame}{Summary metrics as a heat map}
+\centering
+\includegraphics[width=\linewidth,height=.80\textheight,keepaspectratio]{fig_P1_table.pdf}
+\end{frame}
+
+\begin{frame}{Control: fixed random product state}
+\centering\includegraphics[width=\linewidth,height=.82\textheight,keepaspectratio]{fig_state_C_RandomProduct.pdf}
+\end{frame}
+
+\begin{frame}{Control: bulk polarized along \texorpdfstring{$+z$}{+z}}
+\centering\includegraphics[width=\linewidth,height=.82\textheight,keepaspectratio]{fig_state_C_PolarizedZ.pdf}
+\end{frame}
+
+\begin{frame}{Control: N\'eel state}
+\centering\includegraphics[width=\linewidth,height=.82\textheight,keepaspectratio]{fig_state_C_NeelZ.pdf}
+\end{frame}
+
+\begin{frame}{Partner level $E=11/8$: partial transpose for all 8 states}
+\centering\includegraphics[width=\linewidth,height=.80\textheight,keepaspectratio]{eigenstate_scan_v2/figures/fig_Aprime_lambda_grid.pdf}
+\end{frame}
+
+\begin{frame}{Helix level: smallest canonical rate for all 8 states}
+\centering\includegraphics[width=\linewidth,height=.80\textheight,keepaspectratio]{eigenstate_scan_v2/figures/fig_A_gamma1_grid.pdf}
+\end{frame}
+
+\begin{frame}{Helix level: minimum Schur overlap for all 8 states}
+\centering\includegraphics[width=\linewidth,height=.80\textheight,keepaspectratio]{eigenstate_scan_v2/figures/fig_A_minGamma_grid.pdf}
+\end{frame}
+
+\begin{frame}{Across the spectrum: smallest canonical rate}
+\centering\includegraphics[width=\linewidth,height=.86\textheight,keepaspectratio]{eigenstate_scan_v2/figures/fig_B_gamma1_grid.pdf}
+\end{frame}
+
+\begin{frame}{Strongest entangler in the helix level: $A_3$}
+\centering\includegraphics[width=\linewidth,height=.80\textheight,keepaspectratio]{eigenstate_scan_v2/figures/fig_state_A3.pdf}
+\end{frame}
+
+\begin{frame}{Non-entangling state of the helix level: $A_4$ ($K=0$)}
+\centering\includegraphics[width=\linewidth,height=.80\textheight,keepaspectratio]{eigenstate_scan_v2/figures/fig_state_A4.pdf}
+\end{frame}
+
+\begin{frame}{Strongest entangler overall: $B_{04}$ ($E=-0.99J$, $d=1$)}
+\centering\includegraphics[width=\linewidth,height=.80\textheight,keepaspectratio]{eigenstate_scan_v2/figures/fig_state_B_04.pdf}
+\end{frame}
+
+\begin{frame}{Ground state $B_{00}$}
+\centering\includegraphics[width=\linewidth,height=.80\textheight,keepaspectratio]{eigenstate_scan_v2/figures/fig_state_B_00.pdf}
+\end{frame}
+
+\begin{frame}{Numerical checks and run details}
+\footnotesize
+\begin{itemize}\setlength\itemsep{2pt}
+\item \textbf{Helix:} $\|H_E\psi-\tfrac78\psi\|=3\times10^{-16}$. The level is 8-fold, with a gap of $1.99\times10^{-3}J$ to the next level. $S_{\max}=10^{-15}$ bits.
+\item \textbf{Partner:} $\|H_E\psi-\tfrac{11}8\psi\|=5\times10^{-15}$, with a gap of $2.26\times10^{-3}J$. Independently re-checked with a separate construction of $H_E$.
+\item \textbf{Reproduction of the 4 Dec data}, all 50\,001 points: $\max|\Delta\Gamma|\le1.3\times10^{-13}$ and $\max|\Delta\gamma_1|\le2\times10^{-9}$. Peak negativity $0.058688$, first birth $278.6396$.
+\item \textbf{Method:} exact spectral evolution of the four $H_a$, with exact $\dot\Gamma$. There is no ODE integration and no finite differences.
+\item \textbf{Parallelism:} 12 worker processes, 1 BLAS thread each. Total run time $\approx 8$ min.
+\item Product-state search: dedup threshold $|\langle\Pi|\Pi'\rangle|>1-10^{-8}$, convergence threshold $1-f<10^{-12}$.
+\item \textbf{Part 2:} reproduces the helix exactly. The 36 selected states are orthonormal eigenstates. The full run of 36 states $\times$ 50\,001 points took 17 min on 12 workers. I independently re-checked $\mathcal N_{\max}(B_{04})=0.2792$.
+\item Data, scripts and reports: \texttt{eigenstate\_scan/} and \texttt{eigenstate\_scan\_v2/} (\texttt{RESULTS.md}).
+\end{itemize}
+\end{frame}
+
+\end{document}

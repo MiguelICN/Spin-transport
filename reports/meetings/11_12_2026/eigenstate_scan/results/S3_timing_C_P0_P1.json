@@ -1,0 +1,13 @@
+{
+  "sets": [
+    "C",
+    "P0",
+    "P1"
+  ],
+  "stride": 1,
+  "n_states": 4,
+  "n_batches": 204,
+  "workers": 12,
+  "pool_elapsed_seconds": 112.50656070001423,
+  "total_elapsed_seconds": 141.42387810000218
+}

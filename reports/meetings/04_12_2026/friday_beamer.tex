@@ -43,7 +43,7 @@
 \title{Two edge spins with Ising coupling to an XXZ bulk}
 \subtitle{Schur dephasing and canonical rates}
 \author{Spin transport project}
-\date{27 November 2026}
+\date{\today}
 
 \begin{document}
 
@@ -54,25 +54,69 @@
 \begin{frame}{Model and initial conditions}
 \label{fr:model}
 \small
-Two spin-$\tfrac12$ probes $A,B$ sit at opposite ends of an open $N$-spin XXZ chain $E$,
-in the order $A,1,\ldots,N,B$. The Hilbert space is
-$\mathcal H_{AB}\otimes\mathcal H_E=(\mathbb C^2)^{\otimes 2}\otimes(\mathbb C^2)^{\otimes N}$.
-Take $S_j^\alpha=\sigma_j^\alpha/2$ and $\hbar=1$.
+\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
+\setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{2pt}
+\setlength{\jot}{1.5pt}
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm]
+  % Shaded bulk box E
+  \fill[accent!6,rounded corners=2mm] (25,-5.0) rectangle (101,5.0);
+  \draw[accent!45,line width=0.55pt,rounded corners=2mm] (25,-5.0) rectangle (101,5.0);
+
+  % Ising probe-bulk couplings
+  \draw[brick!80,densely dashed,line width=0.9pt] (7.3,0) -- (26.7,0);
+  \draw[brick!80,densely dashed,line width=0.9pt] (99.3,0) -- (118.7,0);
+  \node[font=\scriptsize,text=brick,anchor=south] at (16.2,1.1) {$g_A S_A^z S_1^z$};
+  \node[font=\scriptsize,text=brick,anchor=south] at (109.8,1.1) {$g_B S_N^z S_B^z$};
+
+  % XXZ bulk bonds
+  \draw[accent!75,line width=0.9pt] (33.3,0) -- (43.7,0);
+  \draw[accent!75,line width=0.9pt] (50.3,0) -- (56.5,0);
+  \draw[accent!75,line width=0.9pt] (69.5,0) -- (75.7,0);
+  \draw[accent!75,line width=0.9pt] (82.3,0) -- (92.7,0);
+  \node[font=\scriptsize,text=accent,anchor=south] at (38.5,0.8) {$J,\Delta$};
+  \node[font=\scriptsize,text=accent,anchor=south] at (87.5,0.8) {$J,\Delta$};
+  \node[font=\small,text=accent] at (63,0) {$\cdots$};
+
+  % Probe spins A, B
+  \node[circle,draw=brick!85,fill=brick!12,line width=0.75pt,minimum size=6.6mm,inner sep=0pt,
+        font=\scriptsize\bfseries,text=brick] at (4,0) {$A$};
+  \node[circle,draw=brick!85,fill=brick!12,line width=0.75pt,minimum size=6.6mm,inner sep=0pt,
+        font=\scriptsize\bfseries,text=brick] at (122,0) {$B$};
+
+  % Bulk spins 1, 2, ..., N-1, N
+  \node[circle,draw=accent!85,fill=white,line width=0.65pt,minimum size=6.6mm,inner sep=0pt,
+        font=\scriptsize,text=ink] at (30,0) {$1$};
+  \node[circle,draw=accent!85,fill=white,line width=0.65pt,minimum size=6.6mm,inner sep=0pt,
+        font=\scriptsize,text=ink] at (47,0) {$2$};
+  \node[circle,draw=accent!85,fill=white,line width=0.65pt,minimum size=6.6mm,inner sep=0pt,
+        font=\tiny,text=ink] at (79,0) {$N\!-\!1$};
+  \node[circle,draw=accent!85,fill=white,line width=0.65pt,minimum size=6.6mm,inner sep=0pt,
+        font=\scriptsize,text=ink] at (96,0) {$N$};
+
+  % Captions under probes and bulk
+  \node[font=\scriptsize,text=brick,anchor=north] at (4,-4.0) {probe $A$};
+  \node[font=\scriptsize,text=brick,anchor=north] at (122,-4.0) {probe $B$};
+  \node[font=\scriptsize,text=accent,anchor=north] at (63,-5.4)
+    {open $N$-spin XXZ bulk $E$ (initial state $\omega_E$, optional $H_{\mathrm{bnd}}$)};
+\end{tikzpicture}
+
+\raggedright\vspace{2pt}
+Hilbert space $\mathcal H_{AB}\otimes\mathcal H_E=(\mathbb C^2)^{\otimes 2}\otimes(\mathbb C^2)^{\otimes N}$, with $S_j^\alpha=\sigma_j^\alpha/2$ and $\hbar=1$:
 \begin{align*}
 H_E &= J\sum_{j=1}^{N-1}
   \bigl(S_j^xS_{j+1}^x+S_j^yS_{j+1}^y+\Delta S_j^zS_{j+1}^z\bigr)
   +H_{\mathrm{bnd}},\\
 H^{(\ZZ)} &= I_{AB}\otimes H_E+g_A S_A^zS_1^z+g_B S_N^zS_B^z .
 \end{align*}
-$H_{\mathrm{bnd}}$ denotes optional bulk boundary fields. The probes interact with the chain through the Ising couplings.
-\medskip
+\vspace{2pt}
 
-\textbf{Initial state.} $\rho_{ABE}(0)=\rho_{AB}(0)\otimes\omega_E$, with arbitrary probe state $\rho_{AB}(0)$ and arbitrary pure or mixed bulk state $\omega_E$.
-The reduced state is $\rho_{AB}(t)=\Tr_E[U_t\rho_{ABE}(0)U_t^\dagger]$, with $U_t=e^{-itH^{(\ZZ)}}$.
-\medskip
+\textbf{Initial state.} $\rho_{ABE}(0)=\rho_{AB}(0)\otimes\omega_E$ (arbitrary probe $\rho_{AB}(0)$ and pure or mixed bulk $\omega_E$);
+$\rho_{AB}(t)=\Tr_E[U_t\rho_{ABE}(0)U_t^\dagger]$ with $U_t=e^{-itH^{(\ZZ)}}$.
+\vspace{2pt}
 
-\textbf{Conditional evolution.} Both probe $z$ projections are conserved.
-For $a=a_Aa_B\in\{00,01,10,11\}$, define $s_i^a=(-1)^{a_i}/2$ for $i=A,B$.
+\textbf{Conditional evolution.} Probe $z$ projections are conserved.
+For $a=a_Aa_B\in\{00,01,10,11\}$, $s_i^a=(-1)^{a_i}/2$ ($i=A,B$):
 \[
 \tikz[baseline=(Ha.base)]\node[draw=accent!65,fill=accent!8,rounded corners=1.2mm,inner sep=3.5pt](Ha){$\displaystyle H_a=H_E+g_A s_A^aS_1^z+g_B s_B^aS_N^z$};\,,\qquad
 U_a(t)=e^{-itH_a},\qquad U_t=\sum_a\ket a\bra a\otimes U_a(t).

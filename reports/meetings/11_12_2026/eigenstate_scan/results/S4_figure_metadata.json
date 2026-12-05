@@ -1,0 +1,38 @@
+{
+  "stride": 1,
+  "heatmap_draw_stride": 10,
+  "plotted_states": [
+    "P0",
+    "P2_01",
+    "C_NeelZ",
+    "C_PolarizedZ",
+    "C_RandomProduct"
+  ],
+  "p2_total": 1,
+  "p2_plotted": [
+    "P2_01"
+  ],
+  "per_state": {
+    "P0": {
+      "used_expanded_mz": false,
+      "max_abs_mz": 0.18109160957463402
+    },
+    "P2_01": {
+      "used_expanded_mz": false,
+      "max_abs_mz": 0.17824259167144313
+    },
+    "C_NeelZ": {
+      "used_expanded_mz": false,
+      "max_abs_mz": 1.0000000000000004
+    },
+    "C_PolarizedZ": {
+      "used_expanded_mz": false,
+      "max_abs_mz": 1.0000000000000007
+    },
+    "C_RandomProduct": {
+      "used_expanded_mz": false,
+      "max_abs_mz": 0.9175725399709819
+    }
+  },
+  "elapsed_seconds": 6.331613200018182
+}

@@ -1334,6 +1334,7 @@ has $\kappa_{ab}=1$ for all $a\ne b$, but
 $\spec(S+iA)=\{1-2,1,1+2\}=\{-1,1,3\}$.
 
 \subsection{Singular times}
+\label{sec:singular}
 
 The rates are built from the logarithmic derivatives
 $\eta_{ab}=\dot\Gamma_{ab}/\Gamma_{ab}$. The inverse-map construction
@@ -1408,6 +1409,361 @@ These tests verify the \emph{entire two-probe channel generator}, not
 merely its action on the special input $\ket{++}$. Step~3 can also be
 replaced by a finite difference of $\Gamma$; the analytic form avoids
 the associated discretization error.
+
+% ======================================================================
+% Results presented at the meeting of 4 December 2026
+% (reports/meetings/04_12_2026/friday_beamer.tex and
+%  reports/meetings/04_12_2026/why_helix/RESULTS.md)
+% ======================================================================
+\section{Ising coupling: dependence on the initial bulk state}
+\label{sec:bulkstate}
+
+This section collects the numerical results for an $N=10$ bulk. The
+Hamiltonian, the couplings, the probe input and the time window are fixed;
+only the initial bulk state $\omega_E=\ket{\psi_0}\bra{\psi_0}$ changes.
+All statements refer to the archived run on the grid
+$Jt=0,0.01,\ldots,500$ unless labelled \emph{diagnostic}. Diagnostic runs
+change a parameter or the preparation and serve only to test mechanisms.
+
+\subsection{Setup and preparations}
+\label{sec:bulkstate:setup}
+
+We take $J=1$, $\Delta=\tfrac12$, $g_A=g_B=g=0.1$ and probes in
+$\ket{+}_A\ket{+}_B$. The bulk Hamiltonian contains transverse boundary
+fields,
+\begin{equation}
+ H_E=J\sum_{j=1}^{N-1}\bigl(S_j^xS_{j+1}^x+S_j^yS_{j+1}^y+\Delta S_j^zS_{j+1}^z\bigr)
+ +\tfrac J2S_1^x+\tfrac J2\bigl[\cos(\tfrac\pi3)S_N^x+\sin(\tfrac\pi3)S_N^y\bigr],
+ \label{eq:HEbnd}
+\end{equation}
+which make the phantom helix an exact eigenstate and break conservation of
+the bulk magnetization. The Schur structure of
+Sec.~\ref{sec:procedure} is unaffected, since the probes still couple
+through $S^z$ only. Because $\rho_{AB}(0)=\ket{++}\bra{++}$,
+\begin{equation}
+ \rho_{AB}(t)=\tfrac14\Gamma(t),\qquad
+ \Gamma_{ab}(t)=\langle\phi_b(t)\vert\phi_a(t)\rangle,\qquad
+ \ket{\phi_a(t)}=e^{-itH_a}\ket{\psi_0}.
+ \label{eq:plusplusstate}
+\end{equation}
+We call $\ket{\phi_a(t)}$ the \emph{conditional bulk states}. Four
+preparations were compared:
+\begin{enumerate}
+\item the family-1, positive-handed PMC helix with pitch $\pi/3$, verified
+numerically to satisfy $H_E\ket{\psi_0}=\tfrac78\ket{\psi_0}$;
+\item one fixed random product state;
+\item all spins up along $z$;
+\item the N\'eel state along $z$, beginning with spin up.
+\end{enumerate}
+Besides $\Gamma$, we recorded the return amplitudes
+$r_a(t)=\langle\psi_0\vert\phi_a(t)\rangle$, the bulk and full-system
+return probabilities
+$F_E=\tfrac14\sum_a\lvert r_a\rvert^2$ and
+$F_{ABE}=\lvert\tfrac14\sum_ar_a\rvert^2$, and the projected helical order
+$m_{\mathrm{hel}}(t)=-\tfrac2N\sum_je^{-i(j-2)\pi/3}\langle S_j^+\rangle_t$,
+evaluated in the bulk marginal $\tfrac14\sum_a\ket{\phi_a}\bra{\phi_a}$
+($m_{\mathrm{hel}}(0)=1$ for the helix).
+
+\subsection{Main result: only the helix entangles the probes}
+\label{sec:bulkstate:table}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lrrr}
+\toprule
+Bulk preparation & Peak negativity & Lowest rate ($J$) & $\min_{t,a<b}\lvert\Gamma_{ab}\rvert$\\
+\midrule
+Helix & $0.058688$ & $-9.6870$ & $1.07\times10^{-4}$\\
+Fixed random product & $<10^{-14}$ & $-0.3516$ & $5.03\times10^{-3}$\\
+Polarized along $+z$ & $<10^{-14}$ & $-0.6006$ & $7.05\times10^{-3}$\\
+N\'eel along $z$ & $<10^{-14}$ & $-0.0437$ & $0.224$\\
+\bottomrule
+\end{tabular}
+\caption{Four bulk preparations on $0\le Jt\le500$. Entanglement is
+declared above the threshold $10^{-8}$.}
+\label{tab:preparations}
+\end{table}
+
+Table~\ref{tab:preparations} summarizes the comparison. All four
+preparations produce negative canonical rates, so CP-divisibility fails in
+every case (Sec.~\ref{sec:procedure}); non-Markovianity alone does not
+distinguish them. Only the helix crosses the entanglement threshold. The
+helix negativity peaks at $0.0587$ near $Jt=298$, and its concurrence
+$C=\max\{0,r_1-r_2-r_3-r_4\}$~\cite{Wootters1998} peaks at $0.1177$ at
+$Jt=298.16$. For the controls, $r_1$ stays below $r_2+r_3+r_4$ at all
+times. A diagnostic ensemble of 20 random product states gave no entangled
+run (largest negativity $2.6\times10^{-16}$). In all runs, the canonical form
+reproduced $\dot\Gamma/4$ entrywise to $1.3\times10^{-16}$.
+
+\subsection{The canonical-rate spike is a near-zero, not a singular time}
+\label{sec:bulkstate:spike}
+
+The sharpest feature of the helix run is $\gamma_1\approx-9.7J$, with
+$\gamma_3\approx+9.6J$, at $Jt=222.60$. There
+$\lvert\Gamma_{01,10}\rvert=1.07\times10^{-4}$: the conditional bulk states
+$\ket{\phi_{01}}$ and $\ket{\phi_{10}}$ are nearly orthogonal, and the
+logarithmic derivative $\dot\Gamma_{01,10}/\Gamma_{01,10}$ is amplified.
+Because every $\Gamma_{ab}$ is nonzero on the sampled grid, this is a tall
+but finite excursion, not a singular time in the sense of
+Sec.~\ref{sec:singular}. The reduced state remains smooth, and the smallest
+partial-transpose eigenvalue is still positive there ($\lambda=0.04864$).
+The spike therefore precedes, and is not the cause of, the first entangled
+window.
+
+The recurring dips of $\lvert\Gamma_{01,10}\rvert$ are explained by
+interference among the conditional eigenstates. Projecting the helix onto
+the eight most populated eigenstates of $H_{01}$ and $H_{10}$ captures
+$98.4\%$ of its weight in each branch. Interference at the corresponding
+conditional energy differences reproduces $\lvert\Gamma_{01,10}(t)\rvert$
+with correlation $0.9991$ over the full grid. These eight modes alone give
+$\lvert\Gamma_{01,10}(222.60)\rvert=2.2\times10^{-3}$. The remaining
+$1.6\%$ of the weight sharpens the cancellation to the exact
+$1.07\times10^{-4}$. No rigid rotation of the helix is needed to explain the
+dips.
+
+\subsection{Entanglement windows of the helix}
+\label{sec:bulkstate:windows}
+
+Let $\lambda(t)$ be the smallest eigenvalue of $\rho_{AB}^{T_B}(t)$, with
+normalized eigenvector $w(t)$. When $\lambda$ is simple, the derivative
+terms of $w$ cancel, giving
+$\dot\lambda=\langle w\vert\dot\rho_{AB}^{T_B}\vert w\rangle$. This slope
+can be split in two ways:
+\begin{equation}
+ \dot\lambda=\sum_{a<b}\Bigl[\tfrac{d}{dt}\ln\lvert\Gamma_{ab}\rvert\,R_{ab}
+ +\dot\theta_{ab}\,P_{ab}\Bigr]
+ =s_H+s_D,
+ \qquad R_{ab}-iP_{ab}=\tfrac12\Gamma_{ab}\bar w_{a_Ab_B}w_{b_Aa_B}.
+ \label{eq:slopesplit}
+\end{equation}
+Here $\Gamma_{ab}=\lvert\Gamma_{ab}\rvert e^{i\theta_{ab}}$. The first
+splitting separates overlap \emph{magnitude} from overlap \emph{phase}. The
+second separates the Hamiltonian part
+$s_H=\langle w\vert(-i[\Heff,\rho])^{T_B}\vert w\rangle$ from the dissipator
+part $s_D$. In $s_H$ the local fields drop out, so only the bulk-mediated
+coupling $J_{zz}$ contributes.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{rlrrrr}
+\toprule
+$Jt$ & Event & Magnitude & Phase & Hamiltonian & Dissipator\\
+\midrule
+278.6396 & birth & $-2.129$ & $-1.351$ & $-0.076$ & $-3.403$\\
+344.7238 & death & $1.996$ & $0.025$ & $-0.041$ & $2.061$\\
+477.3746 & birth & $-0.185$ & $-0.279$ & $-0.010$ & $-0.455$\\
+490.7473 & death & $1.106$ & $-0.284$ & $-0.167$ & $0.990$\\
+499.3189 & birth & $-0.975$ & $-0.426$ & $-0.393$ & $-1.009$\\
+\bottomrule
+\end{tabular}
+\caption{Contributions to $d\lambda/d(Jt)$ at the five helix crossings, in
+units of $10^{-3}$. Each pair of columns sums to the same slope, which
+agrees with a finite difference.}
+\label{tab:crossings}
+\end{table}
+
+Table~\ref{tab:crossings} lists the three windows $[278.64,344.72]$,
+$[477.37,490.75]$ and $[499.32,500]$. At the first birth the dissipator
+supplies about $98\%$ of the downward slope. At the first death, the
+changing overlap magnitudes supply nearly all of the upward slope. At the
+crossings the gap to the next eigenvalue is $0.12$--$0.24$ and
+$\min\lvert\Gamma_{ab}\rvert\ge0.027$, so Eq.~\eqref{eq:slopesplit} is
+well conditioned there. The first birth occurs when
+$\lvert\Gamma_{01,10}\rvert$ has revived to $0.62$ after the $Jt=222.60$
+dip. The first death is not caused by the entangling phase wrapping
+around. It occurs because $\lvert\Gamma_{01,10}\rvert$ drops back to $0.22$
+in the eight-mode beat.
+
+\subsection{What pattern of coherences entangles the probes}
+\label{sec:bulkstate:pattern}
+
+Since all populations stay at $\tfrac14$, entanglement can come only from
+the arrangement of the six coherences. Two exact statements fix the
+structure.
+
+\emph{Factorization.} If $\Gamma=\Gamma^A\otimes\Gamma^B$, then
+$\Gamma_{00,01}=\Gamma_{10,11}$ and $\Gamma_{00,10}=\Gamma_{01,11}$, and
+$\rho_{AB}=\rho_A\otimes\rho_B$. Entanglement therefore requires the
+coherence of $B$ to depend on the state of $A$, i.e.\ information about $A$
+must reach the far end of the chain. The dependence can be a phase or a
+magnitude. With the entangling phase
+\begin{equation}
+ \chi(t)=\arg\bigl[\Gamma_{00,01}\Gamma_{10,11}^*\bigr],\qquad
+ \chi_{\mathrm{alt}}(t)=\arg\bigl[\Gamma_{00,10}\Gamma_{01,11}^*\bigr],\qquad
+ -2J_{zz}=\tfrac12(\dot\chi+\dot\chi_{\mathrm{alt}}),
+ \label{eq:chi}
+\end{equation}
+the pure-phase case $\Gamma_{ab}=e^{-i(\theta_a-\theta_b)}$ is locally
+equivalent to $\mathrm{CZ}(\chi)\ket{++}$, with concurrence
+$\lvert\sin(\chi/2)\rvert$. Magnitudes alone can also entangle. An equal
+mixture of $\mathrm{CZ}(\pm\alpha)\ket{++}$ has real $\Gamma$ and $\chi=0$,
+yet $\lambda_{\min}=-0.068$ at $\alpha=1$.
+
+\emph{Double-flip coherences alone cannot entangle.} For the X state with
+only $\Gamma_{00,11}$ and $\Gamma_{01,10}$ nonzero,
+$\lambda_{\min}(\rho_X^{T_B})=\tfrac14\bigl(1-\max(\lvert\Gamma_{00,11}\rvert,\lvert\Gamma_{01,10}\rvert)\bigr)\ge0$.
+
+For the helix, $\max\lvert\chi\rvert=2.467$~rad, with
+$\lvert\chi-\chi_{\mathrm{alt}}\rvert<10^{-12}$. All three controls lose
+local coherence ($\min\mathrm{coh}_A\in[0.039,0.284]$) without
+correlated revivals of the overlaps.
+
+A phenomenological family makes the threshold explicit. Take single-flip
+coherences $p,q$, double-flip coherence $R=pqr$ and phase $\theta$. Then
+\begin{equation}
+ \lambda_{\min}\bigl(\rho^{T_B}\bigr)
+ =\tfrac14\Bigl(1-pqr-\sqrt{(p-q)^2+4pq\sin^2(\theta/2)}\Bigr).
+ \label{eq:B1}
+\end{equation}
+For uncorrelated dephasing ($r=1$, $p=q$), entanglement needs
+$p>\sqrt2-1\approx0.414$. The helix has $p\approx0.27$ at the birth. It
+entangles only because its dephasing is correlated: $R\approx0.67$,
+$r\approx9$. Using the instantaneous $(p,q,r,\theta)$ of the helix,
+Eq.~\eqref{eq:B1} predicts the first birth at $Jt^*=266.5$, $4.4\%$ before
+the observed $278.64$.
+
+\subsection{Necessary conditions valid for any bulk state}
+\label{sec:bulkstate:bounds}
+
+Fix $(H_E,g_A,g_B)$. By the local-filter identity, any pure product probe
+input with coherence on both spins entangles iff
+$\rho_{AB}=\tfrac14\Gamma$ does. Three bounds hold for every $\omega_E$:
+\begin{enumerate}
+\item \emph{Convexity.} $\Gamma$ is affine in $\omega_E$, so
+$\omega_E=\sum_kp_k\omega_E^{(k)}$ gives
+$\mathcal N(t)\le\sum_kp_k\mathcal N^{(k)}(t)$. Mixing bulk states can only
+suppress entanglement.
+\item \emph{Single-flip bound.} Split $\Gamma=\Gamma_X+\Gamma_{\mathrm{single}}$.
+Weyl's inequality gives
+$\lambda\ge\tfrac14\bigl(1-\max(\lvert\Gamma_{00,11}\rvert,\lvert\Gamma_{01,10}\rvert)-\lVert\Gamma_{\mathrm{single}}^{T_B}\rVert_\infty\bigr)$.
+In particular, vanishing single-flip coherences imply $\mathcal N=0$.
+\item \emph{Purity ball.} Since $\Tr\rho^{T_B}=1$ and
+$\Tr[(\rho^{T_B})^2]=\Tr\rho^2$,
+\begin{equation}
+ S(t)\equiv\sum_{a<b}\lvert\Gamma_{ab}(t)\rvert^2\le\tfrac23
+ \;\Longrightarrow\;\mathcal N(t)=0,
+ \label{eq:purityball}
+\end{equation}
+whatever the phases of the $\Gamma_{ab}$.
+\end{enumerate}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lcccc}
+\toprule
+Preparation & time with $S>\tfrac23$ & $S(278.64)$ & $\min_t\max_{\mathrm{single}}\lvert\Gamma_{ab}\rvert$ & Entangled\\
+\midrule
+Helix & $78\%$ & $1.201$ & $0.084$ & yes\\
+Random product & $100\%$ & $0.760$ & $0.081$ & no\\
+Polarized $+z$ & $56\%$ & $0.393$ & $0.071$ & no\\
+N\'eel $z$ & $100\%$ & $1.415$ & $0.304$ & no\\
+\bottomrule
+\end{tabular}
+\caption{Necessary conditions on the archived grid.}
+\label{tab:bounds}
+\end{table}
+
+Every preparation satisfies these necessary conditions for long stretches
+(Table~\ref{tab:bounds}). The N\'eel state keeps \emph{more} coherence than
+the helix. Loss of coherence therefore does not explain why the controls
+stay separable; what matters is how the coherences are arranged. Bulk
+purity alone is neither necessary nor sufficient. A pure state need not
+entangle, e.g.\ if the conditional action factorizes across $A$ and $B$, or
+if the state spreads over many levels and self-dephases. A mixed state can
+entangle, because $\lambda(t)$ is continuous in $\omega_E$.
+
+\subsection{Mechanism: spectral concentration and degeneracy}
+\label{sec:bulkstate:mechanism}
+
+\emph{Spectral concentration.} An exact identity,
+$H_{00}+H_{11}-H_{01}-H_{10}=0$, gives the zero-sum rule
+\begin{equation}
+ \sum_{n=1}^{2^N}\bigl(E_n^{00}+E_n^{11}-E_n^{01}-E_n^{10}\bigr)=0 .
+ \label{eq:sumrule}
+\end{equation}
+The mediated Ising splittings $\omega_n$ of the bulk levels therefore have
+both signs. A preparation spread over many eigenspaces averages them out.
+At the same time, it dephases the single-flip coherences through the spread
+of first-order shifts. The controls are of this kind. Their participation
+ratios are $\mathrm{PR}=418,87,48$, with $\mathrm{PR}_{\mathrm{eig}}=255,39,38$
+eigenspaces. They carry positive and negative splittings with weights of
+roughly $0.36/0.64$, and they dephase on $\tau_{\mathrm{deph}}J=161$--$273$,
+well before the phase needed for entanglement could build up
+($t_\chi J=467$--$1035$). The helix lies in a single eigenspace
+($\mathrm{PR}_{\mathrm{eig}}=1$).
+
+\emph{Diagnostics} supporting this picture:
+\begin{itemize}
+\item $979$ of the $1024$ eigenstates of $H_E$ entangle the probes on
+$[0,500]$, with $\max\mathcal N=0.49$. Among the archived preparations, the
+helix was simply the only eigenstate.
+\item The same helix ket evolved without the boundary fields of
+Eq.~\eqref{eq:HEbnd} spreads over levels ($\mathrm{PR}=56$) and gives
+$\max\mathcal N=1.4\times10^{-16}$.
+\item Perturbing the helix away from the $E=7/8$ eigenspace smoothly erases
+$\mathcal N(t)$.
+\end{itemize}
+
+\emph{Degeneracy.} The level $E=7/8$ is $8$-fold degenerate, and the gap to
+the nearest other (coupled) level is $1.99\times10^{-3}J\ll g$. So the helix
+is not in the isolated, weak-coupling regime. Let $P$ project onto this
+level. One finds $P(S_1^z+S_N^z)P=0$ identically, so
+$PV_{00}P=PV_{11}P=0$, which protects $\lvert\Gamma_{00,11}\rvert$ in
+$[0.71,0.89]$. Meanwhile $PV_{01}P=-PV_{10}P=gPS_1^zP$ splits the helix
+equally over eight first-order energies. Their beating produces the dips of
+$\lvert\Gamma_{01,10}\rvert$ (Sec.~\ref{sec:bulkstate:spike}) and the later
+revivals that open the windows (Sec.~\ref{sec:bulkstate:windows}).
+Degeneracy thus separates two regimes; it does not by itself decide
+whether $\mathcal N>0$:
+\begin{itemize}
+\item For a non-degenerate eigenstate with gap $\Delta E\gg g$ (the
+dispersive regime), $\lvert\Gamma_{ab}\rvert=1-O(g^2/\Delta E^2)$, and the rates show no spikes. The
+entangling splitting is
+$E^{00}+E^{11}-E^{01}-E^{10}=g_Ag_B\chi_{1N}+O(g^4/\Delta E^3)$, with
+$\chi_{1N}=2\operatorname{Re}\sum_{m\ne0}\bra{E_0}S_1^z\ket{E_m}\bra{E_m}S_N^z\ket{E_0}/(E_0-E_m)$.
+\item Inside a degenerate eigenspace, the probe fields act through
+$A_{\mathcal D}=PS_1^zP$ and $B_{\mathcal D}=PS_N^zP$. If
+$[A_{\mathcal D},B_{\mathcal D}]=0$, as for the helix, first-order
+entanglement vanishes for every $\omega_E$ on the eigenspace. Entanglement
+then needs second-order dressing to coincide with an overlap revival.
+\end{itemize}
+This qualifies the earlier hypothesis that degeneracy is the origin of the
+large rate peaks. Degeneracy, with $g$ far above the gap, does produce the
+$O(g)$ splittings and the deep overlap dips. Entanglement, however, is
+governed by spectral concentration and by the protected double-flip
+coherence.
+
+\emph{Further checks.}
+\begin{itemize}
+\item \emph{Lieb--Robinson bound.} The far-end response $\lvert\mathrm{signal}_N\rvert$ first
+exceeds $10^{-6}$ at $Jt=5.87$ (helix) and $3.79$--$4.02$ (controls).
+\item \emph{Two-site bulk} (diagnostic, exactly solvable). The singlet and
+$\ket{T_0}$ entangle immediately, with
+$\lambda_{\min}\simeq-g^2J^2t^4/288$. The states $\ket{\uparrow\downarrow}$
+and $\ket{\uparrow\uparrow}$ never entangle: the first because opposite
+splittings cancel, the second because its conditional energies are
+additive. The analytic curves match the numerics to $5.7\times10^{-14}$.
+\item \emph{Coupling dependence} (diagnostic). The first birth occurs at
+$Jt^*=477.56,278.64,485.54$ for $g=0.05,0.10,0.20$. This is not the
+$1/g^2$ scaling of the dispersive regime. For $g\le0.1$, $gJt^*\approx24$--$28$
+tracks the $O(1/g)$ revival of the eight modes.
+\item \emph{Entangling-phase slope.} Over $[0,500]$, $\chi$ grows at
+$2.839\times10^{-3}J$. The dressed eight-state prediction is
+$2.900\times10^{-3}J$ ($2.1\%$ difference).
+\end{itemize}
+
+\subsection{Open questions}
+\label{sec:bulkstate:open}
+\begin{enumerate}
+\item Scan $g\in\{0.005,0.01,0.02\}$ for the helix, to cross from $g\gg$
+gap to $g\ll$ gap ($g\approx2\times10^{-3}$).
+\item Run an isolated non-degenerate eigenstate across $g$, to test the
+dispersive predictions directly.
+\item Prepare a single eigenstate of $PS_1^zP$ inside the $E=7/8$ level,
+which should remove the eight-mode dip and the rate spike.
+\item Decide whether any preparation produces an exact zero of some
+$\Gamma_{ab}$, i.e.\ a true singular time (Sec.~\ref{sec:singular}).
+\end{enumerate}
 
 \part{Exchange coupling}
 \label{part:exchange}

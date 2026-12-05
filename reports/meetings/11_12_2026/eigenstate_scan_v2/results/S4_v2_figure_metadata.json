@@ -1,0 +1,151 @@
+{
+  "stride": 1,
+  "n_state_figures": 36,
+  "per_state": {
+    "A0": {
+      "used_expanded_mz": false,
+      "max_abs_mz": 0.18109160957463402
+    },
+    "A1": {
+      "used_expanded_mz": false,
+      "max_abs_mz": 0.4638232352968657
+    },
+    "A2": {
+      "used_expanded_mz": false,
+      "max_abs_mz": 0.2775883657822355
+    },
+    "A3": {
+      "used_expanded_mz": false,
+      "max_abs_mz": 0.10866787949305479
+    },
+    "A4": {
+      "used_expanded_mz": true,
+      "max_abs_mz": 0.044807451953486094
+    },
+    "A5": {
+      "used_expanded_mz": false,
+      "max_abs_mz": 0.09987368941001519
+    },
+    "A6": {
+      "used_expanded_mz": false,
+      "max_abs_mz": 0.27461547947236864
+    },
+    "A7": {
+      "used_expanded_mz": false,
+      "max_abs_mz": 0.46436544933957846
+    },
+    "B0": {
+      "used_expanded_mz": false,
+      "max_abs_mz": 0.178242591671443
+    },
+    "B1": {
+      "used_expanded_mz": false,
+      "max_abs_mz": 0.45275800306478864
+    },
+    "B2": {
+      "used_expanded_mz": false,
+      "max_abs_mz": 0.23864676055524128
+    },
+    "B3": {
+      "used_expanded_mz": false,
+      "max_abs_mz": 0.11473104888263158
+    },
+    "B4": {
+      "used_expanded_mz": false,
+      "max_abs_mz": 0.05397254791299918
+    },
+    "B5": {
+      "used_expanded_mz": false,
+      "max_abs_mz": 0.1295045545487496
+    },
+    "B6": {
+      "used_expanded_mz": false,
+      "max_abs_mz": 0.23907146136103474
+    },
+    "B7": {
+      "used_expanded_mz": false,
+      "max_abs_mz": 0.45228670246009417
+    },
+    "B_00": {
+      "used_expanded_mz": true,
+      "max_abs_mz": 0.0024784968288408694
+    },
+    "B_01": {
+      "used_expanded_mz": false,
+      "max_abs_mz": 0.2425100787180972
+    },
+    "B_02": {
+      "used_expanded_mz": true,
+      "max_abs_mz": 0.0048847676316212
+    },
+    "B_03": {
+      "used_expanded_mz": false,
+      "max_abs_mz": 0.39365013715683056
+    },
+    "B_04": {
+      "used_expanded_mz": true,
+      "max_abs_mz": 0.006055888135824916
+    },
+    "B_05": {
+      "used_expanded_mz": true,
+      "max_abs_mz": 0.011046651257207574
+    },
+    "B_06": {
+      "used_expanded_mz": true,
+      "max_abs_mz": 0.002339583328589648
+    },
+    "B_07": {
+      "used_expanded_mz": true,
+      "max_abs_mz": 0.007756535202473033
+    },
+    "B_08": {
+      "used_expanded_mz": false,
+      "max_abs_mz": 0.26732680382383606
+    },
+    "B_09": {
+      "used_expanded_mz": false,
+      "max_abs_mz": 0.21322603034234783
+    },
+    "B_10": {
+      "used_expanded_mz": false,
+      "max_abs_mz": 0.17951151601263593
+    },
+    "B_11": {
+      "used_expanded_mz": false,
+      "max_abs_mz": 0.1957546667122192
+    },
+    "B_12": {
+      "used_expanded_mz": false,
+      "max_abs_mz": 0.2736491731898107
+    },
+    "B_13": {
+      "used_expanded_mz": false,
+      "max_abs_mz": 0.26376958596077155
+    },
+    "B_14": {
+      "used_expanded_mz": false,
+      "max_abs_mz": 0.19926449853787068
+    },
+    "B_15": {
+      "used_expanded_mz": false,
+      "max_abs_mz": 0.28642576044158585
+    },
+    "B_16": {
+      "used_expanded_mz": false,
+      "max_abs_mz": 0.23533145122108762
+    },
+    "B_17": {
+      "used_expanded_mz": false,
+      "max_abs_mz": 0.2525226814512157
+    },
+    "B_18": {
+      "used_expanded_mz": true,
+      "max_abs_mz": 0.002342478600497827
+    },
+    "B_19": {
+      "used_expanded_mz": true,
+      "max_abs_mz": 0.0017691743853302591
+    }
+  },
+  "elapsed_seconds": 43.37370009999722
+}

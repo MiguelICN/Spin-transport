@@ -1,0 +1,13 @@
+{
+  "sets": [
+    "A",
+    "Aprime",
+    "B"
+  ],
+  "stride": 1,
+  "n_states": 36,
+  "n_batches": 1836,
+  "workers": 12,
+  "pool_elapsed_seconds": 969.2620990998112,
+  "total_elapsed_seconds": 1024.7015891999472
+}
