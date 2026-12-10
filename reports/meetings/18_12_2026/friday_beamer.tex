@@ -1,0 +1,86 @@
+% Friday 18 Dec 2026: designing the bulk state.
+% Build from this meeting folder:
+%   pdflatex -synctex=1 -interaction=nonstopmode -halt-on-error friday_beamer.tex
+%   bibtex friday_beamer
+%   pdflatex -synctex=1 -interaction=nonstopmode -halt-on-error friday_beamer.tex
+%   pdflatex -synctex=1 -interaction=nonstopmode -halt-on-error friday_beamer.tex
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\graphicspath{{./}{../../}{../../Figures/}}
+\usepackage{amsmath,amssymb,mathtools,booktabs,array}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[numbers,sort&compress]{natbib}
+\renewcommand{\bibsection}{}
+\providecommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}
+
+\definecolor{ink}{RGB}{25,43,60}
+\definecolor{accent}{RGB}{0,110,125}
+\definecolor{muted}{RGB}{95,110,125}
+\definecolor{brick}{RGB}{185,55,45}
+\setbeamercolor{normal text}{fg=ink,bg=white}
+\setbeamercolor{structure}{fg=accent}
+\setbeamercolor{frametitle}{fg=accent}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{bibliography item}[text]
+\setbeamertemplate{footline}[frame number]
+\setbeamersize{text margin left=8mm,text margin right=8mm}
+\setbeamertemplate{itemize item}{\small$\bullet$}
+
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\ZZ}{\mathrm{ZZ}}
+\newcommand{\dmat}{\mathsf d}
+\newcommand{\Heff}{H_{\mathrm{eff}}}
+
+
+\title{Two edge spins with Ising coupling to an XXZ bulk}
+\subtitle{Designing the bulk state that entangles the probes}
+\author{Spin transport project}
+\date{18 December 2026}
+
+\begin{document}
+
+\begin{frame}[plain]
+\titlepage
+\end{frame}
+
+\begin{frame}{Where we left off (11 Dec)}
+\small
+Setting: $g_A=g_B=g$, probes in $\ket{+}_A\ket{+}_B$, $H_{\rm bnd}=0$, so $\rho_{AB}(t)=\Gamma(t)/4$.
+\begin{itemize}\setlength\itemsep{3pt}
+\item To second order in $g$, the only entangling term is a $ZZ$ phase $e^{-i\Phi S_A^zS_B^z}$, set by the two-time bulk response $\langle[Z_1(\tau_1),Z_N(\tau_2)]\rangle$.
+\item Bulk correlations only produce correlated dephasing, which never entangles.
+\item Entanglement starts once $\Phi$ beats the dephasing threshold; no immediate birth in the real chain.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{The idea: designing the bulk state}
+\label{fr:idea}
+\small
+\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}
+\textbf{Idea.} For a bulk eigenstate $\ket n$ of $H_E$, each probe configuration $a$ only shifts its energy to $E_a$. The part of $E_a$ proportional to $s_A^as_B^a$ is the $ZZ$ phase, so its rate is \emph{static}:
+\[
+\dot\Phi=c_n=E_{00}+E_{11}-E_{01}-E_{10}\approx g^2\,\frac{\partial^2E_n}{\partial h_1\,\partial h_N},
+\]
+the edge--edge static susceptibility (the $\omega\to0$ limit of the response $\chi_{1N}$).
+\textbf{Dephasing} is set by how much $\ket n$ deforms, i.e.\ by the overlaps $|\langle n_a|n\rangle|$ (fidelity susceptibility). Peak entanglement at $t\approx\pi/|c_n|$.
+
+\medskip
+\textbf{Plan}
+\begin{itemize}\setlength\itemsep{3pt}
+\item Design criterion: choose $\ket n$ with large $|c_n|$ and all overlaps near 1, from the spectrum alone (no time evolution).
+\item Trade-off: with a gap $\delta$ to the levels coupled by the edge spins, $c_n\propto g^2/\delta$ but dephasing $\propto g^2/\delta^2$.
+\item Dependence on the anisotropy $\Delta$ ($J$ sets the time unit and the light-cone time).
+\item Check against the full dynamics: designed states vs.\ the ground state over long times.
+\item Limits: second order in $g$; non-stationary states and levels degenerate within an $M$ sector.
+\end{itemize}
+\end{frame}
+
+\end{document}
