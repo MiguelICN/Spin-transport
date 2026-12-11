@@ -1765,6 +1765,951 @@ which should remove the eight-mode dip and the rate spike.
 $\Gamma_{ab}$, i.e.\ a true singular time (Sec.~\ref{sec:singular}).
 \end{enumerate}
 
+% ======================================================================
+% Results presented at the meeting of 11 December 2026
+% (reports/meetings/11_12_2026/friday_beamer.tex)
+% ======================================================================
+\section{Ising coupling: second-order cumulant expansion and bulk response}
+\label{sec:cumulant}
+
+Section~\ref{sec:zz} reduced the exact Ising dynamical map to entrywise
+multiplication by the six conditional bulk overlaps $\Gamma_{ab}(t)$, and
+Section~\ref{sec:bulkstate} showed numerically that bulk eigenstates
+entangle the probes whereas generic superpositions lose coherence before
+an entangling phase can accumulate. To identify which physical process in
+the XXZ bulk generates probe entanglement---and why bulk correlations
+alone cannot---we pass to the interaction picture with respect to $H_E$
+and expand $\ln\Gamma_{ab}(t)$, rather than $\Gamma_{ab}(t)$ itself, in
+powers of the probe--bulk coupling $g$.
+
+Within this section we write $\langle X\rangle\equiv\Tr_E(\omega_E X)$
+and $\delta X\equiv X-\langle X\rangle$ for bulk operators. To keep direct
+correspondence with the cumulant and linear-response formalism,
+$\kappa_n(t)=O(g^n)$ denotes the $n$-th cumulant in the expansion of
+$\ln\Gamma_{ab}(t)$ for a fixed pair $(a,b)$ and $\kappa(t)$ denotes the
+crossed second-order response coefficient; both are dimensionless and
+distinct from the instantaneous coherence damping rates $\kappa_{ab}(t)$
+of Eq.~\eqref{eq:kappaomega}. Likewise, $\chi_{jk}(\tau_1,\tau_2)$
+denotes the two-time bulk spin susceptibility rather than the phase
+combinations $\chi,\chi_{\mathrm{alt}}$ of Eq.~\eqref{eq:chi}.
+
+\subsection{Non-factorization of the Schur multiplier and the field-free setting}
+\label{sec:cumulant:setting}
+
+For two qubits, the partially transposed density matrix
+$\rho_{AB}^{T_B}(t)$ can possess at most one negative eigenvalue. Writing
+$\lambda_{\min}(t)=\min\spec\rho_{AB}^{T_B}(t)$, entanglement across
+$A|B$ holds iff $\lambda_{\min}(t)<0$, and the negativity of
+Appendix~\ref{app:observables} reduces to
+$\mathcal N_{A|B}(\rho_{AB})=\max\{0,-\lambda_{\min}(t)\}$.
+
+By Eq.~\eqref{eq:schur}, the bulk enters the two-probe evolution
+$\rho_{AB}(t)=\Gamma(t)\circ\rho_{AB}(0)$ exclusively through the
+correlation matrix $\Gamma(t)$. For a pure bulk preparation
+$\omega_E=\ket{\psi_0}\bra{\psi_0}$ (or by purifying a mixed $\omega_E$
+with an ancilla that does not participate in the dynamics),
+\begin{equation}
+ \Gamma_{ab}(t)=\langle\phi_b(t)\vert\phi_a(t)\rangle,\qquad
+ \ket{\phi_a(t)}=U_a(t)\ket{\psi_0},\qquad a=(a_A,a_B).
+\end{equation}
+If the conditional evolution records the two probes into separate factors,
+$\ket{\phi_{a_A a_B}(t)}=\ket{\alpha_{a_A}(t)}\otimes\ket{\beta_{a_B}(t)}$
+with normalized kets $\ket{\alpha_{a_A}},\ket{\beta_{a_B}}$, then
+$\Gamma_{a_A a_B,\,b_A b_B}(t)
+=\langle\alpha_{b_A}\vert\alpha_{a_A}\rangle
+ \langle\beta_{b_B}\vert\beta_{a_B}\rangle$, i.e.\
+$\Gamma(t)=\Gamma^A(t)\otimes\Gamma^B(t)$, where $\Gamma^A$ and
+$\Gamma^B$ are $2\times2$ correlation matrices with unit diagonal. On any
+product input $\rho_A\otimes\rho_B$, the Schur product distributes over
+the tensor product,
+\begin{equation}
+ (\Gamma^A\otimes\Gamma^B)\circ(\rho_A\otimes\rho_B)
+ =(\Gamma^A\circ\rho_A)\otimes(\Gamma^B\circ\rho_B),
+ \label{eq:schurfactor}
+\end{equation}
+producing a valid product density matrix because single-qubit Schur
+multiplication by a positive matrix with unit diagonal is CPTP. By
+linearity, any convex mixture of factorized correlation matrices,
+\begin{equation}
+ \Gamma(t)=\sum_x p_x\,\Gamma^{A,x}(t)\otimes\Gamma^{B,x}(t),\qquad
+ p_x\ge0,\quad \sum_x p_x=1,
+ \label{eq:separablegamma}
+\end{equation}
+maps every separable input
+$\rho_{AB}(0)=\sum_y q_y\,\rho_A^y\otimes\rho_B^y$ to the convex
+combination
+$\sum_{x,y}p_x q_y\,(\Gamma^{A,x}\circ\rho_A^y)\otimes
+(\Gamma^{B,x}\circ\rho_B^y)$ of product states, which remains separable.
+Generating probe entanglement from a separable input therefore requires a
+multiplier $\Gamma(t)$ that is \emph{not} of the
+form~\eqref{eq:separablegamma}: the conditional bulk states must acquire
+a joint, coherent dependence on both probe configurations.
+
+To isolate the bulk mechanism responsible for such a multiplier without
+extrinsic symmetry breaking, we specialize henceforth to the simplest
+symmetric setting:
+\begin{enumerate}
+\item Equal probe--bulk couplings, $g_A=g_B=g$.
+\item Field-free open XXZ bulk ($H_{\mathrm{bnd}}=0$), given by
+Eq.~\eqref{eq:bulk},
+\begin{equation}
+ H_E=J\sum_{j=1}^{N-1}
+ \bigl(S_j^xS_{j+1}^x+S_j^yS_{j+1}^y+\Delta S_j^zS_{j+1}^z\bigr),
+ \qquad
+ H_a=H_E+V_a,\qquad
+ V_a=g\bigl(s_A^a S_1^z+s_B^a S_N^z\bigr).
+ \label{eq:fieldfreeHa}
+\end{equation}
+\item When evaluating probe entanglement directly, the probes are
+prepared in $\ket{+}_A\ket{+}_B$, so that $\rho_{AB}(t)=\tfrac14\Gamma(t)$
+at all times [Eq.~\eqref{eq:reconstruction}] and entanglement is
+certified by $\lambda_{\min}(\Gamma^{T_B}/4)<0$ (which, by
+ Eq.~\eqref{eq:cgen}, is also necessary and sufficient for $\Lambda_t$ to
+entangle any separable probe state).
+\end{enumerate}
+The cumulant expansion derived below applies directly to the matrix
+elements $\Gamma_{ab}(t)$ for an arbitrary bulk density matrix $\omega_E$,
+and therefore characterizes the entire channel $\Lambda_t$. In the
+absence of boundary fields, $H_E$ conserves the total bulk magnetization
+$M_E=\sum_{j=1}^N S_j^z$ and commutes with both spatial reflection
+$R:\,j\leftrightarrow N+1-j$ and global spin reversal
+$\prod_{j=1}^N\sigma_j^x$; consequently, opposite-$M_E$ sectors are
+degenerate and degenerate multiplets can also occur within $M_E=0$.
+
+\subsection{Interaction picture and failure of a direct Dyson truncation}
+\label{sec:cumulant:dyson}
+
+\paragraph{Step 1: interaction picture with respect to the bulk.}
+Each conditional Hamiltonian in Eq.~\eqref{eq:fieldfreeHa} separates into
+the bare bulk generator $H_E$ and the boundary perturbation $V_a$, whose
+operator support is restricted to sites $1$ and $N$ with $c$-number
+coefficients $s_A^a,s_B^a=\pm\tfrac12$ fixed by the probe configuration.
+Factoring out the bare bulk evolution via
+$U_a(t)=e^{-iH_Et}U_a^I(t)$, differentiation gives
+$\frac{d}{dt}U_a^I(t)=-iV_a(t)U_a^I(t)$ with $U_a^I(0)=I_E$, whose
+solution is the time-ordered exponential
+\begin{equation}
+ U_a^I(t)=\mathcal T\exp\!\left[-i\int_0^t d\tau\,V_a(\tau)\right],
+ \qquad
+ V_a(\tau)=e^{iH_E\tau}V_ae^{-iH_E\tau}
+ =g\bigl(s_A^a Z_1(\tau)+s_B^a Z_N(\tau)\bigr),
+ \label{eq:UIdef}
+\end{equation}
+in terms of the Heisenberg-picture boundary spin operators
+$Z_j(\tau)=e^{iH_E\tau}S_j^ze^{-iH_E\tau}$ ($j\in\{1,N\}$). Substituting
+$U_a(t)=e^{-iH_Et}U_a^I(t)$ and
+$U_b(t)^\dagger=U_b^{I\dagger}(t)e^{iH_Et}$ into Eq.~\eqref{eq:gamma}
+cancels the bare bulk propagators in the middle:
+\begin{equation}
+ \Gamma_{ab}(t)
+ =\Tr_E\bigl[\omega_E\,U_b^{I\dagger}(t)\,e^{iH_Et}e^{-iH_Et}\,U_a^I(t)\bigr]
+ =\bigl\langle U_b^{I\dagger}(t)\,U_a^I(t)\bigr\rangle .
+ \label{eq:gammaIP}
+\end{equation}
+All dependence on $H_E$ now enters through the time evolution of the two
+boundary operators $Z_1(\tau)$ and $Z_N(\tau)$ over $\tau\in[0,t]$.
+
+\paragraph{Step 2: why a direct Dyson truncation fails.}
+Expanding $U_a^I(t)$ and $U_b^{I\dagger}(t)$ in a Dyson series generates
+a power series for $\Gamma_{ab}(t)$ in the integrated perturbation
+$\int_0^t V_a(\tau)\,d\tau=O(gt)$. Truncating $\Gamma_{ab}(t)$ itself at
+second order in $g$ is therefore valid only at short times $gt\ll1$. The
+regimes relevant to coherence decay and entanglement generation occur at
+much longer times: mean-field phases become of order unity at $gt\sim1$,
+and a second-order bulk-mediated entangling phase reaches order unity
+only on timescales $t\sim(g^2/J)^{-1}$, where $gt\sim J/g\gg1$ at weak
+coupling.
+
+A static classical-field benchmark makes the breakdown explicit. Take two
+configurations $(a,b)$ that differ only on probe $A$ ($s_B^a=s_B^b$, so
+the site-$N$ coupling cancels), and replace the operator $Z_1(\tau)$ by a
+time-independent classical Gaussian random variable $h$ of mean $\bar h$
+and variance $\sigma^2$. With $\delta=g(s_A^a-s_A^b)=\pm g$, the exact
+overlap and its $O(g^2)$ Dyson truncation are
+\begin{align}
+ \Gamma_{ab}^{\mathrm{exact}}(t)
+ &=\bigl\langle e^{-i\delta ht}\bigr\rangle_h
+ =e^{-i\delta\bar ht}\,e^{-\frac12\delta^2\sigma^2t^2},
+ \label{eq:classicalexact}\\
+ \Gamma_{ab}^{\mathrm{Dyson}}(t)
+ &=1-i\delta\bar ht-\tfrac12\delta^2(\bar h^2+\sigma^2)t^2 .
+ \label{eq:classicaldyson}
+\end{align}
+Once $\lvert\delta\rvert\sqrt{\bar h^2+\sigma^2}\,t\gtrsim1$,
+Eq.~\eqref{eq:classicaldyson} fails qualitatively in three ways:
+\begin{enumerate}
+\item \emph{Loss of contractivity.} Its squared modulus is
+$\lvert\Gamma_{ab}^{\mathrm{Dyson}}(t)\rvert^2
+=1-\delta^2\sigma^2t^2+\tfrac14\delta^4(\bar h^2+\sigma^2)^2t^4$.
+When $\sigma=0$ (a deterministic field),
+$\lvert\Gamma_{ab}^{\mathrm{Dyson}}(t)\rvert^2
+=1+\tfrac14(\delta\bar ht)^4>1$ for every $t>0$, violating
+Eq.~\eqref{eq:correlation}; for any $(\bar h,\sigma)\ne(0,0)$ it diverges
+as $t^4$ at large $t$.
+\item \emph{Phase stalling.} For $\bar h\ne0$, the real part of
+Eq.~\eqref{eq:classicaldyson} goes to $-\infty$ quadratically while the
+imaginary part grows only linearly, so
+$\arg\Gamma_{ab}^{\mathrm{Dyson}}(t)$ saturates below $\pi$ in magnitude
+instead of winding linearly as $-\delta\bar ht$.
+\item \emph{Unphysical sign reversal.} For $\bar h=0$ and $\sigma>0$,
+$\Gamma_{ab}^{\mathrm{Dyson}}(t)=1-\tfrac12\delta^2\sigma^2t^2$ crosses
+zero at $\lvert\delta\rvert\sigma t=\sqrt2$ and becomes negative instead
+of decaying monotonically as a Gaussian.
+\end{enumerate}
+By contrast, the logarithm
+$\ln\Gamma_{ab}^{\mathrm{exact}}(t)
+=-i\delta\bar ht-\tfrac12\delta^2\sigma^2t^2$ contains \emph{only} $O(g)$
+and $O(g^2)$ terms: truncating $\ln\Gamma_{ab}(t)$ at second order in $g$
+is exact at all times for a Gaussian classical field. In the quantum XXZ
+bulk, $Z_1(\tau)$ and $Z_N(\tau)$ are noncommuting operators, so cumulants
+of order $g^3$ and higher generally do not vanish; they quantify
+non-Gaussian multi-time fluctuations of the boundary spins, while the
+second-order cumulant exponentiates the leading phases and Gaussian
+dephasing uniformly in time as long as those higher cumulants remain
+small.
+
+\subsection{Second-order cumulant expansion: connected correlation and linear response}
+\label{sec:cumulant:derivation}
+
+\paragraph{Step 2a: second-order Dyson terms as Taylor coefficients.}
+Write the interaction-picture perturbation of Eq.~\eqref{eq:UIdef}
+compactly over the boundary set $\{1,N\}$ as
+\begin{equation}
+ V_a(\tau)=\sum_{j\in\{1,N\}}x_j^a\,Z_j(\tau),\qquad
+ x_1^a=g\,s_A^a,\qquad x_N^a=g\,s_B^a .
+ \label{eq:xboundary}
+\end{equation}
+For a fixed configuration pair $(a,b)$, define the boundary difference
+and sum coefficients
+\begin{equation}
+ \xi_j=x_j^a-x_j^b,\qquad \bar x_j=x_j^a+x_j^b\qquad (j\in\{1,N\}),
+ \label{eq:xibarx}
+\end{equation}
+each of which takes values in $\{0,\pm g\}$ because
+$s_i^a,s_i^b\in\{\pm\tfrac12\}$. Expanding $U_a^I(t)$ to second order in
+$g$ and taking the Hermitian conjugate for branch $b$---which reverses
+the operator product in the double integral while preserving the domain
+$0\le\tau_2<\tau_1\le t$---gives
+\begin{align}
+ U_a^I(t)&=I_E-i\int_0^t d\tau\,V_a(\tau)
+ -\iint_{0\le\tau_2<\tau_1\le t}d\tau_1\,d\tau_2\,
+  V_a(\tau_1)V_a(\tau_2)+O(g^3),\\
+ U_b^{I\dagger}(t)&=I_E+i\int_0^t d\tau\,V_b(\tau)
+ -\iint_{0\le\tau_2<\tau_1\le t}d\tau_1\,d\tau_2\,
+  V_b(\tau_2)V_b(\tau_1)+O(g^3).
+\end{align}
+Multiplying the two expansions and retaining terms through $O(g^2)$,
+\begin{align}
+ U_b^{I\dagger}(t)U_a^I(t)
+ &=I_E-i\int_0^t d\tau\,\bigl[V_a(\tau)-V_b(\tau)\bigr]
+  +\int_0^t d\tau_1\int_0^t d\tau_2\,V_b(\tau_1)V_a(\tau_2)\notag\\
+ &\quad-\iint_{0\le\tau_2<\tau_1\le t}d\tau_1\,d\tau_2\,
+  \bigl[V_a(\tau_1)V_a(\tau_2)+V_b(\tau_2)V_b(\tau_1)\bigr]+O(g^3),
+\end{align}
+where the full-square integral combines the $O(g)$ factors from opposite
+branches and the time-ordered integral collects the $O(g^2)$ terms within
+each single branch. Define the integrated boundary magnetizations and raw
+two-time boundary moments
+\begin{equation}
+ m_j(t)=\int_0^t d\tau\,\langle Z_j(\tau)\rangle,\qquad
+ M_{jk}(\tau_1,\tau_2)=\langle Z_j(\tau_1)Z_k(\tau_2)\rangle
+ \qquad (j,k\in\{1,N\}).
+ \label{eq:mMdefs}
+\end{equation}
+Noting that
+$\langle V_b(\tau_2)V_b(\tau_1)\rangle
+=\sum_{j,k}x_j^b x_k^b M_{jk}(\tau_2,\tau_1)
+=\sum_{j,k}x_j^b x_k^b M_{kj}(\tau_2,\tau_1)$ upon relabelling
+$j\leftrightarrow k$, the expectation value~\eqref{eq:gammaIP} has the
+fixed-$t$ Taylor expansion in $g$
+\begin{equation}
+ \Gamma_{ab}(t)=1+\Gamma^{(1)}(t)+\Gamma^{(2)}(t)+O(g^3),
+ \label{eq:gammashortg}
+\end{equation}
+with exact $O(g)$ and $O(g^2)$ coefficients
+\begin{align}
+ \Gamma^{(1)}(t)&=-i\sum_{j\in\{1,N\}}\xi_j\,m_j(t),
+ \label{eq:Gamma1}\\
+ \Gamma^{(2)}(t)&=\sum_{j,k\in\{1,N\}}\int_0^t d\tau_1\int_0^t d\tau_2
+ \Bigl[x_j^b x_k^a\,M_{jk}(\tau_1,\tau_2)\notag\\
+ &\qquad\qquad\qquad-\Theta(\tau_1-\tau_2)\bigl(
+  x_j^a x_k^a\,M_{jk}(\tau_1,\tau_2)
+  +x_j^b x_k^b\,M_{kj}(\tau_2,\tau_1)\bigr)\Bigr],
+ \label{eq:Gamma2}
+\end{align}
+where $\Theta$ is the Heaviside step function. We do not approximate
+$\Gamma_{ab}$ by $1+\Gamma^{(1)}+\Gamma^{(2)}$; rather, $\Gamma^{(1)}$ and
+$\Gamma^{(2)}$ serve only to determine the first two cumulants at arbitrary
+$t$.
+
+\paragraph{Step 2b: matching orders in $\ln\Gamma_{ab}$.}
+At fixed $t$, $\Gamma_{ab}(t)\to1$ as $g\to0$, so on a neighborhood of
+$g=0$ we write the cumulant series
+\begin{equation}
+ \Gamma_{ab}(t)=\exp\bigl(\kappa_1(t)+\kappa_2(t)+\kappa_3(t)+\cdots\bigr),
+ \qquad \kappa_n(t)=O(g^n).
+ \label{eq:cumulantansatz}
+\end{equation}
+Expanding the exponential in powers of $g$ yields
+\begin{equation}
+ \exp(\kappa_1+\kappa_2+\cdots)
+ =1+\kappa_1+\bigl(\kappa_2+\tfrac12\kappa_1^2\bigr)+O(g^3).
+\end{equation}
+Matching powers of $g$ against Eq.~\eqref{eq:gammashortg} uniquely fixes
+the first two cumulants:
+\begin{equation}
+ \boxed{\kappa_1(t)=\Gamma^{(1)}(t)
+ =-i\sum_{j\in\{1,N\}}\xi_j\,m_j(t),\qquad
+ \kappa_2(t)=\Gamma^{(2)}(t)-\tfrac12\kappa_1(t)^2.}
+ \label{eq:k1k2match}
+\end{equation}
+In the static Gaussian example of
+Eqs.~\eqref{eq:classicalexact}--\eqref{eq:classicaldyson},
+$\Gamma^{(1)}=-i\delta\bar ht$ and
+$\Gamma^{(2)}=-\tfrac12\delta^2(\bar h^2+\sigma^2)t^2$, so
+$\kappa_2=-\tfrac12\delta^2(\bar h^2+\sigma^2)t^2
+-\tfrac12(-i\delta\bar ht)^2=-\tfrac12\delta^2\sigma^2t^2$: subtracting
+$\tfrac12\kappa_1^2$ removes the mean field from the second-order term,
+and $\kappa_{n\ge3}=0$. The second-order cumulant approximation for the
+spin chain consists of retaining $\kappa_1+\kappa_2$ in
+Eq.~\eqref{eq:cumulantansatz} and dropping $\kappa_{n\ge3}=O(g^3)$.
+
+\paragraph{Step 2c: cancellation of disconnected means.}
+Decompose each two-time moment into its connected correlator and the
+product of means,
+\begin{equation}
+ M_{jk}(\tau_1,\tau_2)=G_{jk}(\tau_1,\tau_2)
+ +\langle Z_j(\tau_1)\rangle\langle Z_k(\tau_2)\rangle,\qquad
+ G_{jk}(\tau_1,\tau_2)\equiv\bigl\langle\delta Z_j(\tau_1)\,
+ \delta Z_k(\tau_2)\bigr\rangle .
+ \label{eq:Gconnected}
+\end{equation}
+Insert the disconnected product
+$\langle Z_j(\tau_1)\rangle\langle Z_k(\tau_2)\rangle$ into
+Eq.~\eqref{eq:Gamma2}. Over the full square $[0,t]^2$, the double
+integral factors into $m_j(t)m_k(t)$. Over the triangle
+$0\le\tau_2<\tau_1\le t$, for any coefficients symmetric in $j$ and $k$
+(here $w_{jk}=x_j^a x_k^a$ or $x_j^b x_k^b$), exchanging integration
+variables $\tau_1\leftrightarrow\tau_2$ together with dummy indices
+$j\leftrightarrow k$ maps the upper triangle onto the lower triangle with
+the same integrand, so
+\begin{equation}
+ \sum_{j,k}w_{jk}\iint_{0\le\tau_2<\tau_1\le t}d\tau_1\,d\tau_2\,
+ \langle Z_j(\tau_1)\rangle\langle Z_k(\tau_2)\rangle
+ =\frac12\sum_{j,k}w_{jk}\,m_j(t)m_k(t)
+\end{equation}
+(and identically for $\langle Z_k(\tau_2)\rangle\langle Z_j(\tau_1)\rangle$).
+The disconnected part of $\Gamma^{(2)}$ is therefore
+\begin{align}
+ \Gamma^{(2)}(t)\big|_{\mathrm{means}}
+ &=\sum_{j,k}m_j(t)m_k(t)
+   \bigl(x_j^b x_k^a-\tfrac12 x_j^a x_k^a-\tfrac12 x_j^b x_k^b\bigr)\notag\\
+ &=-\frac12\sum_{j,k}(x_j^a-x_j^b)(x_k^a-x_k^b)m_j(t)m_k(t)
+  =-\frac12\Bigl(\sum_j\xi_j m_j(t)\Bigr)^2
+  =\frac12\kappa_1(t)^2 .
+\end{align}
+In Eq.~\eqref{eq:k1k2match}, $-\tfrac12\kappa_1^2$ cancels this
+contribution identically, leaving only the connected two-time correlator:
+\begin{align}
+ \kappa_2(t)&=\sum_{j,k\in\{1,N\}}\int_0^t d\tau_1\int_0^t d\tau_2
+ \Bigl[x_j^b x_k^a\,G_{jk}(\tau_1,\tau_2)\notag\\
+ &\qquad\qquad\qquad-\Theta(\tau_1-\tau_2)\bigl(
+  x_j^a x_k^a\,G_{jk}(\tau_1,\tau_2)
+  +x_j^b x_k^b\,G_{kj}(\tau_2,\tau_1)\bigr)\Bigr].
+ \label{eq:kappa2connected}
+\end{align}
+Thus $\kappa_1$ carries the phase accumulated in the mean boundary fields,
+whereas $\kappa_2$ depends solely on boundary spin fluctuations.
+
+\paragraph{Step 2d: split into symmetric correlation and linear response.}
+Because $Z_j(\tau_1)$ and $Z_k(\tau_2)$ need not commute at unequal times
+(or across sites after bulk evolution), $G_{jk}(\tau_1,\tau_2)$ is
+complex. Writing
+$\delta Z_j(\tau_1)\delta Z_k(\tau_2)
+=\tfrac12\{\delta Z_j(\tau_1),\delta Z_k(\tau_2)\}
++\tfrac12[\delta Z_j(\tau_1),\delta Z_k(\tau_2)]$ and noting that
+$[\delta Z_j,\delta Z_k]=[Z_j,Z_k]$ because $\langle Z_j\rangle$ is a
+scalar, we split
+\begin{equation}
+ G_{jk}(\tau_1,\tau_2)
+ =S_{jk}(\tau_1,\tau_2)-\frac{i}{2}\chi_{jk}(\tau_1,\tau_2),
+ \label{eq:Gsplit}
+\end{equation}
+into two real two-time kernels:
+\begin{equation}
+ S_{jk}(\tau_1,\tau_2)
+ =\tfrac12\bigl\langle\{\delta Z_j(\tau_1),\delta Z_k(\tau_2)\}\bigr\rangle,
+ \qquad
+ \chi_{jk}(\tau_1,\tau_2)
+ =i\bigl\langle[Z_j(\tau_1),Z_k(\tau_2)]\bigr\rangle .
+ \label{eq:Schi}
+\end{equation}
+Hermiticity of $\delta Z_j(\tau)$ and $Z_j(\tau)$ implies that both
+$\{\delta Z_j(\tau_1),\delta Z_k(\tau_2)\}$ and
+$i[Z_j(\tau_1),Z_k(\tau_2)]$ are Hermitian, so $S_{jk}$ and $\chi_{jk}$
+are real-valued and satisfy the exchange symmetries
+\begin{equation}
+ S_{jk}(\tau_1,\tau_2)=S_{kj}(\tau_2,\tau_1),\qquad
+ \chi_{jk}(\tau_1,\tau_2)=-\chi_{kj}(\tau_2,\tau_1).
+ \label{eq:Schisym}
+\end{equation}
+The two kernels play distinct physical roles:
+\begin{itemize}
+\item \emph{Symmetrized correlation $S_{jk}$.} This is the connected
+covariance of the boundary spin fluctuations in the unperturbed state
+$\omega_E$, present even for commuting classical random fields. Its
+double integral over $[0,t]^2$,
+\begin{equation}
+ C_{jk}(t)=\int_0^t d\tau_1\int_0^t d\tau_2\,S_{jk}(\tau_1,\tau_2),
+ \label{eq:Cjkdef}
+\end{equation}
+forms a real symmetric $2\times2$ matrix $C(t)$ on $\{1,N\}$ that is
+positive semidefinite: defining the Hermitian operator
+$Y_j(t)=\int_0^t d\tau\,\delta Z_j(\tau)$, one has
+$C_{jk}(t)=\tfrac12\langle\{Y_j(t),Y_k(t)\}\rangle$, so for every
+$v=(v_1,v_N)^{\mathsf T}\in\mathbb R^2$,
+$v^{\mathsf T}C(t)v=\langle(v_1Y_1(t)+v_NY_N(t))^2\rangle\ge0$.
+\item \emph{Response kernel $\chi_{jk}$.} By the Kubo linear-response
+formula, perturbing the bulk Hamiltonian by a longitudinal field on site
+$k$, $H_E\to H_E-h_k(\tau)S_k^z$ for $\tau\ge0$, shifts the expectation
+value on site $j$ to first order by
+$\delta\langle Z_j(\tau_1)\rangle
+=\int_0^{\tau_1}d\tau_2\,\chi_{jk}(\tau_1,\tau_2)h_k(\tau_2)$.
+It vanishes for commuting classical variables and, for $j\ne k$, is
+suppressed outside the effective Lieb--Robinson light cone of $H_E$. Its
+retarded double integral,
+\begin{equation}
+ I_{jk}(t)=\int_0^t d\tau_1\int_0^{\tau_1}d\tau_2\,\chi_{jk}(\tau_1,\tau_2),
+ \label{eq:Ijkdef}
+\end{equation}
+is the time-integrated linear response of site $j$ over $[0,t]$ to a unit
+static field switched on at site $k$ at $\tau=0$; each conditional
+Hamiltonian $H_a=H_E+\sum_k x_k^a S_k^z$ applies precisely such a static
+boundary field $h_k=-x_k^a$.
+\end{itemize}
+
+We now substitute Eq.~\eqref{eq:Gsplit} into
+Eq.~\eqref{eq:kappa2connected}. For the symmetric part $S_{jk}$,
+Eq.~\eqref{eq:Schisym} gives $S_{kj}(\tau_2,\tau_1)=S_{jk}(\tau_1,\tau_2)$,
+and for symmetric weights $w_{jk}=w_{kj}$ the time-ordered integral over
+$\tau_1>\tau_2$ is again half the full-square integral $C_{jk}(t)$;
+completing the square as in Step~2c gives
+\begin{equation}
+ \kappa_2(t)\big|_S
+ =\sum_{j,k}\bigl(x_j^b x_k^a-\tfrac12 x_j^a x_k^a-\tfrac12 x_j^b x_k^b\bigr)
+  C_{jk}(t)
+ =-\frac12\sum_{j,k\in\{1,N\}}\xi_j\xi_k\,C_{jk}(t).
+\end{equation}
+For the antisymmetric part $-\frac{i}{2}\chi_{jk}$, splitting the full
+square $[0,t]^2$ into $\tau_1>\tau_2$ and $\tau_1<\tau_2$, swapping
+$\tau_1\leftrightarrow\tau_2$ in the second region, and applying
+$\chi_{jk}(\tau_2,\tau_1)=-\chi_{kj}(\tau_1,\tau_2)$ yields
+\begin{equation}
+ \int_0^t d\tau_1\int_0^t d\tau_2\,\chi_{jk}(\tau_1,\tau_2)
+ =I_{jk}(t)-I_{kj}(t).
+\end{equation}
+Meanwhile, in the time-ordered bracket of Eq.~\eqref{eq:kappa2connected},
+$\chi_{kj}(\tau_2,\tau_1)=-\chi_{jk}(\tau_1,\tau_2)$ reverses the sign of
+the $b$-branch term. Collecting coefficients of $\frac{i}{2}I_{jk}(t)$,
+\begin{align}
+ \kappa_2(t)\big|_\chi
+ &=-\frac{i}{2}\sum_{j,k}x_j^b x_k^a\bigl[I_{jk}(t)-I_{kj}(t)\bigr]
+   +\frac{i}{2}\sum_{j,k}\bigl(x_j^a x_k^a-x_j^b x_k^b\bigr)I_{jk}(t)\notag\\
+ &=\frac{i}{2}\sum_{j,k}\bigl[(x_j^a x_k^a-x_j^b x_k^b)
+   -(x_j^b x_k^a-x_k^b x_j^a)\bigr]I_{jk}(t)
+  =\frac{i}{2}\sum_{j,k\in\{1,N\}}\xi_j\bar x_k\,I_{jk}(t),
+\end{align}
+since $(x_j^a x_k^a-x_j^b x_k^b)-(x_j^b x_k^a-x_k^b x_j^a)
+=x_j^a(x_k^a+x_k^b)-x_j^b(x_k^b+x_k^a)=(x_j^a-x_j^b)(x_k^a+x_k^b)
+=\xi_j\bar x_k$. Adding the real and imaginary parts gives
+\begin{equation}
+ \boxed{\kappa_2(t)=-\frac12\sum_{j,k\in\{1,N\}}\xi_j\xi_k\,C_{jk}(t)
+ +\frac{i}{2}\sum_{j,k\in\{1,N\}}\xi_j\bar x_k\,I_{jk}(t).}
+ \label{eq:kappa2final}
+\end{equation}
+
+\subsection{Separation of phases, dephasing and entangling response}
+\label{sec:cumulant:separation}
+
+\paragraph{Step 3: structure of the second-order multiplier.}
+In the response sum of Eq.~\eqref{eq:kappa2final}, the diagonal ($j=k$)
+terms vanish identically for every pair $(a,b)$:
+\begin{equation}
+ \xi_j\bar x_j=(x_j^a-x_j^b)(x_j^a+x_j^b)=(x_j^a)^2-(x_j^b)^2=0,
+\end{equation}
+because $(s_i^a)^2=\tfrac14$ for every configuration $a$ (indeed, local
+self-responses $I_{11}$ and $I_{NN}$ drop out even when $g_A\ne g_B$).
+Only the cross-boundary responses $I_{1N}$ and $I_{N1}$ survive. With
+$x_1^a=gs_A^a$ and $x_N^a=gs_B^a$, expand
+\begin{align}
+ \xi_1\bar x_N&=g^2(s_A^a-s_A^b)(s_B^a+s_B^b)=g^2(P_{ab}+Q_{ab}),\\
+ \xi_N\bar x_1&=g^2(s_B^a-s_B^b)(s_A^a+s_A^b)=g^2(P_{ab}-Q_{ab}),
+\end{align}
+where
+\begin{equation}
+ P_{ab}=s_A^a s_B^a-s_A^b s_B^b,\qquad
+ Q_{ab}=s_A^a s_B^b-s_A^b s_B^a
+ \label{eq:PQdefs}
+\end{equation}
+are the same-configuration and crossed bilinear combinations of the probe
+spins. Thus
+\begin{equation}
+ \frac{i}{2}\bigl(\xi_1\bar x_N I_{1N}+\xi_N\bar x_1 I_{N1}\bigr)
+ =\frac{i}{2}g^2\Bigl[P_{ab}\bigl(I_{1N}+I_{N1}\bigr)
+  +Q_{ab}\bigl(I_{1N}-I_{N1}\bigr)\Bigr].
+\end{equation}
+Define the symmetric Ising phase $\Phi(t)$, the antisymmetric crossed
+coefficient $\kappa(t)$, and the configuration phases $\theta_a(t)$ by
+\begin{equation}
+ \Phi(t)=-\frac{g^2}{2}\bigl[I_{1N}(t)+I_{N1}(t)\bigr],\qquad
+ \kappa(t)=\frac{g^2}{2}\bigl[I_{1N}(t)-I_{N1}(t)\bigr],\qquad
+ \theta_a(t)=\Phi(t)\,s_A^a s_B^a .
+ \label{eq:Phikappadefs}
+\end{equation}
+Exponentiating $\kappa_1(t)+\kappa_2(t)$ gives the second-order cumulant
+expression for the Schur multiplier:
+\begin{equation}
+ \boxed{\Gamma_{ab}(t)\simeq
+ e^{-i\sum_{j\in\{1,N\}}\xi_j m_j(t)}\,
+ e^{-\frac12\sum_{j,k\in\{1,N\}}\xi_j\xi_k C_{jk}(t)}\,
+ e^{i\kappa(t)Q_{ab}}\,
+ e^{-i[\theta_a(t)-\theta_b(t)]}.}
+ \label{eq:gamma2cumulant}
+\end{equation}
+
+Each factor has a distinct physical origin:
+\begin{enumerate}
+\item The first factor,
+$e^{-ig m_1(t)(s_A^a-s_A^b)}e^{-ig m_N(t)(s_B^a-s_B^b)}$, is unitary
+conjugation by the local probe rotation
+$e^{-ig m_1(t)S_A^z}\otimes e^{-ig m_N(t)S_B^z}$ generated by the mean
+boundary magnetizations.
+\item The second factor is real and positive, describing correlated
+Gaussian dephasing controlled by the $2\times2$ covariance matrix
+$C(t)\succeq0$.
+\item Under spatial reflection $R:\,j\leftrightarrow N+1-j$, the
+field-free Hamiltonian satisfies $RH_ER^\dagger=H_E$ and
+$RZ_1(\tau)R^\dagger=Z_N(\tau)$. Whenever the bulk state is reflection
+invariant ($R\omega_ER^\dagger=\omega_E$),
+$\chi_{1N}(\tau_1,\tau_2)=\chi_{N1}(\tau_1,\tau_2)$, so
+$I_{1N}(t)=I_{N1}(t)$ and the crossed coefficient vanishes:
+$\kappa(t)=0$.
+\item The fourth factor $e^{-i(\theta_a-\theta_b)}$ is unitary
+conjugation by the two-probe Ising evolution
+$\mathcal Z_{\Phi(t)}(X)
+=e^{-i\Phi(t)S_A^zS_B^z}X\,e^{i\Phi(t)S_A^zS_B^z}$. Probe $A$ acts as a
+static boundary field on site $1$ whose propagated response at site $N$
+acts on probe $B$, and reciprocally from $B$ to $A$; the sum of the two
+directed responses drives $\Phi(t)$.
+\end{enumerate}
+
+To extract $\Phi(t)$ directly from the six exact overlaps without
+evaluating two-time bulk integrals, order the basis as
+$(1,2,3,4)\equiv(00,01,10,11)$ and set $\varphi(t)=\Phi(t)/4$. On the
+single-flip pairs $(1,2)$ and $(3,4)$ only probe $B$ flips ($\xi_1=0$,
+$\xi_N=g$), with $P_{12}=-P_{34}=\tfrac12$ and
+$Q_{12}=-Q_{34}=-\tfrac12$, so the local phase $-gm_N$ cancels in
+$\Gamma_{12}\Gamma_{34}^*$ and Eq.~\eqref{eq:gamma2cumulant} gives
+$\arg(\Gamma_{12}\Gamma_{34}^*)=-\Phi-\kappa+O(g^3)=-4\varphi-\kappa+O(g^3)$.
+Similarly, on $(1,3)$ and $(2,4)$ only probe $A$ flips ($\xi_1=g$,
+$\xi_N=0$), with $P_{13}=-P_{24}=\tfrac12$ and
+$Q_{13}=-Q_{24}=+\tfrac12$, giving
+$\arg(\Gamma_{13}\Gamma_{24}^*)=-4\varphi+\kappa+O(g^3)$. With phases
+continued continuously from zero at $t=0$, averaging the two combinations
+cancels $\kappa(t)$ as well:
+\begin{equation}
+ \varphi(t)=\frac{\Phi(t)}{4}
+ =-\frac18\Bigl[\arg\bigl(\Gamma_{12}(t)\Gamma_{34}^*(t)\bigr)
+  +\arg\bigl(\Gamma_{13}(t)\Gamma_{24}^*(t)\bigr)\Bigr]+O(g^3).
+ \label{eq:phiextract}
+\end{equation}
+In the notation of Eq.~\eqref{eq:chi}, this is
+$\varphi(t)=-\tfrac18[\chi(t)+\chi_{\mathrm{alt}}(t)]+O(g^3)$.
+
+\paragraph{Roles of correlation and response in probe entanglement.}
+Equation~\eqref{eq:gamma2cumulant} cleanly separates the non-entangling
+bulk fluctuations from the entangling response.
+
+\begin{proposition}\label{prop:cumulantsep}
+Let $\Gamma^{(2\mathrm{c})}(t)$ denote the second-order multiplier on the
+right-hand side of Eq.~\eqref{eq:gamma2cumulant}, and define the Schur map
+$\mathcal D_t(X)=D(t)\circ X$ with entries
+$D_{ab}(t)=e^{-i\sum_{j\in\{1,N\}}\xi_j m_j(t)}
+ e^{-\frac12\sum_{j,k\in\{1,N\}}\xi_j\xi_k C_{jk}(t)}$.
+\begin{enumerate}
+\item For every $t\ge0$, $\mathcal D_t$ is a CPTP convex mixture of
+product $z$ rotations on $A$ and $B$, and therefore preserves separability
+of all probe inputs even when $C_{1N}(t)\ne0$.
+\item When $\kappa(t)=0$, the second-order map factors as
+$\Lambda_t^{(2\mathrm{c})}=\mathcal D_t\circ\mathcal Z_{\Phi(t)}
+=\mathcal Z_{\Phi(t)}\circ\mathcal D_t$. When $\kappa(t)\ne0$, for every
+probe operator $X$ the partial transpose of
+$\Lambda_t^{(2\mathrm{c})}(X)$ satisfies
+\begin{equation}
+ \bigl[\Lambda_t^{(2\mathrm{c})}(X)\bigr]^{T_B}
+ =V_{\kappa(t)}\,\bigl[(\mathcal D_t\circ\mathcal Z_{\Phi(t)})(X)\bigr]^{T_B}
+  V_{\kappa(t)}^\dagger,\qquad
+ V_\kappa=e^{i\kappa S_A^zS_B^z},
+ \label{eq:kappaconjugation}
+\end{equation}
+so the crossed phase $\kappa(t)$ leaves the partial-transpose spectrum of
+the second-order output invariant.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Since $C(t)$ is real symmetric and positive semidefinite, there exists a
+centered Gaussian probability measure $\mu_{C(t)}$ on $\mathbb R^2$ (supported
+on a subspace when $\det C(t)=0$) with covariance matrix $C(t)$, whose
+characteristic function is
+\begin{equation}
+ e^{-\frac12\sum_{j,k\in\{1,N\}}\xi_j\xi_k C_{jk}(t)}
+ =\int_{\mathbb R^2}e^{-i(\xi_1 h_1+\xi_N h_N)}\,d\mu_{C(t)}(h_1,h_N).
+\end{equation}
+With $\xi_1=g(s_A^a-s_A^b)$ and $\xi_N=g(s_B^a-s_B^b)$, the integrand is
+a factorized multiplier of the continuous form~\eqref{eq:separablegamma},
+so
+\begin{equation}
+ \mathcal D_t(X)=\int_{\mathbb R^2}
+ \bigl[U_A(h_1)\otimes U_B(h_N)\bigr]\,X\,
+ \bigl[U_A(h_1)\otimes U_B(h_N)\bigr]^\dagger\,d\mu_{C(t)}(h_1,h_N),
+\end{equation}
+with local unitaries $U_A(h_1)=e^{-ig[m_1(t)+h_1]S_A^z}$ and
+$U_B(h_N)=e^{-ig[m_N(t)+h_N]S_B^z}$. Averaging product unitaries over a
+probability measure is CPTP and maps separable states to separable
+states, proving~(1).
+
+For~(2), entrywise multiplication commutes, so at $\kappa=0$ one has
+$\Gamma^{(2\mathrm{c})}\circ X
+=D\circ\mathcal Z_\Phi(X)=\mathcal Z_\Phi(D\circ X)$. For $\kappa\ne0$,
+set $M=(\mathcal D_t\circ\mathcal Z_{\Phi(t)})(X)$, so that
+$[\Lambda_t^{(2\mathrm{c})}(X)]_{ab}=e^{i\kappa Q_{ab}}M_{ab}$. Under
+partial transposition on $B$, the $(a,b)=(a_A a_B,\,b_A b_B)$ entry draws
+from the pair $\tilde a=(a_A,b_B)$, $\tilde b=(b_A,a_B)$, for which
+Eq.~\eqref{eq:PQdefs} gives
+\begin{equation}
+ Q_{\tilde a\tilde b}
+ =s_A^{\tilde a}s_B^{\tilde b}-s_A^{\tilde b}s_B^{\tilde a}
+ =s_A^a s_B^a-s_A^b s_B^b=P_{ab}.
+\end{equation}
+Consequently,
+\begin{equation}
+ \bigl[(e^{i\kappa Q}\circ M)^{T_B}\bigr]_{ab}
+ =e^{i\kappa Q_{\tilde a\tilde b}}(M^{T_B})_{ab}
+ =e^{i\kappa s_A^a s_B^a}(M^{T_B})_{ab}\,e^{-i\kappa s_A^b s_B^b}
+ =\bigl(V_\kappa M^{T_B}V_\kappa^\dagger\bigr)_{ab},
+\end{equation}
+which is Eq.~\eqref{eq:kappaconjugation}. Since $V_\kappa$ is unitary,
+conjugation by $V_\kappa$ preserves all eigenvalues.
+\end{proof}
+
+Proposition~\ref{prop:cumulantsep} shows that, to second order in $g$,
+pre-existing bulk spin correlations $S_{1N}$ never entangle the probes:
+they only correlate the classical dephasing noise across the two ends.
+Probe entanglement from a separable preparation requires a nonzero
+symmetric bulk response $\Phi(t)$ large enough for the induced Ising gate
+$\mathcal Z_{\Phi(t)}$ to overcome the accumulated dephasing in
+$\mathcal D_t$.
+
+\subsection{Short-time locality bound, dephasing threshold and onset in the chain}
+\label{sec:cumulant:onset}
+
+\paragraph{Short-time scaling of response versus dephasing.}
+Expand the Heisenberg boundary operators in nested commutators,
+$Z_j(\tau)=\sum_{m=0}^\infty\frac{(i\tau)^m}{m!}
+ \operatorname{ad}_{H_E}^m(S_j^z)$, where
+$\operatorname{ad}_{H_E}(X)=[H_E,X]$. Because the open XXZ Hamiltonian of
+Eq.~\eqref{eq:fieldfreeHa} couples only nearest neighbors across $N-1$
+bonds, $\operatorname{ad}_{H_E}^m(S_1^z)$ acts nontrivially at most on
+sites $\{1,\ldots,\min(N,1+m)\}$, while
+$\operatorname{ad}_{H_E}^n(S_N^z)$ acts at most on sites
+$\{\max(1,N-n),\ldots,N\}$. Operators on disjoint site sets commute, so
+$[\operatorname{ad}_{H_E}^m(S_1^z),\operatorname{ad}_{H_E}^n(S_N^z)]=0$
+whenever $1+m<N-n$, i.e.\ for $m+n<N-1$. The earliest nonvanishing terms
+in $\chi_{1N}(\tau_1,\tau_2)=i\langle[Z_1(\tau_1),Z_N(\tau_2)]\rangle$
+therefore require $m+n=N-1$ nested commutators with $H_E$, giving
+$\chi_{1N}(\tau_1,\tau_2)=O(J^{N-1}\tau^{N-1})$ as $\tau_1,\tau_2\to0$
+(and likewise for $\chi_{N1}$). Integrating over $0\le\tau_2\le\tau_1\le t$
+in Eq.~\eqref{eq:Ijkdef} adds two powers of $t$, so
+\begin{equation}
+ \Phi(t)=O\bigl(g^2 J^{N-1}t^{N+1}\bigr)\quad (t\to0),\qquad
+ 1-\lvert\Gamma_{ab}(t)\rvert\simeq\tfrac12\xi^{\mathsf T}C(t)\xi .
+ \label{eq:shorttimescaling}
+\end{equation}
+From $Z_j(\tau)=S_j^z+i\tau[H_E,S_j^z]+O(\tau^2)$, the covariance integral
+satisfies $C_{jk}(t)=\tfrac12\langle\{\delta S_j^z,\delta S_k^z\}\rangle t^2
++O(J^2t^4)$. Thus $1-\lvert\Gamma_{ab}(t)\rvert$ grows quadratically as
+$O(g^2t^2)$ whenever the initial boundary variance along $\xi$ is nonzero,
+and starts at $O(g^2J^2t^4)$ (or higher even order) when the initial
+boundary variance vanishes, as for a computational-basis product state
+along $z$.
+
+\paragraph{Equal-single-flip threshold.}
+When the four single-flip overlaps share a common magnitude
+$q_1=\lvert\Gamma_{00,01}\rvert=\lvert\Gamma_{00,10}\rvert
+=\lvert\Gamma_{01,11}\rvert=\lvert\Gamma_{10,11}\rvert$, the double-flip
+magnitudes are $q_2=\lvert\Gamma_{00,11}\rvert$ and
+$q_3=\lvert\Gamma_{01,10}\rvert$, and the phases reduce (up to local $z$
+rotations, which drop out of $\spec\rho_{AB}^{T_B}$) to the Ising phase
+$\theta=(\varphi,-\varphi,-\varphi,\varphi)$ with real positive double-flip
+entries ($\theta_{00}-\theta_{11}=\theta_{01}-\theta_{10}=0$), the
+partially transposed matrix $4\rho_{AB}^{T_B}=\Gamma^{T_B}$ commutes with
+$\sigma_A^x\otimes\sigma_B^x$ and splits into two $2\times2$ blocks. On
+the even-parity basis
+$\{(\ket{00}+\ket{11})/\sqrt2,\,(\ket{01}+\ket{10})/\sqrt2\}$ the block is
+$\bigl(\begin{smallmatrix}1+q_3&2q_1\cos2\varphi\\
+2q_1\cos2\varphi&1+q_2\end{smallmatrix}\bigr)$, which is isospectral to
+the even-parity block of $\Gamma$ itself and hence positive semidefinite
+whenever $\Gamma\succeq0$. On the odd-parity basis
+$\{(\ket{00}-\ket{11})/\sqrt2,\,(\ket{01}-\ket{10})/\sqrt2\}$ the block is
+\begin{equation}
+ \begin{pmatrix}
+  1-q_3 & 2iq_1\sin2\varphi\\
+  -2iq_1\sin2\varphi & 1-q_2
+ \end{pmatrix},
+ \label{eq:oddblock}
+\end{equation}
+whose trace $(1-q_2)+(1-q_3)\ge0$ is nonnegative and whose smaller
+eigenvalue (divided by $4$) is
+\begin{equation}
+ \lambda_-^{\mathrm{odd}}
+ =\frac18\Bigl[(1-q_2)+(1-q_3)
+  -\sqrt{(q_2-q_3)^2+16q_1^2\sin^22\varphi}\Bigr].
+ \label{eq:lambdaodd}
+\end{equation}
+Entanglement ($\lambda_{\min}<0$) therefore occurs in this symmetric
+ansatz iff $\det$ of Eq.~\eqref{eq:oddblock} is negative:
+\begin{equation}
+ \boxed{2q_1\lvert\sin2\varphi\rvert>\sqrt{(1-q_2)(1-q_3)}.}
+ \label{eq:toythreshold}
+\end{equation}
+Single-flip coherence $q_1$ multiplies the $ZZ$ phase drive directly, so
+$q_1$ must remain appreciable; the double-flip losses enter only through
+their geometric mean, so keeping \emph{either} $q_2$ or $q_3$ close to
+unity lowers the threshold. Whenever single-flip magnitudes differ or
+additional phases are present, entanglement is decided directly by the
+exact spectrum $\lambda_{\min}(\Gamma^{T_B}/4)<0$.
+
+For a chain of length $N>2$, if the right-hand side of
+Eq.~\eqref{eq:toythreshold} has a nonvanishing $O(t^2)$ or $O(t^4)$
+leading term at short times, the $O(t^{N+1})$ drive on the left-hand side
+is strictly smaller as $t\to0^+$, ruling out immediate entanglement birth
+at $t=0^+$.
+
+\paragraph{Numerical onset in the field-free $N=10$ chain.}
+Table~\ref{tab:fieldfree} summarizes exact conditional-propagator runs for
+$N=10$, $J=1$, $\Delta=\tfrac12$, $g=0.1$, $H_{\mathrm{bnd}}=0$ and probes
+in $\ket{++}$ on $0\le Jt\le500$ (coarse scan step $\Delta(Jt)=0.5$, with
+short-time onset refined at $\Delta(Jt)=0.05$).
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lrrrrr}
+\toprule
+Bulk preparation & $Jt_{\mathrm{onset}}$ & $\max_{Jt\le500}\mathcal N$
+ & $\min_t q_{\mathrm{single}}$ & $\min_t\lvert\Gamma_{00,11}\rvert$
+ & $\min_t\lvert\Gamma_{01,10}\rvert$\\
+\midrule
+Ground state ($M_E=0$) & $8.9$ & $0.1703$ & $0.9877$ & $0.9856$ & $0.9637$\\
+N\'eel along $z$ ($M_E=0$) & $44.8$ & $0.1139$ & $0.8450$ & $0.8506$ & $0.8695$\\
+Fixed random product & --- & $0$ & $0.0317$ & $0.0314$ & $0.9353$\\
+Haar-random pure state & --- & $0$ & $0.0308$ & $0.0288$ & $0.9020$\\
+Rainbow Bell-pair state & --- & $0$ & $0.0070$ & $3.6\times10^{-5}$ & $0.8684$\\
+Polarized along $+z$ ($M_E=5$) & --- & $0$ & $1$ & $1$ & $1$\\
+\bottomrule
+\end{tabular}
+\caption{Representative bulk preparations for the field-free $N=10$ XXZ
+chain ($J=1$, $\Delta=\tfrac12$, $g=0.1$, $H_{\mathrm{bnd}}=0$, probes in
+$\ket{++}$) over $0\le Jt\le500$. Here $\min_t q_{\mathrm{single}}$ is the
+minimum over $t$ and over the four single-flip pairs; dashes indicate
+$\lambda_{\min}(t)\ge0$ throughout the sampled grid.}
+\label{tab:fieldfree}
+\end{table}
+
+The numerical runs confirm each feature of the expansion and threshold
+analysis:
+\begin{itemize}
+\item \emph{Delayed onset and short-time powers.} At $N=10$ the earliest
+power allowed for the second-order response is $t^{N+1}=t^{11}$. Neither
+the ground state (quadratic initial dephasing, $1-\lvert\Gamma_{12}\rvert\propto t^2$)
+nor the N\'eel state (zero initial boundary variance, hence quartic leading
+dephasing $\propto t^4$) entangles immediately: $\lambda_{\min}(t)$ stays
+positive until $Jt\simeq8.9$ for the ground state and $Jt\simeq44.8$ for
+the N\'eel state.
+\item \emph{Spectral scan vs.\ generic superpositions.} In a uniform scan
+of $20$ bulk eigenstates across the spectrum (level indices
+$n=\operatorname{round}(1023\,i/19)$, $i=0,\ldots,19$, chosen within
+definite-$M_E$ sectors), all $20$ eigenstates develop probe entanglement
+on $Jt\le500$. By contrast, the fixed random product state, the
+Haar-random state, and the concentric Bell-pair (``rainbow'') state
+$\bigotimes_{k=1}^{5}(\ket{\uparrow\uparrow}+\ket{\downarrow\downarrow})/\sqrt2$
+pairing sites $(k,11-k)$ remain separable at all sampled times through
+$Jt=500$. In particular, although sites $1$ and $N$ are maximally
+entangled initially in the rainbow state, that initial correlation enters
+only the non-entangling covariance $C_{1N}(t)$, while multi-level
+dephasing suppresses its single-flip overlaps below $10^{-2}$.
+\item \emph{Additive-energy control.} The fully polarized state
+$\ket{\uparrow}^{\otimes N}$ is a simultaneous eigenstate of all four
+$H_a$, with eigenvalues
+$E_a=\tfrac14(N-1)J\Delta+\tfrac{g}{2}(s_A^a+s_B^a)$ additive in the two
+probe spin signs. Because no $s_A^a s_B^a$ cross term is present, all
+coherence magnitudes equal unity, $\Phi(t)\equiv0$, and the probes evolve
+solely by local $z$ rotations, remaining separable at all times.
+\item \emph{Mixture with the first excited level.} Mixing the ground state
+with weight $p$ in the first excited level (an equal mixture of the
+$M_E=\pm1$ doublet) reduces the maximum negativity observed on
+$0\le Jt\le500$ smoothly from $0.170$ ($p=0$) to $0.134$ ($p=0.1$) and
+$0.073$ ($p=0.5$). These are finite-window values rather than saturated
+peaks, since the pure ground-state negativity is still increasing at
+$Jt=500$.
+\end{itemize}
+
+\subsection{Exactly solvable two-spin bulk (\texorpdfstring{$N=2$}{N=2})}
+\label{sec:cumulant:dimer}
+
+Setting $N=2$ reduces the bulk to a single XXZ bond,
+$H_E=J(S_1^xS_2^x+S_1^yS_2^y+\Delta S_1^zS_2^z)$, with conditional
+perturbations $V_a=g(s_A^a S_1^z+s_B^a S_2^z)$. Because both $H_E$ and
+$V_a$ conserve $M_E=S_1^z+S_2^z$, the four-dimensional bulk decouples into
+three invariant sectors:
+\begin{itemize}
+\item \emph{Polarized sectors $M_E=\pm1$ ($\ket{\uparrow\uparrow}$ and
+$\ket{\downarrow\downarrow}$).} Each sector is one-dimensional with exact
+conditional energy
+$E_a=\tfrac{J\Delta}{4}\pm\tfrac{g}{2}(s_A^a+s_B^a)$. Being additive in
+$s_A^a$ and $s_B^a$, these energies generate only local probe phases
+($\lvert\Gamma_{ab}\rvert=1$, $\Phi=0$) and never entangle the probes.
+\item \emph{Zero-magnetization sector $M_E=0$
+($\{\ket{\uparrow\downarrow},\ket{\downarrow\uparrow}\}$).} In this
+two-level subspace, $S_1^z+S_2^z=0$, $S_1^z-S_2^z=\sigma^z$,
+$S_1^xS_2^x+S_1^yS_2^y=\tfrac12\sigma^x$, and $S_1^zS_2^z=-\tfrac14I_2$,
+so the conditional Hamiltonian reduces to
+\begin{equation}
+ H_a\big|_{M_E=0}
+ =-\frac{J\Delta}{4}I_2+\frac{J}{2}\sigma^x
+  +\frac{g}{2}(s_A^a-s_B^a)\sigma^z .
+ \label{eq:HdimerM0}
+\end{equation}
+The anisotropy $\Delta$ produces only a configuration-independent energy
+shift and drops out of all overlaps $\Gamma_{ab}(t)$ for $N=2$.
+\end{itemize}
+
+Within $M_E=0$, the four configurations split into two pairs:
+\begin{enumerate}
+\item For $a\in\{00,11\}$ ($s_A^a=s_B^a$), the boundary field vanishes on
+$M_E=0$, so $H_{00}\big|_{M_E=0}=H_{11}\big|_{M_E=0}=H_E\big|_{M_E=0}$.
+Hence $U_{00}(t)=U_{11}(t)$ on $M_E=0$ and
+\begin{equation}
+ \Gamma_{00,11}(t)=1\qquad (q_2(t)\equiv1)
+ \label{eq:dimerq2}
+\end{equation}
+identically at all times for every bulk state supported in $M_E=0$.
+\item For $a\in\{01,10\}$ ($s_A^a=-s_B^a=\pm\tfrac12$),
+$H_a\big|_{M_E=0}=-\tfrac{J\Delta}{4}I_2
++\Omega(\cos\eta\,\sigma^x\pm\sin\eta\,\sigma^z)$, where the effective
+field tilts by $\pm\eta$ with $\tan\eta=g/J$ ($\cos\eta=J/(2\Omega)$,
+$\sin\eta=g/(2\Omega)$) and the level splitting is
+$2\Omega=\sqrt{J^2+g^2}$.
+\end{enumerate}
+
+Prepare the bulk in the singlet eigenstate
+$\ket{S}=(\ket{\uparrow\downarrow}-\ket{\downarrow\uparrow})/\sqrt2$
+($\sigma^x\ket{S}=-\ket{S}$, $\sigma^z\ket{S}=\ket{T_0}$, where
+$\ket{T_0}=(\ket{\uparrow\downarrow}+\ket{\downarrow\uparrow})/\sqrt2$ is
+the $M_E=0$ triplet). Applying $U_a(t)$ explicitly gives
+$\ket{\phi_{00}(t)}=\ket{\phi_{11}(t)}
+=e^{i(J\Delta/4+J/2)t}\ket{S}$ and
+$\ket{\phi_{01/10}(t)}=e^{iJ\Delta t/4}
+[(\cos\Omega t+i\cos\eta\sin\Omega t)\ket{S}
+ \mp i\sin\eta\sin\Omega t\,\ket{T_0}]$.
+All six overlaps follow in closed form:
+\begin{align}
+ \Gamma_{00,11}(t)&=1,\qquad
+ \Gamma_{01,10}(t)=q_3(t)=1-2\sin^2\!\eta\,\sin^2\Omega t\ge\cos2\eta,
+ \label{eq:dimerq3}\\
+ \Gamma_{00,01}(t)&=\Gamma_{00,10}(t)=\Gamma_{01,11}^*(t)=\Gamma_{10,11}^*(t)
+ =q_1(t)\,e^{-2i\varphi(t)}
+ =e^{iJt/2}\bigl(\cos\Omega t-i\cos\eta\sin\Omega t\bigr),
+ \label{eq:dimersingle}
+\end{align}
+with single-flip magnitude
+\begin{equation}
+ q_1(t)=\sqrt{1-\sin^2\!\eta\,\sin^2\Omega t}\ge\cos\eta .
+ \label{eq:dimerq1}
+\end{equation}
+Dephasing is therefore strictly bounded ($\cos\eta=J/\sqrt{J^2+g^2}$ and
+$\cos2\eta=(J^2-g^2)/(J^2+g^2)$ remain close to unity at weak coupling;
+at $g/J=0.1$, $q_1\ge0.9950$ and $q_3\ge0.9802$). Because
+$\cos\Omega t-i\cos\eta\sin\Omega t$ winds clockwise around the origin by
+$-\Omega t$ per period up to bounded oscillations, Eq.~\eqref{eq:dimersingle}
+gives $-2\varphi(t)=-(\Omega-J/2)t+\text{oscillations}$, so the Ising
+phase $\Phi(t)=4\varphi(t)$ grows linearly at the static second-difference
+rate of the conditional eigenenergies
+($E_{00}=E_{11}=-\tfrac{J\Delta}{4}-\tfrac{J}{2}$,
+$E_{01}=E_{10}=-\tfrac{J\Delta}{4}-\Omega$):
+\begin{equation}
+ \Phi(t)=c\,t+\text{bounded oscillations},\qquad
+ c=E_{00}+E_{11}-E_{01}-E_{10}
+ =\sqrt{J^2+g^2}-J=\frac{g^2}{2J}+O\!\left(\frac{g^4}{J^3}\right).
+ \label{eq:dimerrate}
+\end{equation}
+The $M_E=0$ triplet $\ket{T_0}$ ($\sigma^x=+1$) yields identical
+magnitudes $q_1(t),q_2(t),q_3(t)$ and the opposite phase rate $c\to-c$. At
+short times, expanding Eqs.~\eqref{eq:dimersingle}--\eqref{eq:dimerq1} in
+$t$ using $\Omega\sin\eta=g/2$ and $\Omega\cos\eta=J/2$ gives
+\begin{equation}
+ \varphi(t)=\frac{Jg^2t^3}{48}+O(t^5),\qquad
+ 1-q_1(t)=\frac{g^2t^2}{8}+O(t^4),\qquad
+ 1-q_3(t)=\frac{g^2t^2}{2}+O(t^4),
+\end{equation}
+confirming the general $O(g^2J^{N-1}t^{N+1})$ response law of
+Eq.~\eqref{eq:shorttimescaling} at $N=2$.
+
+Because Eqs.~\eqref{eq:dimerq2}--\eqref{eq:dimersingle} have the exact
+equal-single-flip form with $q_2=1$, the right-hand side of
+Eq.~\eqref{eq:toythreshold} vanishes identically and
+Eq.~\eqref{eq:lambdaodd} gives the exact smallest partial-transpose
+eigenvalue
+\begin{equation}
+ \lambda_{\min}(t)
+ =\frac18\Bigl[\bigl(1-q_3(t)\bigr)
+  -\sqrt{\bigl(1-q_3(t)\bigr)^2+16q_1(t)^2\sin^22\varphi(t)}\Bigr]<0
+ \label{eq:dimerlambda}
+\end{equation}
+at every time where $\sin2\varphi(t)\ne0$ (since $q_1(t)\ge\cos\eta>0$).
+Entanglement is therefore born \emph{immediately} at $t=0^+$---expanding
+Eq.~\eqref{eq:dimerlambda} at short times reproduces
+$\lambda_{\min}(t)=-g^2J^2t^4/288+O(t^6)$, as noted in
+Sec.~\ref{sec:bulkstate:mechanism}---and reaches peak negativity
+$\mathcal N\approx\tfrac12$ (approaching a maximally entangled probe pair
+as $g/J\to0$) near $t=\pi/c$, where $\varphi=\pi/4$.
+
+Comparing initial preparations of the $N=2$ bulk summarizes the core
+mechanisms and clarifies what changes in longer chains ($N\ge3$):
+\begin{enumerate}
+\item \emph{Single eigenstates vs.\ mixtures and superpositions.} The
+eigenstates $\ket{S}$ and $\ket{T_0}$ experience bounded dephasing and
+accumulate $\Phi(t)$ linearly at rates $\pm c$. Their incoherent $50/50$
+mixture $\omega_E=\tfrac12(\ket{S}\bra{S}+\ket{T_0}\bra{T_0})$ averages
+$\Gamma^{(S)}(t)$ and $\Gamma^{(T_0)}(t)=\Gamma^{(S)*}(t)$ to the real
+matrix $\Re\Gamma^{(S)}(t)$, for which the off-diagonal drive in
+Eq.~\eqref{eq:oddblock} vanishes identically and $\rho_{AB}(t)$ remains
+separable at all times. Their coherent superposition
+$\ket{\uparrow\downarrow}=(\ket{S}+\ket{T_0})/\sqrt2$ beats between the
+two levels: $\Gamma_{00,01}(t)=\Gamma_{10,11}(t)=\Gamma_{00,10}^*(t)
+=\Gamma_{01,11}^*(t)$, so the entangling phase cancels ($\varphi(t)\equiv0$),
+$q_1(t)$ drops to $3.9\times10^{-3}$ (for $g/J=0.1$), and no entanglement
+forms.
+\item \emph{What extended chains ($N\ge3$) add.} First, $S_1^z+S_N^z$ is
+no longer conserved by $H_E$, so $q_2(t)=\lvert\Gamma_{00,11}(t)\rvert<1$;
+the threshold $\sqrt{(1-q_2)(1-q_3)}$ in Eq.~\eqref{eq:toythreshold}
+becomes strictly positive at $t>0$ and delays entanglement birth. Second,
+propagating the linear response across $N-1$ bonds suppresses the
+short-time phase to $\varphi(t)=O(g^2J^{N-1}t^{N+1})$. Third, whereas
+$\Delta$ is an inert sector-wise constant at $N=2$, for $N\ge3$ it shapes
+the many-body eigenstates and gaps of $H_E$, and thereby controls both the
+dephasing amplitude and the static $ZZ$ phase rate of each bulk level.
+\end{enumerate}
+
 \part{Exchange coupling}
 \label{part:exchange}
 

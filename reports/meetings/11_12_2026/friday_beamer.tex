@@ -51,24 +51,6 @@
 \titlepage
 \end{frame}
 
-\begin{frame}{Where we left off, and today's question}
-\small
-\textbf{Last week (4 Dec), with boundary fields $H_{\rm bnd}$.} Probes in $\ket{+}_A\ket{+}_B$: only the phantom-helix bulk entangled the probes ($\mathcal N_{\max}=0.0587$).
-\textbf{Since then} (appendix, same $H_{\rm bnd}$): the helix is not special; $33$ of $36$ bulk eigenstates entangle the probes.
-
-\bigskip
-\begin{tikzpicture}
-\node[draw=accent!60,fill=accent!6,rounded corners=1.4mm,inner sep=5pt,text width=.9\linewidth,align=left]{%
-\textbf{Today.} Which physical property of the bulk lets it entangle the probes, and what must hold for entanglement to start?
-\begin{enumerate}\setlength\itemsep{2pt}
-\item The exact reduced dynamics is a Schur dephasing channel, fixed by six overlaps $\Gamma_{ab}(t)$; entanglement needs a $\Gamma$ that does not factorize.
-\item From slide~\ref{fr:setting} on, the simplest setting: $g_A=g_B=g$, probes in $\ket{++}$, \textbf{no boundary fields}.
-\item To second order in $g$ the only entangling term is a $ZZ$ phase set by the two-time bulk \emph{response} $\langle[Z_1(\tau_1),Z_N(\tau_2)]\rangle$.
-\item Short-time response vs.\ dephasing threshold, and a toy model of $\lambda_{\min}(\rho_{AB}^{T_B})<0$, tested on the real chain.
-\end{enumerate}};
-\end{tikzpicture}
-\end{frame}
-
 \begin{frame}{Model and initial conditions}
 \label{fr:model}
 \small
@@ -235,7 +217,7 @@ H_E=J\sum_{j=1}^{N-1}\bigl(S_j^xS_{j+1}^x+S_j^yS_{j+1}^y+\Delta S_j^zS_{j+1}^z\b
 \begin{itemize}\setlength\itemsep{2pt}
 \item Conditional Hamiltonians: $H_a=H_E+g\,(s_A^aS_1^z+s_B^aS_N^z)$.
 \item Entanglement $\iff\lambda_{\min}(\Gamma^{T_B}/4)<0$; $\mathcal N=\max(0,-\lambda_{\min})$.
-\item $H_E$ conserves $M=\sum_jS_j^z$ and is symmetric under reflection $j\leftrightarrow N{+}1{-}j$ and global spin flip. Many levels are degenerate; eigenstates below are taken with definite $M$.
+\item $H_E$ conserves $M=\sum_jS_j^z$ and is symmetric under reflection $j\leftrightarrow N{+}1{-}j$ and global spin flip. Many levels are degenerate.
 \end{itemize}
 \end{columns}
 \medskip
@@ -274,70 +256,304 @@ where $Z_j(\tau)=e^{iH_E\tau}S_j^ze^{-iH_E\tau}$ and $\mathcal T$ denotes time o
 $H_E$ still determines the time dependence of the boundary operators $Z_1(\tau)$ and $Z_N(\tau)$.
 \end{frame}
 
-\begin{frame}{Step 2: Dyson expansion to second order}
+\begin{frame}{Step 2: why not simply truncate the Dyson series?}
+\label{fr:whycumulant}
+\footnotesize
+\setlength{\abovedisplayskip}{2pt}\setlength{\belowdisplayskip}{2pt}
+\setlength{\abovedisplayshortskip}{1pt}\setlength{\belowdisplayshortskip}{1pt}
+\textbf{The issue.} The Dyson series of $U^I_a$ gives $\Gamma_{ab}$ as a power series in $gt$ (one factor $\int_0^t d\tau\,V_a(\tau)$ per order): truncated, it holds only for $gt\ll1$. The dynamics we want is slower: phases of order 1, decaying coherences, and (shown later) an entangling term of second order in $g$.
+
+\smallskip
+\textbf{Simplest example.} Take $a,b$ that differ only in probe $A$ (e.g.\ $a=00$, $b=10$: $A$ flipped, $B$ unchanged, so $s_B^a=s_B^b$); replace the bulk operators by static \emph{classical numbers} (the site-$N$ part then cancels), with $Z_1\to h$ Gaussian of mean $\bar h$, spread $\sigma$. With $\delta=g\,(s_A^a-s_A^b)$:
+\[
+\text{exact: }\ \Gamma_{ab}=\bigl\langle e^{-i\delta ht}\bigr\rangle_h=e^{-i\delta\bar ht}\,e^{-\frac12\delta^2\sigma^2t^2},
+\qquad
+\text{Dyson to }O(g^2)\text{: }\ \Gamma_{ab}\simeq1-i\delta\bar ht-\tfrac12\delta^2(\bar h^2+\sigma^2)\,t^2 .
+\]
+\centering
+\includegraphics[width=.9\linewidth,height=.29\textheight,keepaspectratio]{cumulant/fig_dyson_vs_cumulant.pdf}
+
+\raggedright
+\textbf{Solid:} exact. \textbf{Red dashed:} Dyson truncated at $O(g^2)$. They agree only in the grey region. Beyond it: (a) $|\Gamma_{ab}|^2=1+\tfrac14(\delta\bar ht)^4>1$; (b) the phase stalls below $\pi$; (c) the decay turns negative.
+
+\smallskip
+\begin{tikzpicture}
+\node[draw=accent!60,fill=accent!6,rounded corners=1.4mm,inner sep=4pt,text width=.95\linewidth,align=left]{%
+\textbf{Fix: truncate $\ln\Gamma_{ab}$, not $\Gamma_{ab}$.} Here $\ln\Gamma_{ab}=-i\delta\bar ht-\tfrac12\delta^2\sigma^2t^2$ has only a first- and a second-order term, so its $O(g^2)$ truncation is exact \emph{at all times}. In the real bulk $Z_j(\tau)$ is an operator: higher orders appear and measure non-Gaussian fluctuations (Step 2b).};
+\end{tikzpicture}
+\end{frame}
+
+\begin{frame}{Step 2a: the Dyson terms of $\Gamma_{ab}$ (i): the two propagators}
 \label{fr:dyson}
 \footnotesize
 \setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
 \setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{2pt}
-\textbf{Boundary coefficients.} The indices $j,k$ run over the two coupled sites $\{1,N\}$. For configurations $(a,b)$,
-\[
-V_a(\tau)=\sum_{j\in\{1,N\}} x_j^a\,Z_j(\tau),\quad x_1^a=g\,s_A^a,\ x_N^a=g\,s_B^a;\qquad
-\xi_j=x_j^a-x_j^b,\quad \bar x_j=x_j^a+x_j^b\ \ (\text{each }0\text{ or }\pm g).
-\]
+\textbf{Role.} The Dyson series is \emph{not} used as an approximation of $\Gamma_{ab}$. We only extract its terms of order $g$ and $g^2$, which fix the coefficients of $\ln\Gamma_{ab}$ (Step 2b).
 
-\textbf{Dyson series} of each branch:
-$U^I_a(t)=1-i\!\int_0^t\!d\tau\,V_a(\tau)-\!\int_0^t\!d\tau_1\!\int_0^{\tau_1}\!d\tau_2\,V_a(\tau_1)V_a(\tau_2)+O(g^3)$.
-
-\smallskip
-\textbf{Insert in} $\Gamma_{ab}=\langle U^{I\dagger}_bU^I_a\rangle$ and expand at fixed $t$.
-\begin{itemize}\setlength\itemsep{1pt}
-\item One $V$: $-i\sum_j\xi_j\,m_j$, with $m_j=\int_0^t d\tau\,\langle Z_j(\tau)\rangle$ the mean field felt by the probe coupled to site $j$.
-\item The mixed $V_bV_a$ term integrates over the full time square. The two same-branch terms use time ordering on $a$ and reverse time ordering on $b$.
-\end{itemize}
-\textbf{Logarithm} (cumulants): $\ln\Gamma_{ab}=\kappa_1+\kappa_2+O(g^3)$, $\kappa_1=-i\sum_j\xi_jm_j$; subtracting $\tfrac12\kappa_1^2$ leaves only $\delta Z=Z-\langle Z\rangle$:
+\medskip
+\textbf{Boundary coefficients.} The indices $j,k$ run over the two coupled sites $\{1,N\}$:
 \[
-\kappa_2=\sum_{j,k\in\{1,N\}}\int_0^t\!\!\!\int_0^t\!\!d\tau_1d\tau_2\Bigl[x_j^bx_k^a\,G_{jk}(\tau_1,\tau_2)-\Theta(\tau_1-\tau_2)\bigl(x_j^ax_k^a\,G_{jk}(\tau_1,\tau_2)+x_j^bx_k^b\,G_{kj}(\tau_2,\tau_1)\bigr)\Bigr],
+V_a(\tau)=\sum_{j\in\{1,N\}}x_j^a\,Z_j(\tau),\qquad x_1^a=g\,s_A^a,\qquad x_N^a=g\,s_B^a .
 \]
+For a pair of configurations $(a,b)$ define the difference and the sum (each equal to $0$ or $\pm g$):
+\[
+\xi_j=x_j^a-x_j^b,\qquad \bar x_j=x_j^a+x_j^b .
+\]
+\textbf{Dyson series of each branch} to second order in $g$:
+\[
+U^I_a(t)=1-i\int_0^t\!d\tau\,V_a(\tau)-\int_0^t\!d\tau_1\!\int_0^{\tau_1}\!d\tau_2\,V_a(\tau_1)V_a(\tau_2)+O(g^3),
+\]
+\[
+U^{I\dagger}_b(t)=1+i\int_0^t\!d\tau\,V_b(\tau)-\int_0^t\!d\tau_1\!\int_0^{\tau_1}\!d\tau_2\,V_b(\tau_2)V_b(\tau_1)+O(g^3).
+\]
+The adjoint reverses the operator order: in $U^{I\dagger}_b$ the earlier time $\tau_2$ stands on the left.
+\end{frame}
+
+\begin{frame}{Step 2a: the Dyson terms of $\Gamma_{ab}$ (ii): the operator product}
+\label{fr:dyson2}
+\footnotesize
+\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
+\setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{2pt}
+\textbf{Multiply} $U^{I\dagger}_bU^I_a$ and keep all terms up to $O(g^2)$:
+\begin{align*}
+U^{I\dagger}_b(t)\,U^I_a(t)=1&-i\int_0^t\!d\tau\,\bigl[V_a(\tau)-V_b(\tau)\bigr]
++\underbrace{\int_0^t\!d\tau_1\!\int_0^{t}\!d\tau_2\,V_b(\tau_1)V_a(\tau_2)}_{\text{one }V\text{ from each branch}}\\
+&-\underbrace{\int_0^t\!d\tau_1\!\int_0^{\tau_1}\!d\tau_2\,\bigl[V_a(\tau_1)V_a(\tau_2)+V_b(\tau_2)V_b(\tau_1)\bigr]}_{\text{two }V\text{'s from the same branch}}+O(g^3).
+\end{align*}
+The first-order term is a single time integral. At second order, the mixed term runs over the full square $[0,t]^2$, while each same-branch term runs over the time-ordered triangle $0<\tau_2<\tau_1<t$.
+\end{frame}
+
+\begin{frame}{Step 2a: the Dyson terms of $\Gamma_{ab}$ (iii): bulk average}
+\label{fr:dyson3}
+\footnotesize
+\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
+\setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{2pt}
+\textbf{Average over the bulk.} Define the bulk mean, its time integral, and the two-time correlator
+\[
+\mu_j(\tau)=\langle Z_j(\tau)\rangle,\qquad m_j=\int_0^t\!d\tau\,\mu_j(\tau),\qquad M_{jk}(\tau_1,\tau_2)=\langle Z_j(\tau_1)Z_k(\tau_2)\rangle .
+\]
+Then $\Gamma_{ab}=1+\Gamma^{(1)}+\Gamma^{(2)}+O(g^3)$ with
+\begin{align*}
+\Gamma^{(1)}&=-i\sum_{j\in\{1,N\}}\xi_j\,m_j,\\
+\Gamma^{(2)}&=\sum_{j,k\in\{1,N\}}\begin{aligned}\Bigl[&\,x_j^bx_k^a\int_0^t\!d\tau_1\!\int_0^{t}\!d\tau_2\,M_{jk}(\tau_1,\tau_2)\\&-x_j^ax_k^a\int_0^t\!d\tau_1\!\int_0^{\tau_1}\!d\tau_2\,M_{jk}(\tau_1,\tau_2)\\&-x_j^bx_k^b\int_0^t\!d\tau_1\!\int_0^{\tau_1}\!d\tau_2\,M_{kj}(\tau_2,\tau_1)\Bigr]\end{aligned}.
+\end{align*}
 \begin{tikzpicture}
-\node[draw=accent!60,fill=accent!6,rounded corners=1.4mm,inner sep=4pt,text width=.95\linewidth,align=left]{%
-The second-order bulk input is the connected function $G_{jk}(\tau_1,\tau_2)=\langle\delta Z_j(\tau_1)\,\delta Z_k(\tau_2)\rangle$. Its imaginary part comes from the operator commutator.};
+\node[draw=brick!60,fill=brick!5,rounded corners=1.4mm,inner sep=4pt,text width=.95\linewidth,align=left]{%
+\textbf{Keep the terms, not the sum.} $1+\Gamma^{(1)}+\Gamma^{(2)}$ approximates $\Gamma_{ab}$ only for $gt\ll1$, but $\Gamma^{(1)}$ and $\Gamma^{(2)}$ are the exact $O(g)$ and $O(g^2)$ coefficients at every $t$.};
 \end{tikzpicture}
 \end{frame}
 
-\begin{frame}{Step 2b: correlation and response}
+\begin{frame}{Step 2b: from $\Gamma_{ab}$ to $\ln\Gamma_{ab}$ by matching orders}
+\label{fr:cumulant}
+\footnotesize
+\setlength{\abovedisplayskip}{2pt}\setlength{\belowdisplayskip}{2pt}
+\setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{2pt}
+\textbf{Goal} (slide~\ref{fr:whycumulant}): expand the \emph{exponent} of $\Gamma_{ab}$ in powers of $g$, not $\Gamma_{ab}$ itself.
+
+\smallskip
+\textbf{Ansatz.} Write the exact overlap as an exponential, with $\kappa_n$ of order $g^n$:
+\[
+\Gamma_{ab}=\exp\bigl(\kappa_1+\kappa_2+\kappa_3+\dots\bigr),\qquad \kappa_n=O(g^n).
+\]
+\textbf{Expand the exponential} and sort by powers of $g$:
+\[
+e^{\kappa_1+\kappa_2+\dots}=1+\underbrace{\kappa_1}_{O(g)}+\underbrace{\bigl(\kappa_2+\tfrac12\kappa_1^2\bigr)}_{O(g^2)}+O(g^3).
+\]
+\textbf{Match each order} with the Dyson terms of Step 2a, $\Gamma_{ab}=1+\Gamma^{(1)}+\Gamma^{(2)}+O(g^3)$:
+\[
+\boxed{\kappa_1=\Gamma^{(1)}=-i\sum_{j\in\{1,N\}}\xi_j\,m_j,\qquad \kappa_2=\Gamma^{(2)}-\tfrac12\kappa_1^2 .}
+\]
+\textbf{Check on the classical example} of slide~\ref{fr:whycumulant}: $\Gamma^{(1)}=-i\delta\bar ht$, $\Gamma^{(2)}=-\tfrac12\delta^2(\bar h^2+\sigma^2)t^2$, so
+\[
+\kappa_1=-i\delta\bar ht,\qquad \kappa_2=-\tfrac12\delta^2(\bar h^2+\sigma^2)t^2+\tfrac12\delta^2\bar h^2t^2=-\tfrac12\delta^2\sigma^2t^2 ,
+\]
+exactly the exponent of the exact $\Gamma_{ab}$, with $\kappa_{n\ge3}=0$.
+
+\begin{tikzpicture}
+\node[draw=accent!60,fill=accent!6,rounded corners=1.4mm,inner sep=4pt,text width=.95\linewidth,align=left]{%
+\textbf{Approximation made:} drop $\kappa_{n\ge3}$. They vanish for a Gaussian classical field; for the bulk they measure \emph{non-Gaussian} fluctuations of $Z_1,Z_N$ and are $O(g^3)$. In the example, subtracting $\tfrac12\kappa_1^2$ removed the mean $\bar h$ from the second order. Next slide: the same happens for the bulk.};
+\end{tikzpicture}
+\end{frame}
+
+\begin{frame}{Step 2c: subtracting $\tfrac12\kappa_1^2$ (i): means and fluctuations}
+\label{fr:connected}
+\footnotesize
+\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
+\setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{2pt}
+\textbf{Split each correlator into mean and fluctuation.} With $\delta Z_j(\tau)=Z_j(\tau)-\mu_j(\tau)$,
+\[
+M_{jk}(\tau_1,\tau_2)=G_{jk}(\tau_1,\tau_2)+\mu_j(\tau_1)\,\mu_k(\tau_2),\qquad
+G_{jk}(\tau_1,\tau_2)=\langle\delta Z_j(\tau_1)\,\delta Z_k(\tau_2)\rangle\quad(\text{connected function}).
+\]
+\textbf{Integrate the mean part} over the two regions that appear in $\Gamma^{(2)}$.
+
+\smallskip
+\emph{Full square:} the integral factorizes,
+\[
+\int_0^t\!d\tau_1\!\int_0^{t}\!d\tau_2\,\mu_j(\tau_1)\,\mu_k(\tau_2)=m_j\,m_k .
+\]
+\emph{Time-ordered triangle:} for any real coefficients $y_j$,
+\[
+\sum_{j,k}y_jy_k\int_0^t\!d\tau_1\!\int_0^{\tau_1}\!d\tau_2\,\mu_j(\tau_1)\,\mu_k(\tau_2)=\tfrac12\sum_{j,k}y_jy_k\,m_j\,m_k .
+\]
+Reason: swapping $j\leftrightarrow k$ and renaming $\tau_1\leftrightarrow\tau_2$ leaves the summand unchanged but maps the triangle $\tau_2<\tau_1$ onto the triangle $\tau_1<\tau_2$. The two triangles therefore contribute equally, and together they form the full square.
+
+\smallskip
+The third term of $\Gamma^{(2)}$ contains $M_{kj}(\tau_2,\tau_1)$, whose mean part $\mu_k(\tau_2)\mu_j(\tau_1)$ is the same product.
+\end{frame}
+
+\begin{frame}{Step 2c: subtracting $\tfrac12\kappa_1^2$ (ii): only connected correlations remain}
+\label{fr:connected2}
+\footnotesize
+\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
+\setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{2pt}
+\textbf{Mean part of $\Gamma^{(2)}$.} Using the two integrals of the previous slide ($y=x^a$ and $y=x^b$ for the triangles):
+\[
+\Gamma^{(2)}\big|_{\text{means}}=\sum_{j,k}m_j\,m_k\Bigl[x_j^bx_k^a-\tfrac12x_j^ax_k^a-\tfrac12x_j^bx_k^b\Bigr].
+\]
+Since the sum is symmetric in $j,k$, the bracket is a complete square:
+\[
+\sum_{j,k}m_jm_k\Bigl[x_j^bx_k^a-\tfrac12x_j^ax_k^a-\tfrac12x_j^bx_k^b\Bigr]=-\tfrac12\sum_{j,k}\xi_j\,\xi_k\,m_j\,m_k
+=\tfrac12\Bigl(-i\sum_j\xi_j\,m_j\Bigr)^2=\tfrac12\kappa_1^2 .
+\]
+\textbf{So $\tfrac12\kappa_1^2$ cancels the means exactly}, and $\kappa_2=\Gamma^{(2)}-\tfrac12\kappa_1^2$ contains only the connected function:
+\[
+\boxed{\kappa_2=\sum_{j,k\in\{1,N\}}\begin{aligned}\Bigl[&\,x_j^bx_k^a\int_0^t\!d\tau_1\!\int_0^{t}\!d\tau_2\,G_{jk}(\tau_1,\tau_2)\\&-x_j^ax_k^a\int_0^t\!d\tau_1\!\int_0^{\tau_1}\!d\tau_2\,G_{jk}(\tau_1,\tau_2)\\&-x_j^bx_k^b\int_0^t\!d\tau_1\!\int_0^{\tau_1}\!d\tau_2\,G_{kj}(\tau_2,\tau_1)\Bigr]\end{aligned}}
+\]
+\begin{tikzpicture}
+\node[draw=accent!60,fill=accent!6,rounded corners=1.4mm,inner sep=4pt,text width=.95\linewidth,align=left]{%
+\textbf{Meaning.} $\kappa_1$: the mean edge fields, a phase. $\kappa_2$: the \emph{fluctuations} of the edge spins, through $G_{jk}$ only. $G_{jk}$ is complex because $Z_j(\tau_1)$ and $Z_k(\tau_2)$ need not commute: Step 2d splits it.};
+\end{tikzpicture}
+\end{frame}
+
+\begin{frame}{Step 2d: correlation and response (i): definitions}
 \label{fr:corrresp}
 \footnotesize
 \setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
 \setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{2pt}
-Write the operator product as anticommutator plus commutator, $\delta Z_j\delta Z_k=\tfrac12\{\delta Z_j,\delta Z_k\}+\tfrac12[Z_j,Z_k]$:
+\textbf{Operator identity.} Any product is half anticommutator plus half commutator. The means drop out of the commutator, $[\delta Z_j,\delta Z_k]=[Z_j,Z_k]$:
 \[
-G_{jk}(\tau_1,\tau_2)=S_{jk}(\tau_1,\tau_2)-\tfrac i2\,\chi_{jk}(\tau_1,\tau_2),\qquad
-S_{jk}=\tfrac12\langle\{\delta Z_j(\tau_1),\delta Z_k(\tau_2)\}\rangle,\quad
-\chi_{jk}=i\langle[Z_j(\tau_1),Z_k(\tau_2)]\rangle .
+\delta Z_j(\tau_1)\,\delta Z_k(\tau_2)=\tfrac12\bigl\{\delta Z_j(\tau_1),\delta Z_k(\tau_2)\bigr\}+\tfrac12\bigl[Z_j(\tau_1),Z_k(\tau_2)\bigr].
 \]
-\vspace{-8pt}
+\textbf{Average in $\omega_E$} and name the two pieces:
+\[
+\boxed{G_{jk}(\tau_1,\tau_2)=S_{jk}(\tau_1,\tau_2)-\tfrac i2\,\chi_{jk}(\tau_1,\tau_2)}
+\]
+\[
+S_{jk}(\tau_1,\tau_2)=\tfrac12\bigl\langle\bigl\{\delta Z_j(\tau_1),\delta Z_k(\tau_2)\bigr\}\bigr\rangle\quad(\text{correlation}),\qquad
+\chi_{jk}(\tau_1,\tau_2)=i\bigl\langle\bigl[Z_j(\tau_1),Z_k(\tau_2)\bigr]\bigr\rangle\quad(\text{response}).
+\]
+\textbf{Both are real.} For Hermitian operators the anticommutator has a real mean and the commutator an imaginary one, so
+\[
+S_{jk}=\operatorname{Re}G_{jk},\qquad \chi_{jk}=-2\operatorname{Im}G_{jk}.
+\]
+\textbf{Symmetries} under exchange of the two operators:
+\[
+S_{jk}(\tau_1,\tau_2)=S_{kj}(\tau_2,\tau_1)\quad(\text{symmetric}),\qquad
+\chi_{jk}(\tau_1,\tau_2)=-\chi_{kj}(\tau_2,\tau_1)\quad(\text{antisymmetric}).
+\]
+\end{frame}
+
+\begin{frame}{Step 2d: correlation and response (ii): meaning and integrated forms}
+\label{fr:corrresp2}
+\footnotesize
+\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
+\setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{2pt}
 \begin{columns}[T]
-\column{.49\textwidth}
+\column{.48\textwidth}
 \textbf{Correlation $S_{jk}$: how the bulk fluctuates.}
-\begin{itemize}\setlength\itemsep{1pt}
-\item Symmetric: $S_{jk}(\tau_1,\tau_2)=S_{kj}(\tau_2,\tau_1)$.
-\item Symmetrized covariance of the boundary operators in $\omega_E$.
+\begin{itemize}\setlength\itemsep{3pt}
+\item The symmetrized covariance of the edge spins in $\omega_E$, classical and quantum correlations alike.
 \item A classical random field has \emph{only} this part.
-\item $C_{jk}=\int_0^t\!\!\int_0^tS_{jk}$: covariance of $\int_0^t\delta Z_j$, so $C\succeq0$.
+\item Integrated over both times:
+\[
+C_{jk}=\int_0^t\!d\tau_1\!\int_0^{t}\!d\tau_2\,S_{jk}(\tau_1,\tau_2).
+\]
+\item With $X_j=\int_0^t\!d\tau\,\delta Z_j(\tau)$, $C_{jk}=\tfrac12\langle\{X_j,X_k\}\rangle$ is a covariance matrix. For any real vector $v$,
+\[
+v^{\mathsf T}Cv=\Bigl\langle\Bigl(\sum_jv_jX_j\Bigr)^2\Bigr\rangle\ge0,
+\]
+so $C\succeq0$.
 \end{itemize}
-\column{.51\textwidth}
+\column{.5\textwidth}
 \textbf{Response $\chi_{jk}$: how the bulk reacts.}
-\begin{itemize}\setlength\itemsep{1pt}
-\item Antisymmetric: $\chi_{jk}(\tau_1,\tau_2)=-\chi_{kj}(\tau_2,\tau_1)$.
-\item Kubo: field on site $k$, $H_E\to H_E-h_k(\tau)S_k^z$, moves site $j$ by $\delta\langle Z_j(\tau_1)\rangle=\int_0^{\tau_1}\!d\tau_2\,\chi_{jk}(\tau_1,\tau_2)h_k(\tau_2)$.
-\item The response is retarded. Locality suppresses the cross-site response outside the effective light cone. Commuting variables give $\chi_{jk}=0$.
-\item $I_{jk}=\int_0^t\!d\tau_1\!\int_0^{\tau_1}\!d\tau_2\,\chi_{jk}$: integrated response of $j$ to a constant field on $k$ from $\tau=0$; each probe is such a field, $h_k=-x_k^a$.
+\begin{itemize}\setlength\itemsep{3pt}
+\item Kubo: add a weak field on site $k$, $H_E\to H_E-h_k(\tau)S_k^z$. Then site $j$ shifts by
+\[
+\delta\langle Z_j(\tau_1)\rangle=\int_0^{\tau_1}\!d\tau_2\,\chi_{jk}(\tau_1,\tau_2)\,h_k(\tau_2).
+\]
+\item Retarded; zero for commuting variables; for $j\neq k$ suppressed outside the light cone (Lieb--Robinson, slide~\ref{fr:liebrobinson}).
+\item Integrated over the time-ordered triangle:
+\[
+I_{jk}=\int_0^t\!d\tau_1\!\int_0^{\tau_1}\!d\tau_2\,\chi_{jk}(\tau_1,\tau_2),
+\]
+the integrated response of site $j$ to a constant field on site $k$ switched on at $\tau=0$. Each probe acts as such a field, $h_k=-x_k^a$.
 \end{itemize}
 \end{columns}
+\end{frame}
+
+\begin{frame}{Step 2e: insert into $\kappa_2$ (i): the correlation part}
+\label{fr:kappa2}
+\footnotesize
+\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
+\setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{2pt}
+\textbf{Start} from the boxed $\kappa_2$ of Step 2c (slide~\ref{fr:connected2}) and insert $G_{jk}=S_{jk}-\tfrac i2\chi_{jk}$. The two pieces can be treated separately.
+
 \smallskip
-\textbf{Insert in $\kappa_2$.} The symmetric kernel completes a square. The full-square integral of $\chi_{jk}$ is $I_{jk}-I_{kj}$.
+\textbf{Correlation part} (replace $G\to S$):
 \[
-\boxed{\textstyle\kappa_2=-\tfrac12\sum_{j,k\in\{1,N\}}\xi_j\xi_k\,C_{jk}\;+\;\tfrac i2\sum_{j,k\in\{1,N\}}\xi_j\,\bar x_k\,I_{jk}}
+\kappa_2\big|_S=\sum_{j,k}\begin{aligned}\Bigl[&\,x_j^bx_k^a\int_0^t\!d\tau_1\!\int_0^{t}\!d\tau_2\,S_{jk}(\tau_1,\tau_2)\\&-x_j^ax_k^a\int_0^t\!d\tau_1\!\int_0^{\tau_1}\!d\tau_2\,S_{jk}(\tau_1,\tau_2)\\&-x_j^bx_k^b\int_0^t\!d\tau_1\!\int_0^{\tau_1}\!d\tau_2\,S_{kj}(\tau_2,\tau_1)\Bigr]\end{aligned}.
+\]
+\textbf{Two facts}, both from the symmetry of $S$:
+\begin{itemize}\setlength\itemsep{2pt}
+\item $S_{kj}(\tau_2,\tau_1)=S_{jk}(\tau_1,\tau_2)$, so the last two terms have the same integrand.
+\item As for the means (Step 2c), the time-ordered triangle gives half the square:
+$\displaystyle\sum_{j,k}y_jy_k\int_0^t\!d\tau_1\!\int_0^{\tau_1}\!d\tau_2\,S_{jk}(\tau_1,\tau_2)=\tfrac12\sum_{j,k}y_jy_k\,C_{jk}$.
+\end{itemize}
+\textbf{Result}, again a complete square; real and $\le0$ since $C\succeq0$, so it can only \emph{shrink} $|\Gamma_{ab}|$:
+\[
+\kappa_2\big|_S=\sum_{j,k}C_{jk}\Bigl[x_j^bx_k^a-\tfrac12x_j^ax_k^a-\tfrac12x_j^bx_k^b\Bigr]=-\tfrac12\sum_{j,k\in\{1,N\}}\xi_j\,\xi_k\,C_{jk}.
+\]
+\end{frame}
+
+\begin{frame}{Step 2e: insert into $\kappa_2$ (ii): the response part}
+\label{fr:kappa2b}
+\footnotesize
+\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
+\setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{2pt}
+\textbf{Response part} (replace $G\to-\tfrac i2\chi$):
+\[
+\kappa_2\big|_\chi=-\tfrac i2\sum_{j,k}\begin{aligned}\Bigl[&\,x_j^bx_k^a\int_0^t\!d\tau_1\!\int_0^{t}\!d\tau_2\,\chi_{jk}(\tau_1,\tau_2)\\&-x_j^ax_k^a\int_0^t\!d\tau_1\!\int_0^{\tau_1}\!d\tau_2\,\chi_{jk}(\tau_1,\tau_2)\\&-x_j^bx_k^b\int_0^t\!d\tau_1\!\int_0^{\tau_1}\!d\tau_2\,\chi_{kj}(\tau_2,\tau_1)\Bigr]\end{aligned}.
+\]
+\textbf{Two facts}, both from the antisymmetry of $\chi$:
+\begin{itemize}\setlength\itemsep{2pt}
+\item Full square $=$ triangle $\tau_2<\tau_1$ plus triangle $\tau_1<\tau_2$; on the second, $\chi_{jk}(\tau_1,\tau_2)=-\chi_{kj}(\tau_2,\tau_1)$:
+$\displaystyle\int_0^t\!d\tau_1\!\int_0^{t}\!d\tau_2\,\chi_{jk}(\tau_1,\tau_2)=I_{jk}-I_{kj}$.
+\item $\displaystyle\int_0^t\!d\tau_1\!\int_0^{\tau_1}\!d\tau_2\,\chi_{kj}(\tau_2,\tau_1)=-I_{jk}$.
+\end{itemize}
+\textbf{Insert} both:
+\[
+\kappa_2\big|_\chi=\tfrac i2\sum_{j,k}\Bigl[-x_j^bx_k^a\bigl(I_{jk}-I_{kj}\bigr)+x_j^ax_k^a\,I_{jk}-x_j^bx_k^b\,I_{jk}\Bigr].
+\]
+\end{frame}
+
+\begin{frame}{Step 2e: insert into $\kappa_2$ (iii): collect the response terms}
+\label{fr:kappa2c}
+\footnotesize
+\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
+\setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{2pt}
+From the previous slide,
+\[
+\kappa_2\big|_\chi=\tfrac i2\sum_{j,k}\Bigl[-x_j^bx_k^a\bigl(I_{jk}-I_{kj}\bigr)+x_j^ax_k^a\,I_{jk}-x_j^bx_k^b\,I_{jk}\Bigr].
+\]
+\textbf{Relabel} $j\leftrightarrow k$ in the $I_{kj}$ piece, $\sum_{j,k}x_j^bx_k^aI_{kj}=\sum_{j,k}x_j^ax_k^bI_{jk}$, and factorize:
+\[
+\kappa_2\big|_\chi=\tfrac i2\sum_{j,k}I_{jk}\Bigl[x_j^ax_k^a-x_j^bx_k^b-x_j^bx_k^a+x_j^ax_k^b\Bigr]
+=\tfrac i2\sum_{j,k}\bigl(x_j^a-x_j^b\bigr)\bigl(x_k^a+x_k^b\bigr)I_{jk},
+\]
+that is, $\kappa_2|_\chi=\tfrac i2\sum_{j,k}\xi_j\,\bar x_k\,I_{jk}$. \textbf{Result} (real part: correlation, decay of $|\Gamma_{ab}|$; imaginary part: response, phases):
+\[
+\boxed{\kappa_2=-\tfrac12\sum_{j,k\in\{1,N\}}\xi_j\,\xi_k\,C_{jk}\;+\;\tfrac i2\sum_{j,k\in\{1,N\}}\xi_j\,\bar x_k\,I_{jk}}
 \]
 \end{frame}
 
@@ -374,11 +590,11 @@ With $\varphi=\Phi/4$ and indices ordered as $(00,01,10,11)$, the two phase diff
 \]
 \end{frame}
 
-\begin{frame}{How bulk response and dephasing affect entanglement}
+\begin{frame}{How bulk correlation and response act on the probes}
 \label{fr:noiseresponse}
 \small
 \setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
-The connected two-time function has a symmetrized covariance and a response term.
+The connected two-time function of the coupled sites has two parts (Step 2d):
 \[
 \langle\delta Z_1(\tau_1)\,\delta Z_N(\tau_2)\rangle
 =\underbrace{\tfrac12\langle\{\delta Z_1(\tau_1),\delta Z_N(\tau_2)\}\rangle}_{\text{correlation }S_{1N}}
@@ -386,20 +602,154 @@ The connected two-time function has a symmetrized covariance and a response term
 \]
 \begin{columns}[T]
 \column{.49\textwidth}\footnotesize
-\textbf{Covariance produces correlated dephasing.} For a centered Gaussian measure $\mu_C$ of covariance $C$,
+\textbf{Correlation $\to$ correlated dephasing.} For a centered Gaussian measure $\mu_C$ of covariance $C$,
 \[
 e^{-\frac12\xi^{\mathsf T}C\xi}=\!\int e^{-i(\xi_1h_1+\xi_Nh_N)}\,d\mu_C(h).
 \]
-This averages product rotations on $A$ and $B$. The rotations may be correlated, and the average preserves separability of probe inputs.
+Each $e^{-i\xi_1h_1}$ is a $z$ rotation of probe $A$ alone, each $e^{-i\xi_Nh_N}$ of probe $B$ alone. The noise is an average of \emph{product} rotations: possibly correlated, but it maps separable states to separable states. \textbf{It never entangles.}
 \column{.51\textwidth}\footnotesize
-\textbf{Symmetric response produces an Ising phase.} Probe $A$ acts as a field on site $1$. The response at site $N$ acts back on probe $B$. The sum of the two directions generates the probe unitary $e^{-i\Phi S_A^zS_B^z}$.
+\textbf{Response $\to$ two phases} (Step 3):
+\begin{itemize}\setlength\itemsep{2pt}
+\item symmetric $I_{1N}+I_{N1}$: the phase $\theta_a=\Phi\,s_A^as_B^a$, an \emph{Ising phase} (next slide);
+\item antisymmetric $I_{1N}-I_{N1}$: the crossed term $e^{i\kappa Q_{ab}}$. Under $T_B$ it becomes a diagonal unitary conjugation, so within the $O(g^2)$ expression it leaves the spectrum of $\rho_{AB}^{T_B}$ unchanged: \textbf{no effect on the negativity at this order} (and $\kappa=0$ for reflection-symmetric $\omega_E$).
+\end{itemize}
 \end{columns}
+\medskip
+\centerline{When $\kappa=0$: $\Lambda_t\simeq\mathcal D_t\circ\mathcal Z_{\Phi(t)}$, with $\mathcal D_t$ the local phases and correlated dephasing.}
+\end{frame}
+
+\begin{frame}{Lieb--Robinson bound on the end-to-end response (i): the commutator}
+\label{fr:liebrobinson}
+\footnotesize
+\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
+\setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{2pt}
+\textbf{$I_{jk}$ is not itself a Lieb--Robinson (LR) bound.} $I_{1N}$ is a property of $\omega_E$ and $H_E$. The LR bound is a state-independent \emph{upper bound} on the commutator inside $\chi_{1N}$; it fixes \emph{when} $I_{1N}$ can become sizeable, not its value.
+
 \smallskip
-When $\kappa=0$, $\Lambda_t\simeq\mathcal D_t\circ\mathcal Z_{\Phi(t)}$, with local rotations included in $\mathcal D_t$. For $\kappa\ne0$, partial transpose maps the crossed phase to a diagonal unitary conjugation, preserving the partial-transpose spectrum of the second-order expression.
+\textbf{1. Remove the state.} Write $[Z_1(\tau_1),Z_N(\tau_2)]=e^{iH_E\tau_2}\,[Z_1(\tau_1-\tau_2),S_N^z]\,e^{-iH_E\tau_2}$ and use $|\langle X\rangle|\le\|X\|$ for any $\omega_E$:
+\[
+|\chi_{1N}(\tau_1,\tau_2)|\le\bigl\|[Z_1(\tau_1-\tau_2),S_N^z]\bigr\|\qquad\text{(eigenstate, thermal or product $\omega_E$ alike).}
+\]
+\textbf{2. LR bound for a nearest-neighbour chain.} $H_E=\sum_{j=1}^{N-1}h_j$, bond norm $h=\max_j\|h_j\|=\tfrac{2+|\Delta|}4J$, distance $N-1$ between the ends:
+\[
+\bigl\|[Z_1(s),S_N^z]\bigr\|\le2\,\|S_1^z\|\,\|S_N^z\|\sum_{n=N-1}^{\infty}\frac{(v|s|)^n}{n!}
+=\frac12\sum_{n=N-1}^{\infty}\frac{(v|s|)^n}{n!},\qquad v=6h .
+\]
+Origin: $Z_1(s)=\sum_n\frac{(is)^n}{n!}\,[H_E,[H_E,\dots[H_E,S_1^z]]]$; each commutator with $H_E$ extends the support by at most one site, so terms with $n<N-1$ commute with $S_N^z$. ($v$ is not optimal; the power $N-1$ is.)
+
+\end{frame}
+
+\begin{frame}{Lieb--Robinson bound on the end-to-end response (ii): the Ising phase}
+\label{fr:liebrobinsonb}
+\footnotesize
+\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
+\setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{2pt}
+\textbf{3. Integrate over the time-ordered triangle.} Insert the bound of slide~\ref{fr:liebrobinson} with $s=\tau_1-\tau_2\ge0$, and use $\displaystyle\int_0^t\!d\tau_1\!\int_0^{\tau_1}\!d\tau_2\,(\tau_1-\tau_2)^n=\frac{t^{n+2}}{(n+1)(n+2)}$:
+\[
+|I_{1N}|\le\int_0^t\!d\tau_1\!\int_0^{\tau_1}\!d\tau_2\,\bigl|\chi_{1N}(\tau_1,\tau_2)\bigr|
+\le\frac12\sum_{n=N-1}^{\infty}\frac{v^n\,t^{n+2}}{(n+2)!}
+=\frac1{2v^2}\sum_{m=N+1}^{\infty}\frac{(vt)^m}{m!},
+\]
+and the same for $I_{N1}$. With $\Phi=-\tfrac{g^2}2(I_{1N}+I_{N1})$ (Step 3):
+\[
+\boxed{|\Phi(t)|\le\frac{g^2}{2v^2}\sum_{m=N+1}^{\infty}\frac{(vt)^m}{m!}
+=\frac{g^2\,v^{N-1}\,t^{N+1}}{2\,(N+1)!}+O\bigl(t^{N+2}\bigr)}
+\]
+This is the rigorous, state-independent form of $\Phi=O(g^2J^{N-1}t^{N+1})$ (slide~\ref{fr:constraints}).
+
+\smallskip
+\textbf{4. A light cone for the Ising phase.} Since $m!\ge(m/e)^m$, for $evt<N+1$
+\[
+|\Phi(t)|\le\frac{g^2}{2v^2}\,\frac{r^{N+1}}{1-r},\qquad r=\frac{evt}{N+1}<1 .
+\]
+Before $t\approx(N+1)/(ev)$ the Ising phase is exponentially small in $N$, for \emph{every} $\omega_E$: probe $B$ cannot depend on probe $A$ before a signal from site $1$ reaches site $N$.
+\end{frame}
+
+\begin{frame}{Lieb--Robinson bound on the end-to-end response (iii): what it implies}
+\label{fr:liebrobinson2}
+\small
+\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
+\setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{2pt}
+\begin{enumerate}\setlength\itemsep{4pt}
+\item \textbf{Beyond the light cone the bound is silent.} It grows like $e^{vt}$ and becomes weaker than the trivial $|\chi_{1N}|\le2\|S_1^z\|\|S_N^z\|=\tfrac12$, i.e.\ $|I_{1N}|\le t^2/4$. How large $\Phi$ becomes is then set by $\omega_E$ and $H_E$ (how the bulk transports the signal), not by locality.
+\item \textbf{The correlation part has no light cone.} $S_{jk}$ is not a commutator. The local variances give $1-|\Gamma_{ab}|\simeq\tfrac12\xi^{\mathsf T}C\xi\propto t^2$ for any $N$ (whenever the initial variances are nonzero), and $S_{1N}(0,0)\neq0$ already when $\omega_E$ correlates the ends.
+\end{enumerate}
 \medskip
 \begin{tikzpicture}
 \node[draw=accent!60,fill=accent!6,rounded corners=1.4mm,inner sep=4pt,text width=.93\linewidth,align=left]{%
-\textbf{At second order,} entanglement from a separable probe input requires an Ising phase large enough to overcome the accumulated dephasing.};
+\textbf{Locality enters only through the response.} Dephasing starts at once ($\propto t^2$); the entangling phase is capped at $O(t^{N+1})$ until the LR light cone reaches the far end. Whether entanglement is born immediately then depends on which coherences decay (threshold, slide~\ref{fr:constraints}).};
+\end{tikzpicture}
+\end{frame}
+
+\begin{frame}{The Ising phase: the only entangling term}
+\label{fr:ising}
+\small
+\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
+\textbf{What it is.} A direct Ising coupling between the probes, $H_{\rm eff}=\dot\Phi\,S_A^zS_B^z$, would give
+\[
+\mathcal Z_\Phi:\ \ \ket a\mapsto e^{-i\Phi S_A^zS_B^z}\ket a=e^{-i\theta_a}\ket a,\qquad \theta_a=\Phi\,s_A^as_B^a:\qquad
+\begin{array}{c|cccc}a&00&01&10&11\\\hline\theta_a&+\frac\Phi4&-\frac\Phi4&-\frac\Phi4&+\frac\Phi4\end{array}
+\]
+This is exactly the factor $e^{-i(\theta_a-\theta_b)}$ of Step 3: the bulk produces it although the probes never interact.
+
+\medskip
+\begin{columns}[T]
+\column{.5\textwidth}\footnotesize
+\textbf{Why it entangles.} A local phase depends on one probe at a time, $\theta_a=\alpha\,s_A^a+\beta\,s_B^a$. The Ising phase depends on the \emph{product} $s_A^as_B^a$: no local rotation can produce or undo it. Acting on $\ket{++}$:
+\[
+e^{-i\Phi S_A^zS_B^z}\ket{++}=\tfrac1{\sqrt2}\bigl(\ket0\ket{\chi_+}+\ket1\ket{\chi_-}\bigr),
+\]
+with $\ket{\chi_\pm}=e^{\mp i\Phi S_B^z/2}\ket+$. Probe $B$ rotates one way or the other \emph{depending on probe $A$}: $\ket{\chi_+}\ne\ket{\chi_-}$ means entanglement.
+\column{.48\textwidth}\footnotesize
+\textbf{How much.} $|\langle\chi_-|\chi_+\rangle|=|\cos\tfrac\Phi2|$. With $\varphi=\Phi/4$:
+\begin{itemize}\setlength\itemsep{2pt}
+\item $\varphi=0$: product state;
+\item $\varphi=\pi/4$ ($\Phi=\pi$): $\ket{\chi_\pm}$ orthogonal, a maximally entangled state, $\mathcal N=\tfrac12$ (a CZ gate up to local rotations);
+\item noise shrinks the coherences by $q$: entangled only if $\varphi$ is large enough (toy threshold, slide~\ref{fr:constraints}).
+\end{itemize}
+\end{columns}
+\medskip
+\begin{tikzpicture}
+\node[draw=accent!60,fill=accent!6,rounded corners=1.4mm,inner sep=4pt,text width=.93\linewidth,align=left]{%
+\textbf{At second order,} the bulk can entangle the probes only through the Ising phase, set by the symmetric response $I_{1N}+I_{N1}$, and only once it overcomes the accumulated dephasing.};
+\end{tikzpicture}
+\end{frame}
+
+\begin{frame}{What the derivation actually used}
+\label{fr:used}
+\scriptsize
+\begin{columns}[T]
+\column{.5\textwidth}
+\textbf{Used} (and where):
+\begin{enumerate}\setlength\itemsep{1pt}
+\item \textbf{Product initial state} $\rho_{AB}(0)\otimes\omega_E$, any $\omega_E$: a Schur channel fixed by $\Gamma_{ab}$.
+\item \textbf{Ising ($z$--$z$) probe coupling}: probe $S^z$ conserved, so the bulk evolves in four conditional branches $H_a$.
+\item \textbf{Coupling only to sites $1$ and $N$}: only $Z_1(\tau),Z_N(\tau)$ enter.
+\item \textbf{Spin-$\tfrac12$ probes}, $(s^a)^2=\tfrac14$: self-response terms cancel, leaving only the cross response $I_{1N},I_{N1}$.
+\item \textbf{Weak coupling}: $\ln\Gamma_{ab}$ truncated at $O(g^2)$ (drop $\kappa_{n\ge3}$, the non-Gaussian bulk fluctuations).
+\item \textbf{Locality of $H_E$} (nearest-neighbour bonds): at short times the second-order phase between the ends needs $N-1$ bonds, $\Phi=O(t^{N+1})$; via Lieb--Robinson this holds for every $\omega_E$ (slide~\ref{fr:liebrobinson}).
+\item \textbf{Reflection symmetry of $H_E$}: only to set the crossed term $\kappa=0$ for reflection-symmetric $\omega_E$. Within the $O(g^2)$ expression $\kappa$ leaves the spectrum of $\rho_{AB}^{T_B}$, hence the negativity, unchanged.
+\end{enumerate}
+\column{.48\textwidth}
+\textbf{Simplifications, not essential:}
+\begin{itemize}\setlength\itemsep{1pt}
+\item $g_A=g_B=g$: in general $g^2\to g_Ag_B$ in $\Phi,\kappa$.
+\item Probes in $\ket{++}$: only for $\rho_{AB}=\Gamma/4$; $\Gamma_{ab}$ and its decomposition hold for any probe input.
+\item $H_{\rm bnd}=0$: optional. Boundary fields leave the derivation intact but change the means, covariances and responses (even if reflection-symmetric); fields that break the reflection can make $\kappa\neq0$.
+\end{itemize}
+\smallskip
+\textbf{Not used at all:}
+\begin{itemize}\setlength\itemsep{0pt}
+\item the XXZ form, the values of $J$ and $\Delta$, integrability, $M$ conservation;
+\item whether $\omega_E$ is an eigenstate, thermal, or a product state;
+\item the chain length beyond $N\ge2$ (only through the light cone).
+\end{itemize}
+
+\end{columns}
+\smallskip
+\begin{tikzpicture}
+\node[draw=accent!60,fill=accent!6,rounded corners=1.4mm,inner sep=4pt,text width=.95\linewidth,align=left]{%
+\textbf{Through $O(g^2)$} the bulk enters only via means, covariances and responses of $S_1^z,S_N^z$ (exact overlaps also contain higher connected correlations). $J,\Delta,\omega_E$ set their size and can make some vanish (e.g.\ $\kappa=0$).};
 \end{tikzpicture}
 \end{frame}
 
@@ -408,7 +758,7 @@ When $\kappa=0$, $\Lambda_t\simeq\mathcal D_t\circ\mathcal Z_{\Phi(t)}$, with lo
 \small
 \setlength{\abovedisplayskip}{2pt}\setlength{\belowdisplayskip}{2pt}
 \begin{enumerate}\setlength\itemsep{4pt}
-\item \textbf{Locality delays the response.} In the short-time expansion, the first commutator that can reach the opposite end requires at least $N-1$ nested commutators with $H_E$. The two time integrals then give
+\item \textbf{Locality delays the response.} In the short-time expansion, the first commutator that can reach the opposite end requires at least $N-1$ nested commutators with $H_E$. The two time integrals then give (a state-independent bound: slide~\ref{fr:liebrobinson})
 \[
 \Phi(t)=O\bigl(g^2J^{N-1}t^{N+1}\bigr),\qquad
 1-|\Gamma_{ab}|\simeq\tfrac12\xi^{\mathsf T}C\xi .
@@ -454,7 +804,7 @@ Larger single-flip magnitudes increase the left-hand side. Either double-flip ma
 Same setting as slide~\ref{fr:setting}, but the bulk is one XXZ bond. $V_a=g(s_A^aS_1^z+s_B^aS_2^z)$ splits by sector of $M=S_1^z+S_2^z$:
 \begin{columns}[T]
 \column{.48\textwidth}
-\textbf{$M=\pm1$} ($\ket{\uparrow\uparrow},\ket{\downarrow\downarrow}$): energies $\tfrac{J\Delta}4\pm\tfrac g2(s_A^a+s_B^a)$, \emph{additive} in the probe signs, so $c=0$: local phases only, never entangles.
+\textbf{$M=\pm1$} ($\ket{\uparrow\uparrow},\ket{\downarrow\downarrow}$): energies $\tfrac{J\Delta}4\pm\tfrac g2(s_A^a+s_B^a)$, \emph{additive} in the probe signs: no $s_A^as_B^a$ term, so no $ZZ$ phase ($c=0$ below). Local phases only, never entangles.
 
 \smallskip
 \textbf{$M=0$} ($\ket{\uparrow\downarrow},\ket{\downarrow\uparrow}$): a two-level system,
@@ -472,9 +822,12 @@ $\Delta$ only shifts energies: it plays no role for $N=2$.
 q_1=\sqrt{1-\sin^2\!\eta\,\sin^2\Omega t}\ \ge\cos\eta,\qquad q_3\ge\cos2\eta,
 \]
 \[
-\dot\Phi=c=E_{00}+E_{11}-E_{01}-E_{10}=\sqrt{J^2+g^2}-J\approx\frac{g^2}{2J}.
+\Phi\simeq c\,t,\qquad c=E_{00}+E_{11}-E_{01}-E_{10},
 \]
-Bounded dephasing, linear $ZZ$ phase. Triplet$_0$: same with $c\to-c$.
+\[
+c=\sqrt{J^2+g^2}-J\approx\frac{g^2}{2J}.
+\]
+Bounded dephasing, $ZZ$ phase linear in $t$ up to bounded oscillations. Triplet$_0$: same with $c\to-c$.
 
 \smallskip
 \textbf{Short times:} $\varphi\simeq\frac{Jg^2t^3}{48}$ ($t^{N+1}$), $1-q_1\simeq\frac{g^2t^2}8$.
@@ -484,7 +837,7 @@ Bounded dephasing, linear $ZZ$ phase. Triplet$_0$: same with $c\to-c$.
 \[
 \lambda_{\min}=\tfrac18\Bigl[(1-q_3)-\sqrt{(1-q_3)^2+16q_1^2\sin^22\varphi}\Bigr]<0
 \]
-for every $\varphi\neq0$: \textbf{immediate birth}, $\mathcal N\to\tfrac12$ at $t=\pi/c$.
+for every $\varphi\neq0$ (since $q_1\ge\cos\eta>0$): \textbf{immediate birth}; $\mathcal N\approx\tfrac12$ near $t=\pi/c$, where $\varphi=\pi/4$.
 \end{columns}
 \end{frame}
 
@@ -507,7 +860,7 @@ for every $\varphi\neq0$: \textbf{immediate birth}, $\mathcal N\to\tfrac12$ at $
 \begin{itemize}\setlength\itemsep{1pt}
 \item $S_1^z+S_N^z$ is no longer conserved, so $q_2<1$: the threshold $\sqrt{(1-q_2)(1-q_3)}$ is nonzero and birth is delayed.
 \item The response needs $N-1$ bonds: $\varphi\sim t^{N+1}$.
-\item $\Delta$ matters: it shapes the spectrum and so $c_n$.
+\item $\Delta$ matters: it shapes the spectrum and so the $ZZ$ rate of each eigenstate.
 \end{itemize}
 \end{columns}
 \end{frame}
