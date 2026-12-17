@@ -1,0 +1,69 @@
+\begin{frame}{Adding probe fields along $z$ (i): the channel}
+\label{fr:probefield}
+\small
+\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
+\setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{2pt}
+\textbf{Add a single-spin term to each probe}, with the same frequency $\omega$:
+\[
+H^{(\ZZ)}\;\to\;H^{(\ZZ)}+\omega\,\bigl(S_A^z+S_B^z\bigr).
+\]
+\textbf{Conditional Hamiltonians.} In configuration $a$ the probe operators are numbers, so the new term is a number times the identity on the bulk:
+\[
+H_a^{\omega}=H_a+\varepsilon_a\,\mathbb 1_E,\qquad \varepsilon_a=\omega\,\bigl(s_A^a+s_B^a\bigr):\qquad
+\begin{array}{c|cccc}a&00&01&10&11\\\hline\varepsilon_a&+\omega&0&0&-\omega\end{array}
+\]
+It commutes with $H_a$, so $U_a^{\omega}(t)=e^{-i\varepsilon_at}\,U_a(t)$ and
+\[
+\boxed{\Gamma^{\omega}_{ab}(t)=\Tr_E\bigl[\omega_E\,U_b^{\omega\dagger}(t)\,U_a^{\omega}(t)\bigr]=e^{-i(\varepsilon_a-\varepsilon_b)t}\;\Gamma_{ab}(t)}
+\]
+\textbf{exactly}: to all orders in $g$, for every $\omega_E$, $N$ and $H_E$.
+
+\smallskip
+\textbf{It is a local unitary on the probes.} With $\ell_a=e^{-i\varepsilon_at}$, the extra factor is $\ell_a\ell_b^*$, so
+\[
+\rho^{\omega}_{AB}(t)=U_\omega\,\rho_{AB}(t)\,U_\omega^\dagger,\qquad
+U_\omega=e^{-i\omega tS_A^z}\otimes e^{-i\omega tS_B^z}.
+\]
+\textbf{In the language of Step 3:} $\varepsilon_a-\varepsilon_b=\tfrac\omega g\,(\xi_1+\xi_N)$, so the field only shifts the mean field each probe feels,
+\[
+e^{-i\sum_{j\in\{1,N\}}\xi_j\,m_j}\;\to\;e^{-i\sum_{j\in\{1,N\}}\xi_j\,\left(m_j+\omega t/g\right)} ;
+\]
+the correlated noise, the crossed term and the $ZZ$ phase are untouched.
+\end{frame}
+
+\begin{frame}{Adding probe fields along $z$ (ii): what changes and what does not}
+\label{fr:probefield2}
+\footnotesize
+\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
+\setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{2pt}
+\begin{columns}[T]
+\column{.5\textwidth}
+\textbf{Unchanged.}
+\begin{itemize}\setlength\itemsep{3pt}
+\item \textbf{Entanglement.} For a product unitary $U_A\otimes U_B$,
+\[
+\bigl[(U_A\otimes U_B)\rho(U_A\otimes U_B)^\dagger\bigr]^{T_B}=(U_A\otimes U_B^*)\,\rho^{T_B}\,(U_A\otimes U_B^*)^\dagger ,
+\]
+a unitary conjugation: $\lambda_{\min}(\rho_{AB}^{T_B})$ and $\mathcal N$ are the same at every $t$.
+\item \textbf{The Ising phase.} $\varepsilon_{00}-\varepsilon_{01}=\varepsilon_{10}-\varepsilon_{11}=\omega$ and $\varepsilon_{00}-\varepsilon_{10}=\varepsilon_{01}-\varepsilon_{11}=\omega$, so the factors cancel in $\Gamma_{12}\Gamma_{34}^*$ and $\Gamma_{13}\Gamma_{24}^*$: the estimator of $\varphi$ is unchanged.
+\item \textbf{All magnitudes} $|\Gamma_{ab}|$: hence $C$, the decay, $q_1,q_2,q_3$, the threshold and the onset time.
+\item \textbf{The bulk quantities} $m_j$, $C_{jk}$, $I_{jk}$, $\kappa$, and the Lieb--Robinson bound: the bulk never sees $\omega$.
+\end{itemize}
+\column{.48\textwidth}
+\textbf{Changed.}
+\begin{itemize}\setlength\itemsep{3pt}
+\item \textbf{The probe coherences precess.} Single flips ($\Gamma_{00,01},\Gamma_{00,10},\Gamma_{01,11},\Gamma_{10,11}$) pick up $e^{-i\omega t}$; $\Gamma_{00,11}$ picks up $e^{-2i\omega t}$; $\Gamma_{01,10}$ is unchanged.
+\item \textbf{Measurements in a fixed basis} (e.g.\ $\langle S_A^x\rangle$, $\langle S_A^xS_B^x\rangle$) oscillate at $\omega$; undo with $U_\omega^\dagger$ (rotating frame) before reading off $\varphi$ or a witness.
+\end{itemize}
+\textbf{No resonance with the bulk.} $S_A^z,S_B^z$ stay conserved, so $\omega$ never enters $H_a-\varepsilon_a$: it cannot match a bulk gap. A resonance needs a transverse probe term, which breaks the conditional-branch (Schur) structure.
+
+\smallskip
+\textbf{Unequal fields} $\omega_A\neq\omega_B$: same result with $\varepsilon_a=\omega_As_A^a+\omega_Bs_B^a$ and $U_\omega=e^{-i\omega_AtS_A^z}\otimes e^{-i\omega_BtS_B^z}$.
+\end{columns}
+\medskip
+\begin{tikzpicture}
+\node[draw=accent!60,fill=accent!6,rounded corners=1.4mm,inner sep=4pt,text width=.95\linewidth,align=left]{%
+\textbf{Probe fields along $z$ only rotate the frame.} The effective probe dynamics is $\omega(S_A^z+S_B^z)+\dot\Phi\,S_A^zS_B^z$, two commuting terms: the first is local and changes no entanglement; every result of the derivation holds in the rotating frame.};
+\end{tikzpicture}
+\end{frame}
+

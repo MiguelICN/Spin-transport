@@ -1,0 +1,387 @@
+
+% ============================================================
+% Appendix B: exact (non-perturbative) birth of probe entanglement
+% Data: onsets/compute_onsets.py (NumPy only) -> onsets/d05_N*.dat, onsets/d15_N*.dat, onsets/onsets.csv
+% ============================================================
+\definecolor{onsetD}{RGB}{0,111,129}
+\definecolor{onsetT}{RGB}{188,85,13}
+\definecolor{onsetN}{RGB}{118,61,131}
+\pgfplotsset{
+  onsetbase/.style={scale only axis,width=0.385\linewidth,xmin=0,xmax=20,xtick={0,4,...,20},
+    tick label style={font=\tiny},label style={font=\tiny},title style={font=\scriptsize,yshift=-6pt},
+    ymin=0,enlarge y limits={upper,value=0.1},unbounded coords=jump,scaled y ticks=false,
+    yticklabel style={/pgf/number format/fixed},ylabel style={yshift=-4pt},
+    major tick length=2pt,every axis plot/.append style={line width=0.9pt}},
+  onsettop/.style={onsetbase,height=1.25cm,xticklabels={},ylabel={$10^3D$, thr.}},
+  onsetbot/.style={onsetbase,height=0.62cm,ytick={0},yticklabels={},extra y ticks={},ylabel={$\mathcal N$}},
+}
+\newcommand{\onsetline}[1]{\draw[muted,densely dotted,thick] ({axis cs:#1,0}|-{rel axis cs:0,0}) -- ({axis cs:#1,0}|-{rel axis cs:0,1});}
+% #1 file, #2 N, #3 onset, #4 threshold column
+\newcommand{\onsettopplot}[4]{%
+  \nextgroupplot[onsettop,title={$N=#2$:\ \ $Jt_*=#3$}]
+  \addplot[onsetD] table[x=t,y expr=1000*\thisrow{D}]{#1};
+  \addplot[onsetT,dashed] table[x=t,y expr=1000*\thisrow{#4}]{#1};
+  \onsetline{#3}}
+% #1 file, #2 onset, #3 scale (as 1e3 or 1e5), #4 label exponent
+\newcommand{\onsetbotplot}[4]{%
+  \nextgroupplot[onsetbot,ylabel={$10^{#4}\mathcal N$},ytick=\empty,yticklabels={},
+    extra y ticks={0},extra y tick labels={$0$}]
+  \addplot[onsetN,fill=onsetN!12] table[x=t,y expr=#3*\thisrow{neg}]{#1} \closedcycle;
+  \onsetline{#2}}
+\newcommand{\onsetlegend}[1]{%
+  {\scriptsize\textcolor{onsetD}{\rule[2pt]{14pt}{1pt}}\ distinguishability $D_{B\to A}$\qquad
+  \textcolor{onsetT}{\rule[2pt]{4pt}{1pt}\,\rule[2pt]{4pt}{1pt}\,\rule[2pt]{4pt}{1pt}}\ #1\qquad
+  \textcolor{onsetN}{\rule[2pt]{14pt}{1pt}}\ negativity $\mathcal N$\qquad
+  \textcolor{muted}{$\cdots$}\ birth $Jt_*$}}
+
+\begin{frame}[plain]
+\label{fr:appB_title}
+\centering
+{\Large\bfseries\color{accent} Appendix B: Exact Birth of Probe Entanglement from Distinguishability}\\[10pt]
+\begin{minipage}{0.84\textwidth}
+\small\color{muted}
+Non-perturbative: starts from the exact object of slide~\ref{fr:object} and uses no expansion in $g$, no restriction on $t$, $N$, $H_E$ or the initial bulk state, unless stated:
+\medskip
+\begin{enumerate}\setlength\itemsep{3pt}
+\item[\textbf{B.1}] The exact object as the overlap matrix of four conditional bulk states
+\item[\textbf{B.2}] Distinguishability: how strongly one probe's preparation changes the other probe
+\item[\textbf{B.3}] Exact identity: partial transpose $=$ bulk record $+$ signal; bound $\mathcal N\le\tfrac12D$ (any state)
+\item[\textbf{B.4}] Exact criterion for any bulk state: entangled $\iff D>D_c$
+\item[\textbf{B.5}] Symmetric bulk: closed form, birth $\iff D>\sqrt{\ell_{00}\ell_{01}}$
+\item[\textbf{B.6}] Why the birth is delayed: a local record against a signal that must cross the chain
+\item[\textbf{B.7--B.9}] Numerics: $\Delta=\tfrac12$ and $\Delta=\tfrac32$ ground states, $N=3$--$10$
+\end{enumerate}
+\end{minipage}
+\end{frame}
+
+\begin{frame}{B.1. The exact object as an overlap of conditional bulk states}
+\label{fr:appB_gram}
+\footnotesize
+\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
+\setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{2pt}
+\textbf{Message.} The overlaps $\Gamma_{ab}(t)$ of slide~\ref{fr:object} are exactly the inner products of the four bulk states prepared by the four probe configurations. Everything in this appendix uses only this fact.
+
+\smallskip
+\textbf{Conditional bulk states.} Purify the initial bulk state, $\omega_E=\Tr_R\ket\Psi\bra\Psi$ ($R$ a reference copy; no $R$ is needed for a pure $\omega_E$), and let
+\[
+\ket{\phi_a(t)}=\bigl(U_a(t)\otimes1_R\bigr)\ket\Psi,\qquad U_a(t)=e^{-iH_at},\qquad a\in\{00,01,10,11\}.
+\]
+Then
+\[
+\boxed{\Gamma_{ab}(t)=\Tr_E\bigl[\omega_EU_b^\dagger(t)U_a(t)\bigr]=\langle\phi_b(t)|\phi_a(t)\rangle .}
+\]
+Inserting the branch eigenbases into this inner product gives the Lehmann sum of slide~\ref{fr:object}; nothing is lost.
+\begin{itemize}\setlength\itemsep{2pt}
+\item $\Gamma$ is the \textbf{Gram matrix} of four unit vectors: $\Gamma_{aa}=1$, $\Gamma\succeq0$, and $\langle v|\Gamma|v\rangle=\bigl\|\sum_av_a\ket{\phi_a}\bigr\|^2$ for every $v\in\mathbb C^4$.
+\item For the input $\ket{++}$ the probe state is $\rho_{AB}(t)=\Gamma(t)/4$ (slide~\ref{fr:minschur}).
+\end{itemize}
+\begin{tikzpicture}
+\node[draw=accent!60,fill=accent!6,rounded corners=1.4mm,inner sep=3.5pt,text width=.95\linewidth,align=left]{%
+\textbf{Two kinds of information in $\Gamma$.} \emph{Moduli:} $|\Gamma_{ab}|<1$ when the bulk keeps a record that tells configuration $a$ from $b$ (this is what dephases the probes). \emph{Phases:} how one probe acts coherently on the other through the bulk. Entanglement is a competition between the two (B.3--B.5).};
+\end{tikzpicture}
+\end{frame}
+
+\begin{frame}{B.2. Distinguishability: can probe $B$ signal to probe $A$ through the bulk?}
+\label{fr:appB_dist}
+\footnotesize
+\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
+\setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{2pt}
+\textbf{Message.} $D_{B\to A}(t)$ measures how strongly the preparation of $B$ changes the final state of $A$. It is an exact, operational property of the channel at time $t$, computed from the same $\Gamma$.
+
+\smallskip
+\textbf{Two auxiliary preparations.} Prepare $A$ in $\ket+$ and pin $B$ in $\ket b$, $b\in\{0,1\}$. Since $\Lambda_t(X)=\Gamma\circ X$, the final state of $A$ is
+\[
+\sigma_b(t)=\frac12\begin{pmatrix}1&u_b\\u_b^*&1\end{pmatrix},\qquad u_0=\Gamma_{00,10},\qquad u_1=\Gamma_{01,11}.
+\]
+\textbf{Definition} (trace distance between the two possible states of $A$):
+\[
+\boxed{D_{B\to A}(t)=\tfrac12\|\sigma_0-\sigma_1\|_1=\tfrac12\bigl|\Gamma_{00,10}-\Gamma_{01,11}\bigr|,\qquad D_{A\to B}(t)=\tfrac12\bigl|\Gamma_{00,01}-\Gamma_{10,11}\bigr|.}
+\]
+\begin{itemize}\setlength\itemsep{2pt}
+\item \textbf{Operational meaning.} One measurement on $A$ guesses $b$ with success probability at best $\tfrac12(1+D_{B\to A})$ (Helstrom). $D_{B\to A}=0$: the state of $A$ carries no information on how $B$ was prepared.
+\item \textbf{Example.} The pure Ising gate $e^{-i\Phi S_A^zS_B^z}$ ($\Gamma_{ab}=e^{-i(\theta_a-\theta_b)}$, slide~\ref{fr:ising}) gives $D_{B\to A}=D_{A\to B}=|\sin(\Phi/2)|$.
+\item \textbf{Locality.} A nonzero $D_{B\to A}$ requires an influence from site $N$ to site $1$; B.6 bounds it exactly with Lieb--Robinson.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{B.3. Exact identity: partial transpose $=$ bulk record $+$ signal}
+\label{fr:appB_identity}
+\footnotesize
+\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
+\setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{2pt}
+\textbf{Message.} For any $\Gamma$ with unit diagonal, the partial transpose of $\rho_{AB}$ is, up to a local unitary, the record $\Gamma\succeq0$ plus a signal term whose size is exactly $2D_{B\to A}$.
+
+\smallskip
+\textbf{Identity.} With blocks labelled by $A$ and $2\times2$ entries acting on $B$,
+\[
+\boxed{(1\otimes X_B)\,\Gamma^{T_B}\,(1\otimes X_B)=\Gamma+\Delta,\qquad
+\Delta=\begin{pmatrix}0&d\,Z\\ d^*Z&0\end{pmatrix},\qquad d=\Gamma_{01,11}-\Gamma_{00,10}.}
+\]
+\emph{Proof} (entry by entry). $T_B$ moves the entries that are off-diagonal in $B$; $X_B$ moves them back, except in the off-diagonal $A$ blocks, where the $B$-diagonal pair $\Gamma_{00,10},\Gamma_{01,11}$ is exchanged. The diagonal blocks return unchanged because $\Gamma_{aa}=1$.
+
+\smallskip
+\textbf{Consequences} (every $g_A,g_B,t,N,H_E,\omega_E$; also fields along $z$ and an initially entangled bulk):
+\begin{itemize}\setlength\itemsep{2pt}
+\item $\Delta$ has eigenvalues $\pm|d|=\pm2D_{B\to A}$, each twice: $\;4\rho_{AB}^{T_B}\cong\underbrace{\Gamma}_{\text{record},\ \succeq0}+\underbrace{\Delta}_{\text{signal, norm }2D}$.
+\item Weyl's inequality, $\lambda_{\min}(\Gamma+\Delta)\ge\lambda_{\min}(\Gamma)-2D_{B\to A}$, and the same with $A\leftrightarrow B$, give for $\mathcal N\equiv\max\{0,-\lambda_{\min}(\rho_{AB}^{T_B})\}$:
+\[
+\boxed{\mathcal N(t)\le\tfrac14\bigl[2D_{B\to A}-\lambda_{\min}(\Gamma)\bigr]_+\le\tfrac12\min\bigl(D_{B\to A},D_{A\to B}\bigr).}
+\]
+\item \textbf{No signal, no entanglement:} entanglement requires that each probe can signal to the other through the bulk. The bound is saturated by the pure Ising gate ($\lambda_{\min}(\Gamma)=0$, $\mathcal N=D/2$).
+\end{itemize}
+\end{frame}
+
+\begin{frame}{B.4. Exact criterion for any bulk state: the signal must exceed what the record absorbs}
+\label{fr:appB_crit}
+\footnotesize
+\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
+\setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{2pt}
+\textbf{Message.} Whether the probes are entangled at time $t$ is decided exactly by comparing $D_{B\to A}(t)$ with a critical value $D_c(t)$ set by the bulk record. The birth time is the first crossing.
+
+\smallskip
+\textbf{1. Two qubits.} $\rho_{AB}$ is entangled $\iff\rho_{AB}^{T_B}\not\succeq0$ {\color{muted}(Peres; Horodecki 1996)}, and $\rho_{AB}^{T_B}$ has at most one negative eigenvalue {\color{muted}(Sanpera, Tarrach, Vidal 1998)}. With B.3:
+\[
+\rho_{AB}(t)\ \text{entangled}\iff\det\bigl[\Gamma(t)+\Delta(t)\bigr]<0 .
+\]
+\textbf{2. Scale the signal at fixed record.} Let $\hat\Delta=\Delta/|d|$ and $f(y)=\lambda_{\min}(\Gamma+y\hat\Delta)$. Then $f(0)=\lambda_{\min}(\Gamma)\ge0$, and $f$ is concave (a minimum of functions linear in $y$). So $\Gamma+y\hat\Delta\succeq0$ exactly for $0\le y\le y_c$. Define $D_c(t)\equiv y_c(t)/2$. Since the physical point is $y=|d|=2D_{B\to A}$:
+\[
+\boxed{\rho_{AB}(t)\ \text{entangled}\iff D_{B\to A}(t)>D_c(t),\qquad Jt_*=\inf\{Jt>0:\ D_{B\to A}(t)>D_c(t)\}.}
+\]
+\begin{itemize}\setlength\itemsep{2pt}
+\item $D_c$ is the largest distinguishability, with the actual phase of $d$, that the record $\Gamma$ can absorb while $\rho_{AB}^{T_B}$ stays positive. Always $D_c\ge\lambda_{\min}(\Gamma)/2$.
+\item $\lambda_{\min}(\Gamma)$ vanishes only if the four conditional bulk states are linearly dependent (e.g.\ at $t=0$, or a bulk sector of dimension $<4$).
+\end{itemize}
+\begin{tikzpicture}
+\node[draw=brick!60,fill=brick!5,rounded corners=1.4mm,inner sep=3.5pt,text width=.95\linewidth,align=left]{%
+\textbf{Status.} This is the exact PPT test, rewritten so that the physics is visible: valid for every $\omega_E$, $g$, $t$, $N$, with no expansion. $D_c$ is computed from $\Gamma$, which also contains $\Gamma_{00,10}$ and $\Gamma_{01,11}$. It becomes an explicit, signal-independent quantity when the bulk is symmetric (B.5).};
+\end{tikzpicture}
+\end{frame}
+
+\begin{frame}{B.5. Symmetric bulk: the birth threshold in closed form}
+\label{fr:appB_sym}
+\footnotesize
+\setlength{\abovedisplayskip}{2.5pt}\setlength{\belowdisplayskip}{2.5pt}
+\setlength{\abovedisplayshortskip}{1.5pt}\setlength{\belowdisplayshortskip}{1.5pt}
+\textbf{Message.} With equal couplings and a reflection- and spin-flip-symmetric bulk, the record that competes with the signal is the bulk's ability to tell apart the two \emph{double} flips, and the threshold is explicit.
+
+\smallskip
+\textbf{Assumptions.} $g_A=g_B$; $H_E$ invariant under the reflection $R$ ($j\leftrightarrow N+1-j$) and the global flip $F=\prod_jX_j$ (open XXZ chain without fields); $\omega_E$ invariant under $R$ and $F$. \emph{Examples:} every non-degenerate eigenstate of $H_E$ with $M=0$; Gibbs states; for odd $N$, $(\ket{g_+}+F\ket{g_+})/\sqrt2$.
+
+\smallskip
+\begin{columns}[T,onlytextwidth]
+\column{.47\textwidth}
+$R$ exchanges $H_{01}\leftrightarrow H_{10}$; $F$ exchanges $H_{00}\leftrightarrow H_{11}$ and $H_{01}\leftrightarrow H_{10}$. Hence
+\[
+\Gamma=\begin{pmatrix}1&z&z&r\\z^*&1&s&z^*\\z^*&s&1&z^*\\r&z&z&1\end{pmatrix},\quad r,s\in\mathbb R,
+\]
+and $D_{B\to A}=D_{A\to B}=|{\rm Im}\,z|\equiv D$.
+
+\smallskip
+\textbf{Records of the double flips:}
+\[
+\ell_{00}\equiv\tfrac{1-r}2=\tfrac14\|\phi_{00}-\phi_{11}\|^2,\quad \ell_{01}\equiv\tfrac{1-s}2=\tfrac14\|\phi_{01}-\phi_{10}\|^2 .
+\]
+{\scriptsize For a pure $\omega_E$ with $F\ket\psi=x\ket\psi$: $\ell_a$ is the probability of finding $\ket{\phi_a}$ in the opposite flip sector.}
+\column{.5\textwidth}
+$\Gamma+\Delta$ splits into an even sector, positive because $\Gamma\succeq0$, and an odd sector. In the basis $\tfrac{\ket{01}-\ket{10}}{\sqrt2},\tfrac{\ket{00}-\ket{11}}{\sqrt2}$:
+\[
+(\Gamma+\Delta)_{\rm odd}=2\begin{pmatrix}\ell_{01}&-i\,{\rm Im}\,z\\ i\,{\rm Im}\,z&\ell_{00}\end{pmatrix}.
+\]
+\begin{tikzpicture}
+\node[draw=accent!60,fill=accent!6,rounded corners=1.4mm,inner sep=3pt,text width=.94\linewidth,align=left]{%
+\[
+\mathcal N=\tfrac14\Bigl[\sqrt{(\ell_{00}-\ell_{01})^2+4D^2}-(\ell_{00}+\ell_{01})\Bigr]_+
+\]
+\[
+\text{entangled}\iff D>\sqrt{\ell_{00}\,\ell_{01}}
+\]
+\vspace{-8pt}
+
+So $D_c=\sqrt{\ell_{00}\ell_{01}}$ at the crossing: the birth occurs exactly when the signal beats the geometric mean of the two double-flip records.};
+\end{tikzpicture}
+\end{columns}
+\end{frame}
+
+\begin{frame}{B.6. Why the birth is delayed: a local record against a signal that must cross the chain}
+\label{fr:appB_delay}
+\footnotesize
+\setlength{\abovedisplayskip}{2.5pt}\setlength{\belowdisplayskip}{2.5pt}
+\setlength{\abovedisplayshortskip}{1.5pt}\setlength{\belowdisplayshortskip}{1.5pt}
+\textbf{Message.} The record is built locally and immediately ($\propto t^2$); the signal must cross $N+1$ bonds ($\propto t^{N+1}$). The signal therefore loses at short times, and the birth needs a finite time that grows with $N$.
+
+\smallskip
+\textbf{Record (symmetric class).} $H_{00}-H_{11}=g(S_1^z+S_N^z)$ and $H_{01}-H_{10}=g(S_1^z-S_N^z)$, so
+\[
+\ell_{00}=\bigl(\tfrac{gt}2\bigr)^2\bigl\langle(S_1^z+S_N^z)^2\bigr\rangle+O(t^3),\qquad
+\ell_{01}=\bigl(\tfrac{gt}2\bigr)^2\bigl\langle(S_1^z-S_N^z)^2\bigr\rangle+O(t^3).
+\]
+\textbf{Signal (any $\omega_E$, all orders).} Cutting one bond at a time and using the Duhamel formula (Lieb--Robinson) gives exactly
+\[
+D_{B\to A}(t)\le B_N(t)=\min\Bigl\{1,\ \frac{g^2}4\,(2\bar h)^{N-1}\frac{(Jt)^{N+1}}{(N+1)!}\Bigr\},\qquad 2\bar h=\max\Bigl\{1,\tfrac{1+|\Delta|}2\Bigr\},
+\]
+where $\bar h$ is half the spectral width of one bulk bond, and each probe bond contributes $2\|gS^zS^z\|=g/2$.
+\begin{itemize}\setlength\itemsep{2pt}
+\item \textbf{No immediate birth.} $D/\sqrt{\ell_{00}\ell_{01}}\le B_N/\sqrt{\ell_{00}\ell_{01}}\propto t^{N-1}\to0$ whenever $\langle(S_1^z\pm S_N^z)^2\rangle\neq0$.
+\item \textbf{Rigorous separability window.} If $B_N(t)\le\sqrt{\ell_{00}\ell_{01}}(t)$ for all $t\le T$, then $\mathcal N=0$ on $[0,T]$ (any state: $B_N\le D_c$). In general, $\mathcal N_{++}(t)\le\tfrac12B_N(t)$.
+\end{itemize}
+\begin{tikzpicture}
+\node[draw=accent!60,fill=accent!6,rounded corners=1.4mm,inner sep=3pt,text width=.95\linewidth,align=left]{%
+\textbf{Reading with the four factors} (weak $g$, for orientation only). For the symmetric class $e^{\kappa_1+\kappa_2}$ gives $D\simeq e^{-g^2C_{11}/2}|\sin(\Phi/2)|$ ($\kappa=0$ by reflection) and $\ell_{00,01}\simeq\frac{g^2}4\bigl(C_{11}+C_{NN}\pm2C_{1N}\bigr)$: the signal is the $ZZ$ phase, the record is the correlated noise.};
+\end{tikzpicture}
+\end{frame}
+
+\begin{frame}{B.7. Numerics (i): $\Delta=\tfrac12$ ground state, even $N$}
+\label{fr:appB_num1}
+\centering
+\onsetlegend{threshold $\sqrt{\ell_{00}\ell_{01}}$}\\[1pt]
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=2 by 2,horizontal sep=1.25cm,vertical sep=3pt}]
+\onsettopplot{onsets/d05_N4.dat}{4}{3.916}{thr}
+\onsettopplot{onsets/d05_N6.dat}{6}{5.514}{thr}
+\onsetbotplot{onsets/d05_N4.dat}{3.916}{1000}{3}
+\onsetbotplot{onsets/d05_N6.dat}{5.514}{1000}{3}
+\end{groupplot}
+\end{tikzpicture}\\[-1pt]
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=2 by 2,horizontal sep=1.25cm,vertical sep=3pt}]
+\onsettopplot{onsets/d05_N8.dat}{8}{7.199}{thr}
+\onsettopplot{onsets/d05_N10.dat}{10}{8.869}{thr}
+\onsetbotplot{onsets/d05_N8.dat}{7.199}{1000}{3}
+\nextgroupplot[onsetbot,ylabel={$10^{3}\mathcal N$},ytick=\empty,extra y ticks={0},extra y tick labels={$0$},xlabel={$Jt$},xlabel style={yshift=4pt}]
+\addplot[onsetN,fill=onsetN!12] table[x=t,y expr=1000*\thisrow{neg}]{onsets/d05_N10.dat} \closedcycle;
+\onsetline{8.869}
+\end{groupplot}
+\end{tikzpicture}
+
+\raggedright\scriptsize
+$J=1$, $g=0.1$, $H_{\rm bnd}=0$, probes in $\ket{++}$; unique $M=0$ ground state (isolation $r_k=17.4,16.7,16.4,16.2$). Exact conditional propagators in the $M=0$ sector. The closed form of B.5 and direct partial transposition agree to $\le9\times10^{-16}$ at every sampled time; the birth is the first zero of $D-\sqrt{\ell_{00}\ell_{01}}$.
+\end{frame}
+
+\begin{frame}{B.7. Numerics (ii): $\Delta=\tfrac12$ ground state, odd $N$ (spin-flip-parity preparation)}
+\label{fr:appB_num2}
+\centering
+\onsetlegend{threshold $\sqrt{\ell_{00}\ell_{01}}$}\\[1pt]
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=2 by 2,horizontal sep=1.25cm,vertical sep=3pt}]
+\onsettopplot{onsets/d05_N3.dat}{3}{6.400}{thr}
+\onsettopplot{onsets/d05_N5.dat}{5}{8.784}{thr}
+\onsetbotplot{onsets/d05_N3.dat}{6.400}{100000}{5}
+\onsetbotplot{onsets/d05_N5.dat}{8.784}{100000}{5}
+\end{groupplot}
+\end{tikzpicture}\\[-1pt]
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=2 by 2,horizontal sep=1.25cm,vertical sep=3pt}]
+\onsettopplot{onsets/d05_N7.dat}{7}{13.465}{thr}
+\onsettopplot{onsets/d05_N9.dat}{9}{16.325}{thr}
+\onsetbotplot{onsets/d05_N7.dat}{13.465}{100000}{5}
+\nextgroupplot[onsetbot,ylabel={$10^{5}\mathcal N$},ytick=\empty,extra y ticks={0},extra y tick labels={$0$},xlabel={$Jt$},xlabel style={yshift=4pt}]
+\addplot[onsetN,fill=onsetN!12] table[x=t,y expr=100000*\thisrow{neg}]{onsets/d05_N9.dat} \closedcycle;
+\onsetline{16.325}
+\end{groupplot}
+\end{tikzpicture}
+
+\raggedright\scriptsize
+Bulk state $(\ket{g_+}+F\ket{g_+})/\sqrt2$, $\ket{g_+}$ the $M=+\tfrac12$ ground state ($r_k=26.2,21.1,19.3,18.5$). $H_a$ conserves $M$, so the channel is the equal mixture of the two fixed-$M$ channels; it belongs to the symmetric class of B.5. Note the scale $10^{-5}$ and the separate lobes (death and rebirth): mixing the two sectors delays and weakens the entanglement. Closed form vs.\ direct partial transpose: $\le4\times10^{-16}$.
+\end{frame}
+
+\begin{frame}{B.8. Numerics (iii): a second isolated state, the $\Delta=\tfrac32$ ground state, even $N$}
+\label{fr:appB_num3}
+\centering
+\onsetlegend{threshold $\sqrt{\ell_{00}\ell_{01}}$}\\[1pt]
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=2 by 2,horizontal sep=1.25cm,vertical sep=3pt}]
+\onsettopplot{onsets/d15_N4.dat}{4}{3.122}{thr}
+\onsettopplot{onsets/d15_N6.dat}{6}{4.442}{thr}
+\onsetbotplot{onsets/d15_N4.dat}{3.122}{1000}{3}
+\onsetbotplot{onsets/d15_N6.dat}{4.442}{1000}{3}
+\end{groupplot}
+\end{tikzpicture}\\[-1pt]
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=2 by 2,horizontal sep=1.25cm,vertical sep=3pt}]
+\onsettopplot{onsets/d15_N8.dat}{8}{5.775}{thr}
+\onsettopplot{onsets/d15_N10.dat}{10}{7.065}{thr}
+\onsetbotplot{onsets/d15_N8.dat}{5.775}{1000}{3}
+\nextgroupplot[onsetbot,ylabel={$10^{3}\mathcal N$},ytick=\empty,extra y ticks={0},extra y tick labels={$0$},xlabel={$Jt$},xlabel style={yshift=4pt}]
+\addplot[onsetN,fill=onsetN!12] table[x=t,y expr=1000*\thisrow{neg}]{onsets/d15_N10.dat} \closedcycle;
+\onsetline{7.065}
+\end{groupplot}
+\end{tikzpicture}
+
+\raggedright\scriptsize
+Same $J$, $g$, probes; $\Delta=\tfrac32$, unique $M=0$ ground state, an isolated level: $r_k=14.7,12.2,10.6,9.4$ ($\gg1$, slowly decreasing as the $M=0$ doublet of slide~\ref{fr:scan_gapped} forms). Closed form vs.\ direct partial transpose: $\le1.1\times10^{-15}$. The signal grows larger and the birth comes earlier than at $\Delta=\tfrac12$.
+\end{frame}
+
+\begin{frame}{B.8. Numerics (iv): $\Delta=\tfrac32$ ground state, odd $N$, fixed magnetization (no flip symmetry)}
+\label{fr:appB_num4}
+\centering
+\onsetlegend{critical $D_c$ (B.4, any state)}\\[1pt]
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=2 by 2,horizontal sep=1.25cm,vertical sep=3pt}]
+\onsettopplot{onsets/d15_N3.dat}{3}{1.824}{Dc}
+\onsettopplot{onsets/d15_N5.dat}{5}{3.906}{Dc}
+\onsetbotplot{onsets/d15_N3.dat}{1.824}{1000}{3}
+\onsetbotplot{onsets/d15_N5.dat}{3.906}{1000}{3}
+\end{groupplot}
+\end{tikzpicture}\\[-1pt]
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=2 by 2,horizontal sep=1.25cm,vertical sep=3pt}]
+\onsettopplot{onsets/d15_N7.dat}{7}{5.174}{Dc}
+\onsettopplot{onsets/d15_N9.dat}{9}{6.472}{Dc}
+\onsetbotplot{onsets/d15_N7.dat}{5.174}{1000}{3}
+\nextgroupplot[onsetbot,ylabel={$10^{3}\mathcal N$},ytick=\empty,extra y ticks={0},extra y tick labels={$0$},xlabel={$Jt$},xlabel style={yshift=4pt}]
+\addplot[onsetN,fill=onsetN!12] table[x=t,y expr=1000*\thisrow{neg}]{onsets/d15_N9.dat} \closedcycle;
+\onsetline{6.472}
+\end{groupplot}
+\end{tikzpicture}
+
+\raggedright\scriptsize
+Bulk state: the $M=+\tfrac12$ ground state itself ($r_k=45.6,33.3,28.4,25.5$). It is not flip symmetric, so $\Gamma$ has no closed-form threshold and B.4 is used: $D>D_c\iff\det(\Gamma+\Delta)<0\iff$ direct partial transpose, and the births from $D=D_c$, from $\det=0$ and from direct partial transposition agree to $\le10^{-11}$ ($N\ge5$). $N=3$: the $M=\tfrac12$ sector has dimension $3$, so $\Gamma$ is singular ($\lambda_{\min}(\Gamma)=0$) and the three agree to $2\times10^{-8}$.
+\end{frame}
+
+\begin{frame}{B.9. Birth times for both states: exact, and linear in $N$}
+\label{fr:appB_table}
+\footnotesize
+\textbf{Message.} For every size, anisotropy and preparation, the exact criterion and the direct partial transpose give the same birth time. For isolated eigenstates the birth time grows linearly with $N$, faster at $\Delta=\tfrac12$ than at $\Delta=\tfrac32$.
+
+\smallskip
+\begin{columns}[T,onlytextwidth]
+\column{.56\textwidth}
+\scriptsize
+\renewcommand{\arraystretch}{1.05}\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}r|rrrr|rrrr@{}}
+\toprule
+ & \multicolumn{4}{c|}{$\Delta=\tfrac12$} & \multicolumn{4}{c}{$\Delta=\tfrac32$}\\
+$N$ & $r_k$ & $Jt_*^{\rm sym}$ & $Jt_*^{M}$ & $Jt_{\rm LR}$ & $r_k$ & $Jt_*^{\rm sym}$ & $Jt_*^{M}$ & $Jt_{\rm LR}$\\
+\midrule
+3 & 26.2 & 6.400 & 2.099 & 2.76 & 45.6 & 5.001 & 1.824 & 2.15\\
+4 & 17.4 & 3.916 & --- & 2.94 & 14.7 & 3.122 & --- & 2.39\\
+5 & 21.1 & 8.784 & 4.860 & 3.61 & 33.3 & 6.901 & 3.906 & 2.96\\
+6 & 16.7 & 5.514 & --- & 3.85 & 12.2 & 4.442 & --- & 3.19\\
+7 & 19.3 & 13.465 & 6.468 & 4.39 & 28.4 & $>20$ & 5.174 & 3.64\\
+8 & 16.4 & 7.199 & --- & 4.66 & 10.6 & 5.775 & --- & 3.90\\
+9 & 18.5 & 16.325 & 8.130 & 5.15 & 25.5 & $>20$ & 6.472 & 4.29\\
+10 & 16.2 & 8.869 & --- & 5.43 & 9.4 & 7.065 & --- & 4.57\\
+\bottomrule
+\end{tabular}
+
+\smallskip
+{\color{muted}$Jt_*^{\rm sym}$: even $N$, $M=0$; odd $N$, parity preparation (closed form, B.5). $Jt_*^{M}$: odd $N$, fixed $M=\tfrac12$ (B.4). $Jt_{\rm LR}$: end of the rigorous separability window, $B_N=\sqrt{\ell_{00}\ell_{01}}$ (B.6, symmetric preparation).}
+\column{.42\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=\linewidth,height=4.1cm,xmin=2.6,xmax=10.4,ymin=0,ymax=10,xtick={3,...,10},
+  tick label style={font=\tiny},label style={font=\scriptsize},xlabel={$N$},ylabel={$Jt_*$},
+  legend style={font=\tiny,draw=none,fill=white,fill opacity=0.85,at={(0.02,0.98)},anchor=north west},legend cell align=left]
+\addplot[accent,thick,mark=*,mark size=1.5pt] coordinates {(3,2.099)(4,3.916)(5,4.860)(6,5.514)(7,6.468)(8,7.199)(9,8.130)(10,8.869)};
+\addlegendentry{$\Delta=\tfrac12$ eigenstates}
+\addplot[brick,thick,mark=square*,mark size=1.4pt] coordinates {(3,1.824)(4,3.122)(5,3.906)(6,4.442)(7,5.174)(8,5.775)(9,6.472)(10,7.065)};
+\addlegendentry{$\Delta=\tfrac32$ eigenstates}
+\addplot[muted,dashed,domain=2.6:10.4] {0.8244*x+0.6515};
+\addplot[muted,dashed,domain=2.6:10.4] {0.6533*x+0.5633};
+\end{axis}
+\end{tikzpicture}
+
+\raggedright\scriptsize
+Eigenstates: $M=0$ (even $N$) and fixed $M=\tfrac12$ (odd $N$). Fits over $N=4$--$10$: $Jt_*=0.824N+0.65$ ($\Delta=\tfrac12$) and $0.653N+0.56$ ($\Delta=\tfrac32$), residuals $\le0.09$. Descriptive fits over short sequences; no asymptotic velocity is claimed.
+\end{columns}
+\end{frame}

@@ -1,0 +1,54 @@
+\begin{frame}{Lieb--Robinson bound on the end-to-end response (i): the bound}
+\label{fr:liebrobinson}
+\footnotesize
+\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
+\setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{2pt}
+\textbf{$I_{jk}$ is not itself a Lieb--Robinson (LR) bound.} $I_{1N}$ is a property of $\omega_E$ and $H_E$. The LR bound is a state-independent \emph{upper bound} on the commutator inside $\chi_{1N}$; it fixes \emph{when} $I_{1N}$ can become sizeable, not its value.
+
+\smallskip
+\textbf{1. Remove the state.} Write $[Z_1(\tau_1),Z_N(\tau_2)]=e^{iH_E\tau_2}\,[Z_1(\tau_1-\tau_2),S_N^z]\,e^{-iH_E\tau_2}$ and use $|\langle X\rangle|\le\|X\|$ for any $\omega_E$:
+\[
+|\chi_{1N}(\tau_1,\tau_2)|\le\bigl\|[Z_1(\tau_1-\tau_2),S_N^z]\bigr\|\qquad\text{(eigenstate, thermal or product $\omega_E$ alike).}
+\]
+\textbf{2. LR bound for a nearest-neighbour chain.} $H_E=\sum_{j=1}^{N-1}h_j$, bond norm $h=\max_j\|h_j\|=\tfrac{2+|\Delta|}4J$, distance $N-1$ between the ends:
+\[
+\bigl\|[Z_1(s),S_N^z]\bigr\|\le2\,\|S_1^z\|\,\|S_N^z\|\sum_{n=N-1}^{\infty}\frac{(v|s|)^n}{n!}
+=\frac12\sum_{n=N-1}^{\infty}\frac{(v|s|)^n}{n!},\qquad v=6h .
+\]
+Origin: $Z_1(s)=\sum_n\frac{(is)^n}{n!}\,[H_E,[H_E,\dots[H_E,S_1^z]]]$; each commutator with $H_E$ extends the support by at most one site, so terms with $n<N-1$ commute with $S_N^z$. ($v$ is not optimal; the power $N-1$ is.)
+
+\smallskip
+\textbf{3. Integrate over the time-ordered triangle.} With $\displaystyle\int_0^t\!d\tau_1\!\int_0^{\tau_1}\!d\tau_2\,(\tau_1-\tau_2)^n=\frac{t^{n+2}}{(n+1)(n+2)}$:
+\[
+|I_{1N}|\le\int_0^t\!d\tau_1\!\int_0^{\tau_1}\!d\tau_2\,\bigl|\chi_{1N}(\tau_1,\tau_2)\bigr|
+\le\frac12\sum_{n=N-1}^{\infty}\frac{v^n\,t^{n+2}}{(n+2)!}
+=\frac1{2v^2}\sum_{m=N+1}^{\infty}\frac{(vt)^m}{m!},
+\]
+and the same for $I_{N1}$. With $\Phi=-\tfrac{g^2}2(I_{1N}+I_{N1})$ (Step 3):
+\[
+\boxed{|\Phi(t)|\le\frac{g^2}{2v^2}\sum_{m=N+1}^{\infty}\frac{(vt)^m}{m!}
+=\frac{g^2\,v^{N-1}\,t^{N+1}}{2\,(N+1)!}+O\bigl(t^{N+2}\bigr)}
+\]
+\end{frame}
+
+\begin{frame}{Lieb--Robinson bound on the end-to-end response (ii): what it implies}
+\label{fr:liebrobinson2}
+\small
+\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
+\setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{2pt}
+\begin{enumerate}\setlength\itemsep{4pt}
+\item \textbf{A light cone for the Ising phase.} Since $m!\ge(m/e)^m$, for $evt<N+1$
+\[
+|\Phi(t)|\le\frac{g^2}{2v^2}\,\frac{r^{N+1}}{1-r},\qquad r=\frac{evt}{N+1}<1 .
+\]
+Before $t\approx(N+1)/(ev)$ the Ising phase is exponentially small in $N$, for \emph{every} $\omega_E$: probe $B$ cannot depend on probe $A$ before a signal from site $1$ reaches site $N$.
+\item \textbf{Beyond the light cone the bound is silent.} It grows like $e^{vt}$ and becomes weaker than the trivial $|\chi_{1N}|\le2\|S_1^z\|\|S_N^z\|=\tfrac12$, i.e.\ $|I_{1N}|\le t^2/4$. How large $\Phi$ becomes is then set by $\omega_E$ and $H_E$ (how the bulk transports the signal), not by locality.
+\item \textbf{The correlation part has no light cone.} $S_{jk}$ is not a commutator. The local variances give $1-|\Gamma_{ab}|\simeq\tfrac12\xi^{\mathsf T}C\xi\propto t^2$ for any $N$, and $S_{1N}(0,0)\neq0$ already when $\omega_E$ correlates the ends.
+\end{enumerate}
+\medskip
+\begin{tikzpicture}
+\node[draw=accent!60,fill=accent!6,rounded corners=1.4mm,inner sep=4pt,text width=.93\linewidth,align=left]{%
+\textbf{Locality enters only through the response.} Dephasing starts at once ($\propto t^2$); the entangling phase is capped at $O(t^{N+1})$ until the LR light cone reaches the far end. Whether entanglement is born immediately then depends on which coherences decay (threshold, slide~\ref{fr:constraints}).};
+\end{tikzpicture}
+\end{frame}
+

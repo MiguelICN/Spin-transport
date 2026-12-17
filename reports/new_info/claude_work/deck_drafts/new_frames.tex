@@ -1,0 +1,152 @@
+%%%OBJECT
+\begin{frame}{The exact object: $\Gamma_{ab}(t)$ in the branch eigenbases}
+\label{fr:object}
+\small
+\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
+\setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{2pt}
+\textbf{Message.} The probes see the bulk only through the six overlaps $\Gamma_{ab}(t)$. Diagonalizing the four conditional Hamiltonians writes each overlap \emph{exactly} as a finite sum of phases. This is the object that every later step approximates.
+
+\smallskip
+\textbf{Branch eigenbases.} For each probe configuration $a$, let $H_a\ket{k_a}=E^a_k\ket{k_a}$ ($k=1,\dots,2^N$). Then
+\[
+U_a(t)=\sum_k e^{-iE^a_kt}\ket{k_a}\bra{k_a},\qquad U_b^\dagger(t)=\sum_l e^{+iE^b_lt}\ket{l_b}\bra{l_b}.
+\]
+Insert both into $\Gamma_{ab}(t)=\Tr_E[\omega_EU_b^\dagger(t)U_a(t)]$ (slide~\ref{fr:minschur}):
+\[
+\boxed{\Gamma_{ab}(t)=\sum_{k,l}e^{-i(E^a_k-E^b_l)t}\,\langle l_b|k_a\rangle\,\langle k_a|\omega_E|l_b\rangle}
+\qquad\text{(no approximation: every $g$, $t$, $\omega_E$, $N$).}
+\]
+\begin{itemize}\setlength\itemsep{2pt}
+\item \textbf{Frequencies} $E^a_k-E^b_l$: energy differences between two \emph{different} branches $H_a=H_E+g\,(s_A^aS_1^z+s_B^aS_N^z)$.
+\item \textbf{Weights} $\langle l_b|k_a\rangle\langle k_a|\omega_E|l_b\rangle$: independent of $t$. They combine the branch eigenvectors with the initial bulk state.
+\item \textbf{Limits.} At $g=0$ every branch equals $H_E$, so $\langle l_b|k_a\rangle=\delta_{kl}$ and $\Gamma_{ab}=1$. For a finite bulk, $\Gamma_{ab}(t)$ is a finite sum of phases: it can dephase and revive, but it never decays for good.
+\end{itemize}
+\end{frame}
+
+%%%SPECTRAL
+\begin{frame}{The exact object at weak coupling: slow phases plus a bounded remainder}
+\label{fr:spectral}
+\footnotesize
+\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
+\setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{2pt}
+\textbf{Message.} When the coupling is weak compared with the bulk level spacings, the exact sum of slide~\ref{fr:object} splits into one slow phase per populated level, weighted by the bulk populations $p_k=\langle k|\omega_E|k\rangle$, plus a bounded $O(g)$ remainder.
+
+\smallskip
+\textbf{Labelling.} Let $H_E\ket k=E_k\ket k$, and label the branch eigenstates continuously, $\ket{k_a}\to\ket k$ as $g\to0$. This is possible when no populated level mixes with the levels that $S_1^z,S_N^z$ couple it to (condition C1, slide~\ref{fr:conditions}).
+
+\smallskip
+\textbf{Two kinds of terms:}
+\begin{itemize}\setlength\itemsep{2.5pt}
+\item $k=l$ (\emph{secular terms}): slow frequencies $\Delta^{ab}_k\equiv E^a_k-E^b_k=g\Delta^{(1)}_k+g^2\Delta^{(2)}_k+\cdots$, with weights $p_k+O(g)$;
+\item $k\neq l$ (\emph{Bohr oscillations}): fast frequencies $E_k-E_l+O(g)\neq0$ with $O(g)$ amplitudes, because $\langle l_b|k_a\rangle=\langle l|k\rangle+O(g)=O(g)$ for $l\neq k$. Hence initial coherences $\langle k|\omega_E|l\rangle$ ($k\neq l$) add only bounded $O(g)$ oscillations.
+\end{itemize}
+\[
+\boxed{\Gamma_{ab}(t)=\sum_kp_k\,e^{-i\Delta^{ab}_kt}\bigl(1+O(g)\bigr)+R_{ab}(t),\qquad |R_{ab}(t)|=O(g)\ \text{bounded}.}
+\]
+\begin{tikzpicture}
+\node[draw=accent!60,fill=accent!6,rounded corners=1.4mm,inner sep=3.5pt,text width=.95\linewidth,align=left]{%
+\textbf{What an approximation must reproduce.} At long times $\Gamma_{ab}$ is a sum of phases rotating at the slow rates $\Delta^{ab}_k=O(g)$. For a single eigenstate ($p_k=1$) it is one rotating phase, $\Gamma_{ab}=Z_{ab}\,e^{-i\Delta^{ab}_kt}+R_{ab}$: the probes read off differences of branch energies. An expansion in $g$ must keep $e^{-i\Delta^{ab}_kt}$ a phase at every $t$.};
+\end{tikzpicture}
+\end{frame}
+
+%%%TARGET
+\begin{frame}{The result we want to derive}
+\label{fr:target}
+\footnotesize
+\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
+\setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{2pt}
+\textbf{Message.} Through second order in $g$, $\ln\Gamma_{ab}$ is fixed by three properties of the two edge spins of the \emph{uncoupled} bulk ($H_E$ and $\omega_E$ only). They give four factors, and only one of them can entangle the probes.
+\[
+\Gamma_{ab}(t)\simeq e^{\kappa_1(t)+\kappa_2(t)}=(\text{local phases})\times(\text{correlated noise})\times(\text{crossed term})\times(ZZ\text{ phase}).
+\]
+\renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{4pt}
+\begin{center}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.33\linewidth}>{\raggedright\arraybackslash}p{.22\linewidth}>{\raggedright\arraybackslash}p{.38\linewidth}@{}}
+\toprule
+Edge-spin property of the bulk & Factor & Action on the probes\\
+\midrule
+Mean: $m_j(t)=\int_0^t\!d\tau\,\langle Z_j(\tau)\rangle$ & local phases & each probe precesses in the mean field of its neighbour; no entanglement\\
+Correlation $C_{jk}(t)$ of the fluctuations & correlated noise & shrinks $|\Gamma_{ab}|$; an average of product rotations; never entangles\\
+Response $I_{jk}(t)$: a field at one end moves the other, symmetric part & $ZZ$ phase $\Phi(t)$ & a probe--probe Ising gate $e^{-i\Phi S_A^zS_B^z}$: \textbf{the only entangling term}\\
+\quad antisymmetric part & crossed term & cannot create or change entanglement\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Link to the exact object.} For a bulk eigenstate, $\Phi(t)=\dot\Phi\,t+\text{bounded}$, and $\dot\Phi$ is the part of the slow frequencies $\Delta^{ab}_k$ that depends on the \emph{product} $s_As_B$: $\dot\Phi=E^{00}_k+E^{11}_k-E^{01}_k-E^{10}_k+O(g^4)$ (slide~\ref{fr:factorslong}).
+
+\smallskip
+\textbf{Plan.} Step 1: interaction picture. Step 2: expand $\ln\Gamma_{ab}$ in the coupling, with coefficients taken from the Dyson terms of $\Gamma_{ab}$. Step 3: separate the four factors (slide~\ref{fr:secondorder}). Part III: when $e^{\kappa_1+\kappa_2}$ is accurate at long times.
+\end{frame}
+
+%%%EXPANSION
+\begin{frame}{Step 2: expanding in the coupling, and what the parameter $\epsilon$ means}
+\label{fr:expansion}
+\footnotesize
+\setlength{\abovedisplayskip}{2.5pt}\setlength{\belowdisplayskip}{2.5pt}
+\setlength{\abovedisplayshortskip}{1.5pt}\setlength{\belowdisplayshortskip}{1.5pt}
+\textbf{Message.} $\epsilon$ is not a new physical parameter. It is a dial on the coupling, used only to count orders: the physical system is $\epsilon=1$, and with $g_A=g_B=g$ the expansion in $\epsilon$ \emph{is} the expansion in $g$, taken at fixed $t$.
+
+\smallskip
+\textbf{1. What $\epsilon$ does.} Replace $g_A,g_B\to\epsilon g_A,\epsilon g_B$, i.e.\ $V_a\to\epsilon V_a$ and $H_a(\epsilon)=H_E+\epsilon V_a$. At $\epsilon=0$ the probes are decoupled and $\Gamma_{ab}=1$; at $\epsilon=1$ we recover the system of slide~\ref{fr:model}.
+
+\textbf{2. Why we need it.} $\Gamma_{ab}$ depends on $g_A$, $g_B$ and $t$. We want an expansion in the coupling but \emph{not} in $t$, which is long. A Taylor series in the single variable $\epsilon$ at fixed $t$ does this: the order $\epsilon^n$ collects the terms with $n$ insertions of $V$, homogeneous of degree $n$ in $(g_A,g_B)$, and its coefficient keeps the full $t$ dependence. For $g_A=g_B=g$ the $\epsilon^n$ term at $\epsilon=1$ is just the $g^n$ term.
+
+\textbf{3. Expand $\Gamma_{ab}$ (Dyson), then its logarithm.}
+\[
+\Gamma_{ab}(\epsilon,t)=1+\epsilon\,\Gamma^{(1)}(t)+\epsilon^2\,\Gamma^{(2)}(t)+O(\epsilon^3),\qquad
+\ln\Gamma_{ab}(\epsilon,t)=\epsilon\,\kappa_1(t)+\epsilon^2\,\kappa_2(t)+O(\epsilon^3).
+\]
+Insert $y=\epsilon\Gamma^{(1)}+\epsilon^2\Gamma^{(2)}+\cdots$ into $\ln(1+y)=y-\tfrac12y^2+\cdots$ and compare equal powers of $\epsilon$:
+\[
+\boxed{\kappa_1(t)=\Gamma^{(1)}(t),\qquad\kappa_2(t)=\Gamma^{(2)}(t)-\tfrac12\bigl(\Gamma^{(1)}(t)\bigr)^2 .}
+\]
+\textbf{4. What we must calculate.} The Dyson terms $\Gamma^{(1)}$ (one $V$) and $\Gamma^{(2)}$ (two $V$'s), Step 2a; then combine them as in the box, Steps 2b--2d. Setting $\epsilon=1$ gives $\Gamma_{ab}\simeq e^{\kappa_1+\kappa_2}$.
+\end{frame}
+
+%%%EXACTCOEF
+\begin{frame}{Exact coefficients versus an accurate truncation}
+\label{fr:cumulant}
+\footnotesize
+\setlength{\abovedisplayskip}{2pt}\setlength{\belowdisplayskip}{2pt}
+\setlength{\abovedisplayshortskip}{1pt}\setlength{\belowdisplayshortskip}{1pt}
+\textbf{Message.} The matching of slide~\ref{fr:expansion} is an exact Taylor identity at every $t$, with no short-time condition. But \textbf{exact coefficients $\neq$ accurate truncation}: whether $e^{\kappa_1+\kappa_2}$ is close to $\Gamma_{ab}$ is a separate question.
+
+\begin{columns}[T]
+\column{.5\textwidth}
+\textbf{Exact coefficients for every $\omega_E$ and $t$:}
+\begin{itemize}\setlength\itemsep{1.5pt}
+\item For a finite bulk, $\Gamma_{ab}(\epsilon,t)$ is an entire function of $\epsilon$ with $\Gamma_{ab}(0,t)=1$, so $\kappa_n(t)=\frac1{n!}\partial_\epsilon^n\ln\Gamma_{ab}(\epsilon,t)\big|_{\epsilon=0}$ exists at every $t$.
+\item $\kappa_n\propto g^n$ means \emph{homogeneous of degree $n$ in $(g_A,g_B)$, with a $t$-dependent coefficient}. It is not a smallness claim: $\kappa_1$ grows with $t$ whenever $m_j(t)$ does.
+\item The series converges at $\epsilon=1$ whenever $\Gamma_{ab}(\epsilon,t)\neq0$ for complex $|\epsilon|\le1$ (radius $=$ distance to the nearest zero).
+\end{itemize}
+\column{.48\textwidth}
+\textbf{Truncation} $\Gamma_{ab}\simeq e^{\kappa_1+\kappa_2}$. If $\Gamma_{ab}(\epsilon,t)\neq0$ for $|\epsilon|\le\rho$ with $\rho>1$ (Cauchy estimate):
+\[
+\bigl|\ln\Gamma_{ab}-\kappa_1-\kappa_2\bigr|\le\frac{M_\rho(t)}{\rho^3(1-\rho^{-1})},
+\]
+$M_\rho(t)=\max_{|\epsilon|=\rho}|\ln\Gamma_{ab}(\epsilon,t)|$. At long times what matters is how $\kappa_{n\ge3}(t)$ grow with $t$ (slide~\ref{fr:tcumulants}).
+\end{columns}
+\smallskip
+\textbf{Same series, Kubo's form.} On the closed time contour $C$ ($V_a$ forward, $V_b$ backward; appendix, slides~\ref{fr:app_setup}--\ref{fr:app_second}):
+\[
+\Gamma_{ab}=\Bigl\langle\mathcal T_C\exp\!\Bigl[-i\epsilon\!\int_C\!d\tau\,V(\tau)\Bigr]\Bigr\rangle,\qquad
+\kappa_n=\frac{(-i)^n}{n!}\int_C\!\!\cdots\!\int_C\bigl\langle\mathcal T_CV(\tau_1)\cdots V(\tau_n)\bigr\rangle_{\rm c}.
+\]
+\begin{tikzpicture}
+\node[draw=brick!60,fill=brick!5,rounded corners=1.4mm,inner sep=3.5pt,text width=.95\linewidth,align=left]{%
+\textbf{Status.} $\kappa_1,\kappa_2$ are exact coefficients for every $\omega_E$ and $t$; $e^{\kappa_1+\kappa_2}$ is accurate at long times only under C0--C3 (Part III). {\color{muted}R.~Kubo, J.~Phys.\ Soc.\ Jpn.\ \textbf{17}, 1100 (1962), Thms.\ II, V.}};
+\end{tikzpicture}
+\end{frame}
+
+%%%CHECKS
+\begin{frame}{Numerical checks of the derivation}
+\label{fr:derivchecks}
+\small
+\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
+All on the $N=10$, $\Delta=\tfrac12$ XXZ chain with $g=0.1$, pair $00,01$.
+\begin{enumerate}\setlength\itemsep{6pt}
+\item \textbf{Matching the $\epsilon$-powers} (slide~\ref{fr:expansion}). Extracting $\Gamma^{(1)},\Gamma^{(2)}$ by finite differences in $\epsilon$ reproduces the analytic $\kappa_2=\Gamma^{(2)}-\tfrac12(\Gamma^{(1)})^2$ at $Jt=10$, $500$ and $5000$ alike, for both the ground state and the N\'eel state.
+\item \textbf{Why the logarithm} (slide~\ref{fr:secular}). For the $M=0$ ground state at $Jt=5000$: $\bigl|\Gamma_{\rm exact}-(1+\Gamma^{(1)}+\Gamma^{(2)})\bigr|=4.32$ (with $|1+\Gamma^{(1)}+\Gamma^{(2)}|=3.66>1$), whereas $\bigl|\Gamma_{\rm exact}-e^{\kappa_1+\kappa_2}\bigr|=0.020$. For the $M=+1$ ground state ($\Delta^{(1)}_k\neq0$), the Dyson error is already $64.3$ at $Jt=500$, against $0.012$ for $e^{\kappa_1+\kappa_2}$.
+\item \textbf{Response as a shifted mean field} (slide~\ref{fr:whyresponse}). Ground state, $Jt=400$: $\lim_{\epsilon\to0}\epsilon^{-1}\ln\Gamma(\bar x/2+\epsilon\xi/2,\bar x/2-\epsilon\xi/2)=-0.277124\,i=-i\xi\cdot m(\bar x/2)$, and $\tfrac i2\xi_N\bar x_1I_{N1}=-0.278305\,i$.
+\end{enumerate}
+\end{frame}
