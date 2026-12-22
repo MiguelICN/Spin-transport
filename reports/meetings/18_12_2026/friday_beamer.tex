@@ -42,7 +42,7 @@
 \newcommand{\Heff}{H_{\mathrm{eff}}}
 
 \title{Two edge spins with Ising coupling to an XXZ bulk}
-\subtitle{Deriving the four factors of a probe coherence}
+\subtitle{Which bulk states can entangle the probes?}
 \author{Spin transport project}
 \date{December 18, 2026}
 
@@ -52,26 +52,33 @@
 \titlepage
 \end{frame}
 
-\begin{frame}{What determines the magnitude and phase of one coherence?}
+\begin{frame}{Can a spin chain entangle two probes that never interact?}
 \small
-Take two different probe configurations $a,b$ in the $z$ basis, for example $00$ and $01$.
-We seek the complex number that evolves this matrix element,
+Probes $A$ and $B$ touch opposite ends of a chain. Any entanglement they gain must come through the bulk. We want to know which properties of the bulk state allow it.
+\medskip
+
+Each coherence of the probe state is multiplied by one complex number. At weak coupling that number splits into four physical effects:
 \[
- [\rho_{AB}(t)]_{ab}=\Gamma_{ab}(t)\,[\rho_{AB}(0)]_{ab}.
+\Gamma_{ab}\;\simeq\;
+\underbrace{\text{local phases}}_{\text{mean edge spins}}\times
+\underbrace{\text{noise}}_{\text{edge fluctuations}}\times
+\underbrace{\text{crossed phase}\times\textcolor{brick}{\textbf{Ising phase}}}_{\text{response of one end to the other}}
 \]
-Its magnitude gives the fraction of coherence that survives. Its argument gives the phase shift whenever $\Gamma_{ab}\ne0$.
+Only the Ising phase can entangle the probes.
 \medskip
 
-\textbf{1. Conditional evolution.} Why does a single multiplier exist?
-\medskip
-
-\textbf{2. Bulk averages.} Which edge observables determine it through second order in the contact strength?
-\medskip
-
-\textbf{3. Physical interpretation.} Which contributions rotate one probe, reduce coherence or couple the two probes?
+\begin{enumerate}\setlength\itemsep{2pt}
+\item \textbf{Exact step.} The bulk acts on each coherence through a single overlap.
+\item \textbf{Weak coupling.} Two cumulants bring in the mean, the noise and the response.
+\item \textbf{Result.} Four factors, each with its own action on the probes.
+\item \textbf{Regime.} For how long, and for which bulk states, the result holds.
+\item \textbf{Bulk states.} What $\omega_E$ must provide to entangle the probes, with the XXZ chain as example.
+\item \textbf{Exact criterion.} When the probes are entangled, without expanding in the coupling.
+\end{enumerate}
 \end{frame}
 
-\begin{frame}{1. Two longitudinal contacts couple the probes to the chain}
+% ------------------------------------------------------------------ 1. Exact step
+\begin{frame}{1. Two probes touch the ends of a spin chain}
 \label{fr:model}
 \small
 \setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
@@ -86,8 +93,8 @@ Its magnitude gives the fraction of coherence that survives. Its argument gives 
   % Ising probe-bulk couplings
   \draw[brick!80,densely dashed,line width=0.9pt] (7.3,0) -- (26.7,0);
   \draw[brick!80,densely dashed,line width=0.9pt] (99.3,0) -- (118.7,0);
-  \node[font=\scriptsize,text=brick,anchor=south] at (16.2,1.1) {$g_A S_A^z S_1^z$};
-  \node[font=\scriptsize,text=brick,anchor=south] at (109.8,1.1) {$g_B S_N^z S_B^z$};
+  \node[font=\scriptsize,text=brick,anchor=south] at (16.2,1.1) {$g S_A^z S_1^z$};
+  \node[font=\scriptsize,text=brick,anchor=south] at (109.8,1.1) {$g S_N^z S_B^z$};
 
   % XXZ bulk bonds
   \draw[accent!75,line width=0.9pt] (33.3,0) -- (43.7,0);
@@ -118,83 +125,1042 @@ Its magnitude gives the fraction of coherence that survives. Its argument gives 
   \node[font=\scriptsize,text=brick,anchor=north] at (4,-4.0) {probe $A$};
   \node[font=\scriptsize,text=brick,anchor=north] at (122,-4.0) {probe $B$};
   \node[font=\scriptsize,text=accent,anchor=north] at (63,-5.4)
-    {open $N$-spin XXZ bulk $E$ (initial state $\omega_E$, optional $H_{\mathrm{bnd}}$)};
+    {open $N$-spin XXZ bulk $E$ (initial state $\omega_E$)};
 \end{tikzpicture}
 
-\raggedright\vspace{2pt}
-Hilbert space $\mathcal H_{AB}\otimes\mathcal H_E=(\mathbb C^2)^{\otimes 2}\otimes(\mathbb C^2)^{\otimes N}$, with $S_j^\alpha=\sigma_j^\alpha/2$ and $\hbar=1$:
-\begin{align*}
-H_E &= J\sum_{j=1}^{N-1}
-  \bigl(S_j^xS_{j+1}^x+S_j^yS_{j+1}^y+\Delta S_j^zS_{j+1}^z\bigr)
-  +H_{\mathrm{bnd}},\\
-H^{(\ZZ)} &= I_{AB}\otimes H_E+g_A S_A^zS_1^z+g_B S_N^zS_B^z .
-\end{align*}
-
-
-Take finite $N\ge2$, real $J,\Delta$ and a fixed Hermitian boundary term acting only on $E$. Both contacts have the same real, constant strength $g_A=g_B=g$. There is no direct probe interaction or free probe term.
+\raggedright\vspace{4pt}
+\[
+H=H_E+g\,S_A^zS_1^z+g\,S_N^zS_B^z ,\qquad S_j^\alpha=\sigma_j^\alpha/2,\quad\hbar=1 .
+\]
+\textbf{Bulk.} The derivation accepts any Hermitian $H_E$ on a finite bulk. Our application is the open XXZ chain,
+\[
+H_E=J\sum_{j=1}^{N-1}\bigl(S_j^xS_{j+1}^x+S_j^yS_{j+1}^y+\Delta S_j^zS_{j+1}^z\bigr) .
+\]
+\textbf{Contacts.} Both are Ising couplings of constant strength $g$ (the appendix also allows $g_A\ne g_B$). The probes have no direct interaction and no Hamiltonian of their own.
 \end{frame}
 
-\begin{frame}{1. The initial state separates the probes from the bulk}
+\begin{frame}{1. The bulk may start in any state, uncorrelated with the probes}
 \label{fr:initial}
 \small
-At $t=0$ the probes and bulk share no correlations. For the closed system,
+At $t=0$ probes and bulk share no correlations, and the whole system is closed:
 \[
  \rho_{ABE}(0)=\rho_{AB}(0)\otimes\omega_E,\qquad
- U_t=e^{-itH^{(\ZZ)}},\qquad
- \rho_{AB}(t)=\Tr_E[U_t\rho_{ABE}(0)U_t^\dagger].
+ \rho_{AB}(t)=\Tr_E\bigl[e^{-iHt}\,\rho_{ABE}(0)\,e^{iHt}\bigr].
 \]
-\textbf{Probes.} Any two-qubit density matrix is allowed, including an entangled state. The product assumption concerns the split $AB|E$.
+\textbf{Bulk state $\omega_E$: arbitrary.} It can be an eigenstate, a thermal state, a product state or a superposition. It may evolve under $H_E$ even without the probes. Nothing below singles out the ground state.
 \medskip
 
-\textbf{Bulk.} The same positive, unit-trace $\omega_E$ applies to every probe input. It can be pure or mixed and may evolve under $H_E$ even before accounting for the contacts.
+\textbf{Probe state $\rho_{AB}(0)$: arbitrary.} When we test entanglement we use $\ket{+}_A\ket{+}_B$, which carries every coherence with equal weight and starts unentangled.
 \medskip
 
-With initial probe--bulk correlations, different matrix elements can carry different bulk operators. A single average in $\omega_E$ would then require a separate justification.
+\textbf{What the product form buys.} The same $\omega_E$ accompanies every probe matrix element. Initial probe--bulk correlations would give each element its own bulk operator.
 \end{frame}
 
-\begin{frame}{1. Each probe configuration selects a bulk Hamiltonian}
-\small
-Both probe $S^z$ operators commute with $H^{(\ZZ)}$. A fixed probe configuration therefore acts on the bulk as two static boundary fields. We call its evolution a \textbf{branch}.
+\begin{frame}{1. The bulk sees each probe configuration as a pair of static fields}
 \label{fr:branches}
-For $a=a_Aa_B\in\{00,01,10,11\}$, $s_i^a=(-1)^{a_i}/2$ ($i=A,B$):
+\small
+Both $S_A^z$ and $S_B^z$ commute with $H$. If the probes sit in a definite $z$ configuration $a=a_Aa_B$, they stay there, and the bulk evolves under
 \[
-\tikz[baseline=(Ha.base)]\node[draw=accent!65,fill=accent!8,rounded corners=1.2mm,inner sep=3.5pt](Ha){$\displaystyle H_a=H_E+g s_A^aS_1^z+g s_B^aS_N^z$};\,
+\tikz[baseline=(Ha.base)]\node[draw=accent!65,fill=accent!8,rounded corners=1.2mm,inner sep=3.5pt](Ha){$\displaystyle H_a=H_E+g s_A^aS_1^z+g s_B^aS_N^z$};
+\qquad s_i^a=(-1)^{a_i}/2 .
 \]
-\[
-U_a(t)=e^{-itH_a},\qquad U_t=\sum_a\ket a\bra a\otimes U_a(t).
-\]
-\medskip
-For example, $01$ adds $+g S_1^z/2$ at the left boundary and $-g S_N^z/2$ at the right. A superposition evolves along several branches at once.
-
-\medskip
-\textbf{Next.} Follow one off-diagonal entry $\ket a\bra b$ to see how the bulk changes a probe coherence.
+\begin{center}
+\begin{tikzpicture}[thick,font=\footnotesize]
+\foreach \x/\lab/\l/\r in {0/00/1/1,3.4/01/1/-1,6.8/10/-1/1,10.2/11/-1/-1}{
+\begin{scope}[shift={(\x,0)}]
+\draw[accent!60,line width=1.2pt] (0,0)--(2,0);
+\foreach \y in {0,.5,1,1.5,2} \fill[accent] (\y,0) circle (1.6pt);
+\draw[brick,-{Latex}] (0,{-.42*\l})--(0,{.42*\l});
+\draw[brick,-{Latex}] (2,{-.42*\r})--(2,{.42*\r});
+\node at (1,-.75) {$a=\lab$};
+\end{scope}}
+\end{tikzpicture}
+\end{center}
+\textbf{Physics.} A probe in a superposition applies both fields at once. The bulk then follows several evolutions $U_a(t)=e^{-iH_at}$ in superposition, and the probe coherences record how these evolutions differ.
 \end{frame}
 
-\begin{frame}{1. Tracing out the bulk gives the exact multiplier}
+\begin{frame}{1. Each coherence is multiplied by one overlap}
+\label{fr:multiplier}
 \small
-For the fixed initial bulk state $\omega_E$, the reduced dynamical map sends
-$\rho_{AB}(0)$ to $\rho_{AB}(t)=\Lambda_t[\rho_{AB}(0)]$. For any probe operator $X$,
+Insert $e^{-iHt}=\sum_a\ket a\bra a\otimes U_a(t)$ and trace out the bulk. The entry $\ket a\bra b$ evolves by itself:
 \[
-\Lambda_t(X)=\Tr_E\!\left[U_t(X\otimes\omega_E)U_t^\dagger\right].
+\boxed{[\rho_{AB}(t)]_{ab}=\Gamma_{ab}(t)\,[\rho_{AB}(0)]_{ab},\qquad
+\Gamma_{ab}(t)=\Tr_E\bigl[\omega_E\,U_b^\dagger(t)\,U_a(t)\bigr]}
 \]
-Write $X=\sum_{a,b}X_{ab}\ket a\bra b$ in the probe $z$ basis and insert
-$U_t=\sum_a\ket a\bra a\otimes U_a(t)$ from slide~\ref{fr:branches}. Each matrix unit evolves as
+This is exact for every $g$, $t$, $H_E$ and $\omega_E$.
+\medskip
+
+\begin{itemize}\setlength\itemsep{5pt}
+\item \textbf{Populations are frozen.} $\Gamma_{aa}=1$, so the probes exchange no $z$ magnetization with the chain.
+\item \textbf{Magnitude: what the bulk remembers.} Coherence is lost when $a$ and $b$ drive the bulk to different states. In a mixed $\omega_E$, averaging over random phases has the same effect.
+\item \textbf{Argument: what the bulk returns.} The bulk can also give back a phase without keeping any record.
+\end{itemize}
+\medskip
+For a given probe input, six numbers $\Gamma_{ab}$ with $a<b$ decide whether the probes are entangled (slide~\ref{fr:minschur}).
+\end{frame}
+
+\begin{frame}{1. Two branches differ by one field and share another}
+\label{fr:fields}
+\small
+Follow the bulk in the interaction picture of $H_E$. The free evolution cancels in the overlap (slide~\ref{fr:interaction}), leaving the two edge spins under free evolution:
+\[
+Z_j(\tau)=e^{iH_E\tau}S_j^ze^{-iH_E\tau},\qquad
+V_a(\tau)=x_1^aZ_1(\tau)+x_N^aZ_N(\tau),\qquad x_1^a=gs_A^a,\quad x_N^a=gs_B^a .
+\]
+For a pair of configurations, two combinations of fields matter:
+\[
+\underbrace{\xi_j=x_j^a-x_j^b}_{\text{tells the branches apart}}\qquad\qquad
+\underbrace{\bar x_j=x_j^a+x_j^b}_{\text{twice the field they share}}
+\]
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lccl@{}}
+\toprule
+Coherence & $(\xi_1,\xi_N)$ & $(\bar x_1,\bar x_N)$ & \\
+\midrule
+$00,01$ & $(0,g)$ & $(g,0)$ & $B$ flips, $A$ applies a common field\\
+$00,10$ & $(g,0)$ & $(0,g)$ & $A$ flips, $B$ applies a common field\\
+$00,11$ & $(g,g)$ & $(0,0)$ & both flip, no common field\\
+\bottomrule
+\end{tabular}
+\end{center}
+A spin-$\tfrac12$ probe either flips or stays. At each end, one of $\xi_j$ and $\bar x_j$ therefore vanishes.
+\end{frame}
+
+% ------------------------------------------------------------------ 2. Cumulants
+\begin{frame}{2. To second order, the probes act on the bulk at most twice}
+\label{fr:twocontacts}
+\small
+Expand each branch in $g$ and keep up to two factors of $V$:
+\[
+U_a^I(t)=1-i\int_0^t\!d\tau\,V_a(\tau)-\int_0^t\!d\tau_1\!\int_0^{\tau_1}\!d\tau_2\,V_a(\tau_1)V_a(\tau_2)+O(g^3).
+\]
+The overlap $\langle U_b^{I\dagger}U_a^I\rangle$ runs forward in time under $a$ and back under $b$. Two contacts fit in three ways:
+\begin{center}
+\begin{tikzpicture}[thick,font=\footnotesize]
+\foreach \x/\lab in {0/{both on $a$},4.6/{both on $b$},9.2/{one on each}}{
+\begin{scope}[shift={(\x,0)}]
+\draw[accent,-{Latex}] (0,0)--(3.2,0) node[right]{$a$};
+\draw[brick,-{Latex}] (3.2,-.5) node[right]{$b$}--(0,-.5);
+\node at (1.6,-1) {\lab};
+\end{scope}}
+\foreach \p in {(1,0),(2.3,0)} \fill[accent] \p circle (2.6pt);
+\foreach \p in {(5.6,-.5),(6.9,-.5)} \fill[brick] \p circle (2.6pt);
+\fill[accent] (11.5,0) circle (2.6pt);\fill[brick] (10.2,-.5) circle (2.6pt);
+\end{tikzpicture}
+\end{center}
+\textbf{Physics.} One contact measures the mean edge spin. Two contacts compare an edge spin at one time with an edge spin at another. Hence only one-time and two-time averages of $S_1^z$ and $S_N^z$ can appear at this order. The rest of the chain enters through how these two spins evolve.
+\medskip
+
+The term-by-term expansion is on slides~\ref{fr:iterate}--\ref{fr:dyson3}.
+\end{frame}
+
+\begin{frame}{2. Expand the logarithm, because phases accumulate}
+\label{fr:logcum}
+\small
+A coherence that simply rotates, $\Gamma=e^{-i\delta t}$, keeps magnitude one while its angle grows without limit. A truncated power series in $g$ breaks $|\Gamma|\le1$ once the angle is large. Truncating the \emph{exponent} at second order respects the bound, because its real part is never positive. So we expand $\ln\Gamma_{ab}$:
+\[
+\Gamma_{ab}=1+\Gamma^{(1)}+\Gamma^{(2)}+\cdots,\qquad
+\ln\Gamma_{ab}=\kappa_1+\kappa_2+\cdots,\qquad \kappa_n\propto g^n .
+\]
+Matching powers of $g$ gives
+\[
+\boxed{\kappa_1=\Gamma^{(1)},\qquad \kappa_2=\Gamma^{(2)}-\tfrac12\bigl(\Gamma^{(1)}\bigr)^2 .}
+\]
+\textbf{Physics of the subtraction.} Two contacts can act independently, each seeing only the mean spin. Exponentiating $\kappa_1$ already counts those events. What remains in $\kappa_2$ is the genuine correlation between the two contacts.
+\medskip
+
+\textbf{The working approximation} is $\Gamma_{ab}\simeq e^{\kappa_1+\kappa_2}$. Part 4 asks when the dropped cumulants $\kappa_3,\kappa_4,\dots$ stay small.
+\end{frame}
+
+\begin{frame}{2. First order: the mean edge spins rotate each probe separately}
+\label{fr:mean}
+\small
+A single contact sees only the average edge spin, accumulated over time:
+\[
+\kappa_1=-i\,(\xi_1m_1+\xi_Nm_N),\qquad m_j=\int_0^t\!d\tau\,\langle Z_j(\tau)\rangle .
+\]
+\textbf{Physics.} Probe $A$ feels the average of $S_1^z$ as a magnetic field along $z$ and precesses. Probe $B$ does the same with $S_N^z$. The factor $e^{\kappa_1}$ is exactly the action of
+\[
+e^{-igm_1S_A^z}\otimes e^{-igm_NS_B^z}.
+\]
+\begin{itemize}\setlength\itemsep{5pt}
+\item It is a product of local rotations. It costs no coherence and \textbf{creates no entanglement}.
+\item The means are ordinary numbers, so they factor out of $\Gamma_{ab}$ exactly, at any $g$. A large mean phase does not spoil the approximation.
+\item It vanishes when the edges have no average magnetization.
+\end{itemize}
+\medskip
+Everything else depends on the fluctuations $\delta Z_j(\tau)=Z_j(\tau)-\langle Z_j(\tau)\rangle$.
+\end{frame}
+
+\begin{frame}{2. Second order: add the three ways of placing two contacts}
+\label{fr:threeways}
+\small
+Call the later time $\tau_1$ and the earlier one $\tau_2$. The three diagrams of slide~\ref{fr:twocontacts} give, inside $\int_0^t\!d\tau_1\!\int_0^{\tau_1}\!d\tau_2$,
+\begin{center}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Both on $a$ & $-\langle V_a(\tau_1)V_a(\tau_2)\rangle$ & from $U_a^I$, later time on the left\\
+Both on $b$ & $-\langle V_b(\tau_2)V_b(\tau_1)\rangle$ & from $U_b^{I\dagger}$, order reversed\\
+One on each & $+\langle V_b(\tau_1)V_a(\tau_2)\rangle+\langle V_b(\tau_2)V_a(\tau_1)\rangle$ & $(+i)(-i)=1$, either contact can be later\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Subtract the means.} The products of averages in these four terms add up to $\tfrac12(\Gamma^{(1)})^2$, which is what $\kappa_2=\Gamma^{(2)}-\tfrac12(\Gamma^{(1)})^2$ removes. So $\kappa_2$ is the same sum with $V$ replaced by $\delta V=V-\langle V\rangle$.
+\smallskip
+
+\textbf{Group by the later contact.} With $D=\delta V_a-\delta V_b$, the four terms pair up:
 \[
 \begin{aligned}
-U_t\bigl(\ket a\bra b\otimes\omega_E\bigr)U_t^\dagger
- &= \ket a\bra b\otimes U_a(t)\omega_E  U_b^\dagger(t),\\
-\Lambda_t(\ket a\bra b)
- &= \underbrace{\Tr_E[\omega_E U_b^\dagger(t)U_a(t)]}_{\Gamma_{ab}(t)}
-    \ket a\bra b .
+-\delta V_a(\tau_1)\,\delta V_a(\tau_2)+\delta V_b(\tau_1)\,\delta V_a(\tau_2)&=-D(\tau_1)\,\delta V_a(\tau_2),\\
+-\delta V_b(\tau_2)\,\delta V_b(\tau_1)+\delta V_b(\tau_2)\,\delta V_a(\tau_1)&=+\delta V_b(\tau_2)\,D(\tau_1).
 \end{aligned}
 \]
-By cyclicity of the bulk trace and linearity, the map multiplies each entry of $X$ by the corresponding conditional bulk overlap:
 \[
-\boxed{\Lambda_t(X)=\Gamma(t)\circ X,\qquad [\Lambda_t(X)]_{ab}=\Gamma_{ab}(t)X_{ab}.}
+\boxed{\kappa_2=\int_0^t\!d\tau_1\!\int_0^{\tau_1}\!d\tau_2\,
+\bigl\langle\delta V_b(\tau_2)D(\tau_1)-D(\tau_1)\delta V_a(\tau_2)\bigr\rangle}
+\]
+\textbf{Physics.} The last contact counts only through $D$, the difference between the branches. If both branches end with the same contact, it cancels in the overlap.
+\end{frame}
+
+\begin{frame}{2. Second order: how the difference fluctuates, and how it is pushed}
+\label{fr:fold}
+\small
+Write the two branches in terms of what they share and what separates them:
+\[
+\delta V_a=\bar V+\tfrac12D,\quad \delta V_b=\bar V-\tfrac12D,\qquad
+D=\sum_j\xi_j\,\delta Z_j,\quad \bar V=\tfrac12\sum_j\bar x_j\,\delta Z_j .
+\]
+Insert this into the integrand $\delta V_b(\tau_2)D(\tau_1)-D(\tau_1)\delta V_a(\tau_2)$ of slide~\ref{fr:threeways}. The shared part has the same sign in both branches, the difference has opposite signs:
+\[
+\begin{aligned}
+\text{shared }\bar V:&\quad \bar V(\tau_2)D(\tau_1)-D(\tau_1)\bar V(\tau_2)=-[D(\tau_1),\bar V(\tau_2)],\\
+\text{difference }D:&\quad -\tfrac12D(\tau_2)D(\tau_1)-\tfrac12D(\tau_1)D(\tau_2)=-\tfrac12\{D(\tau_1),D(\tau_2)\}.
+\end{aligned}
+\]
+\[
+\boxed{\kappa_2=-\int_0^t\!d\tau_1\!\int_0^{\tau_1}\!d\tau_2\,
+\Bigl[\underbrace{\tfrac12\langle\{D(\tau_1),D(\tau_2)\}\rangle}_{\text{noise: real}}
++\underbrace{\langle[D(\tau_1),\bar V(\tau_2)]\rangle}_{\text{response: imaginary}}\Bigr]}
+\]
+\begin{itemize}\setlength\itemsep{3pt}
+\item \textbf{Noise.} The quantity that distinguishes the branches fluctuates on its own.
+\item \textbf{Response.} The shared field acts at the earlier time $\tau_2$ and shifts that quantity at the later time $\tau_1$. Cause $\bar V$ and effect $D$ are different operators: for $00,01$, $\bar V=\tfrac g2\delta Z_1$ and $D=g\,\delta Z_N$.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{2. From time-ordered integrals to sums over the two edges}
+\label{fr:triangle}
+\small
+\begin{columns}[T,onlytextwidth]
+\column{.27\linewidth}
+\centering
+\begin{tikzpicture}[thick,font=\footnotesize,scale=.95]
+\fill[accent!25] (0,0)--(2.2,0)--(2.2,2.2)--cycle;
+\fill[accent!8] (0,0)--(0,2.2)--(2.2,2.2)--cycle;
+\draw (0,0) rectangle (2.2,2.2);
+\draw[dashed] (0,0)--(2.2,2.2);
+\draw[-{Latex}] (0,0)--(2.65,0) node[below]{$\tau_1$};
+\draw[-{Latex}] (0,0)--(0,2.65) node[left]{$\tau_2$};
+\node[below] at (2.1,0) {$t$};\node[left] at (0,2.15) {$t$};
+\node at (1.5,.6) {$\tau_2<\tau_1$};
+\node at (.7,1.6) {mirror};
+\end{tikzpicture}
+\column{.71\linewidth}
+\textbf{Noise: the triangle is half the square.} The integrand $F=\tfrac12\langle\{D(\tau_1),D(\tau_2)\}\rangle$ does not change when $\tau_1\leftrightarrow\tau_2$, so both triangles contribute equally. On the square the two integrals are independent, and each turns $D=\sum_j\xi_j\delta Z_j$ into $\sum_j\xi_jX_j$, with $X_j=\int_0^t\!\delta Z_j\,d\tau$:
+\[
+-\!\int_0^t\!d\tau_1\!\int_0^{\tau_1}\!d\tau_2\,F
+=-\tfrac12\int_0^t\!d\tau_1\!\int_0^t\!d\tau_2\,F
+=-\tfrac12\sum_{j,k}\xi_j\xi_k\underbrace{\tfrac12\langle\{X_j,X_k\}\rangle}_{C_{jk}}
+\]
+\end{columns}
+\smallskip
+\textbf{Response: the triangle stays.} In $[D(\tau_1),\bar V(\tau_2)]$ the later operator is always $D$. Swapping the times gives a different function, so the integral cannot be extended to the square. Insert $D=\sum_j\xi_j\delta Z_j$ and $\bar V=\tfrac12\sum_k\bar x_k\delta Z_k$. The means are numbers and drop out of the commutator:
+\[
+-\!\int_0^t\!d\tau_1\!\int_0^{\tau_1}\!d\tau_2\,\langle[D(\tau_1),\bar V(\tau_2)]\rangle=-\tfrac12\sum_{j,k}\xi_j\bar x_k\underbrace{\int_0^t\!d\tau_1\!\int_0^{\tau_1}\!d\tau_2\,\langle[Z_j(\tau_1),Z_k(\tau_2)]\rangle}_{-i\,I_{jk}}
+=+\tfrac i2\sum_{j,k}\xi_j\bar x_k\,I_{jk}.
+\]
+\textbf{Physics.} Noise ignores which contact came first. In the response, cause precedes effect.
+\end{frame}
+
+\begin{frame}{2. Noise shrinks the coherence, response rotates it}
+\label{fr:noisevsresponse}
+\small
+Adding the two parts of slide~\ref{fr:triangle},
+\[
+\boxed{\kappa_2=-\tfrac12\sum_{j,k\in\{1,N\}}\xi_j\xi_k\,C_{jk}\;+\;\tfrac i2\sum_{j,k\in\{1,N\}}\xi_j\bar x_k\,I_{jk}}
+\]
+\begin{columns}[T,onlytextwidth]
+\column{.48\linewidth}
+\textbf{Noise} $C_{jk}$
+\[
+C_{jk}=\tfrac12\langle\{X_j,X_k\}\rangle,\quad X_j=\int_0^t\!\delta Z_j\,d\tau
+\]
+How much the edge spins fluctuate, and whether they do so together. It would be present for classical random fields.
+\column{.48\linewidth}
+\textbf{Response} $I_{jk}$
+\[
+I_{jk}=\int_0^t\!d\tau_1\!\int_0^{\tau_1}\!d\tau_2\;i\langle[Z_j(\tau_1),Z_k(\tau_2)]\rangle
+\]
+How far site $j$ moves when a field acts on site $k$. It vanishes for commuting, classical variables.
+\end{columns}
+\medskip
+The two parts never mix: $C$ enters only $|\Gamma_{ab}|$, and $I$ enters only the phase. The component derivation is on slides~\ref{fr:connected}--\ref{fr:kappa2c}.
+\end{frame}
+
+\begin{frame}{2. Noise: fluctuating edge spins erase coherence}
+\label{fr:noise}
+\small
+The noise exponent is the variance of the accumulated field difference:
+\[
+|\Gamma_{ab}|\simeq e^{-\frac12\langle(\xi_1X_1+\xi_NX_N)^2\rangle}\le1 .
+\]
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Probes that flip & Exponent & Sensitive to\\
+\midrule
+$B$ only $(00,01)$ & $-\tfrac12g^2C_{NN}$ & noise at one end\\
+both, same way $(00,11)$ & $-\tfrac12g^2(C_{11}+C_{NN}+2C_{1N})$ & total edge spin\\
+both, opposite ways $(01,10)$ & $-\tfrac12g^2(C_{11}+C_{NN}-2C_{1N})$ & difference of edge spins\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Physics.} This factor equals an average over random $z$ fields on the two probes, with covariance $C$ (slide~\ref{fr:noiseresponse}). Correlated edges give correlated fields, but each realization is a product of local rotations. \textbf{Noise alone never entangles.} It hides the entanglement that the response creates.
+\medskip
+
+\textbf{Correlated edges protect one coherence.} If $S_1^z$ and $S_N^z$ always fluctuate by the same amount, their difference does not fluctuate and the $01,10$ coherence survives. If they fluctuate by opposite amounts, their sum is quiet and $00,11$ survives.
+\end{frame}
+
+\begin{frame}{2. Response: the field of one probe moves the spin seen by the other}
+\label{fr:responsemain}
+\small
+Take the coherence $00,01$. Probe $A$ stays, probe $B$ flips.
+\begin{center}
+\begin{tikzpicture}[thick,font=\small]
+\foreach \x/\lab in {0/A,2/1,8/N,10/B}
+\node[circle,draw=accent,fill=accent!8,minimum size=8mm] at (\x,0) {$\lab$};
+\draw[brick,-{Latex}] (.45,0)--node[above]{field}(1.55,0);
+\draw[accent,-{Latex}] (2.45,0)--node[above]{response of the bulk, $I_{N1}$}(7.55,0);
+\draw[brick,-{Latex}] (8.45,0)--node[above]{phase}(9.55,0);
+\node[below] at (0,-.45) {stays};\node[below] at (10,-.45) {flips};
+\end{tikzpicture}
+\end{center}
+\[
+\kappa_2\big|_{\text{response}}=\tfrac i2g^2I_{N1}
+\]
+\begin{itemize}\setlength\itemsep{4pt}
+\item The static field of $A$ disturbs site $1$. The bulk carries the disturbance to site $N$, where it shifts $\langle S_N^z\rangle$. Probe $B$ precesses in the shifted field.
+\item $i\langle[Z_N(\tau_1),Z_1(\tau_2)]\rangle$ is the Kubo response function: effect at $N$, cause at $1$, with the cause earlier. It holds for any $\omega_E$, in or out of equilibrium (slide~\ref{fr:whyresponse}).
+\item Correlated edges are not enough. Correlations enter $C_{1N}$. The phase needs a field at one end to have an \emph{effect} at the other.
+\end{itemize}
+\end{frame}
+
+% ------------------------------------------------------------------ 3. Result
+\begin{frame}{3. Each probe rotates by an angle that depends on the other}
+\label{fr:crossonly}
+\small
+At each end either $\xi_j=0$ or $\bar x_j=0$, so $\xi_j\bar x_j=0$. The self-responses $I_{11}$ and $I_{NN}$ drop out. Only the response \emph{across} the bulk survives.
+\begin{center}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}llcc@{}}
+\toprule
+Coherence & Flipped probe & Other probe & Response phase\\
+\midrule
+$00,01$ & $B$ & $A$ in $0$ & $+\tfrac12g^2I_{N1}$\\
+$10,11$ & $B$ & $A$ in $1$ & $-\tfrac12g^2I_{N1}$\\
+$00,10$ & $A$ & $B$ in $0$ & $+\tfrac12g^2I_{1N}$\\
+$01,11$ & $A$ & $B$ in $1$ & $-\tfrac12g^2I_{1N}$\\
+$00,11$ and $01,10$ & both & --- & $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The phase of $B$ changes sign with the state of $A$, and vice versa.
+\begin{center}
+\setlength{\fboxsep}{6pt}\setlength{\fboxrule}{1pt}
+\fcolorbox{brick}{brick!6}{\begin{minipage}{.93\linewidth}
+\textcolor{brick}{\textbf{Conclusion: the bulk performs a conditional rotation.}} Each probe turns one way or the other depending on the state of its partner. \textbf{This is the ingredient of a two-qubit gate}: local rotations cannot do it, and a controlled-$Z$ gate is built from it.
+\end{minipage}}
+\end{center}
+The two directions may differ. Their sum $I_{1N}+I_{N1}$ forms the gate (slide~\ref{fr:isingmain}). Their difference $I_{1N}-I_{N1}$ cannot entangle (slide~\ref{fr:crossedmain}).
+\end{frame}
+
+\begin{frame}{3. The sum acts as an Ising interaction between the probes}
+\label{fr:isingmain}
+\small
+The part of the response common to both directions defines the angle $\Phi$:
+\[
+\Phi=-\tfrac{g^2}2\,(I_{1N}+I_{N1}),\qquad
+e^{-i(\theta_a-\theta_b)}\ \text{ with }\ \theta_a=\Phi\,s_A^as_B^a .
+\]
+These are exactly the phases produced by the unitary $e^{-i\Phi S_A^zS_B^z}$. The bulk supplies an effective Ising coupling between probes that never touch.
+\medskip
+
+\textbf{Why it entangles.} Acting on $\ket{+}_A\ket{+}_B$,
+\[
+e^{-i\Phi S_A^zS_B^z}\ket{++}=\tfrac1{\sqrt2}\Bigl(\ket0_A\otimes e^{-i\Phi S_B^z/2}\ket+_B+\ket1_A\otimes e^{+i\Phi S_B^z/2}\ket+_B\Bigr).
+\]
+\begin{center}
+\begin{tikzpicture}[thick,font=\footnotesize]
+\draw[muted] (0,0) circle (.85);
+\draw[muted,dashed,-{Latex}] (0,0)--(0:.85);
+\draw[accent,line width=1.6pt,-{Latex}] (0,0)--(38:.85);
+\draw[brick,line width=1.6pt,-{Latex}] (0,0)--(-38:.85);
+\node[accent,anchor=west] at (1,.55) {$B$ if $A$ is in $0$: angle $+\Phi/2$};
+\node[brick,anchor=west] at (1,-.55) {$B$ if $A$ is in $1$: angle $-\Phi/2$};
+\node[anchor=west,text width=6.4cm,align=left] at (6.3,0) {The two states of $B$ separate, so $B$ carries information about $A$. They are orthogonal at $\Phi=\pi$: a maximally entangled pair. They coincide only when $\Phi$ is a multiple of $2\pi$.};
+\end{tikzpicture}
+\end{center}
+\end{frame}
+
+\begin{frame}{3. The difference gives a phase that cannot entangle}
+\label{fr:crossedmain}
+\small
+The part that differs between the two directions gives the crossed phase:
+\[
+\kappa=\tfrac{g^2}2\,(I_{1N}-I_{N1}),\qquad e^{i\kappa Q_{ab}},\qquad Q_{ab}=s_A^as_B^b-s_A^bs_B^a .
+\]
+\textbf{Physics.} $\kappa$ measures how unequally the bulk transmits in the two directions.
+\medskip
+
+\textbf{Why it is harmless.} For two qubits, entanglement means that transposing the indices of $B$ produces a negative eigenvalue. Transposing $B$ exchanges $s_B^a\leftrightarrow s_B^b$, which turns
+\[
+e^{i\kappa Q_{ab}}\ \longrightarrow\ e^{i\kappa s_A^as_B^a}\,e^{-i\kappa s_A^bs_B^b}.
+\]
+This is only a change of phase of the basis states. The eigenvalues stay the same, and so does the negativity (slide~\ref{fr:crossed}). The Ising phase undergoes the opposite change and generally does alter the spectrum.
+\medskip
+
+\textbf{When it vanishes.} If $H_E$ and $\omega_E$ are symmetric under exchange of the two ends, then $I_{1N}=I_{N1}$ and $\kappa=0$.
+\end{frame}
+
+\begin{frame}{3. Result: the four factors of a two-probe coherence}
+\label{fr:secondorder}\label{fr:assumptions}
+\small
+\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}
+For any $\rho_{AB}(0)\otimes\omega_E$ and any finite bulk $H_E$, to second order in $g$ in the exponent,
+\[
+\boxed{\Gamma_{ab}(t)\simeq
+\underbrace{e^{-i\sum_{j\in\{1,N\}}\xi_jm_j}}_{\text{local phases}}\;
+\underbrace{e^{-\frac12\sum_{j,k\in\{1,N\}}\xi_j\xi_kC_{jk}}}_{\text{correlated noise}}\;
+\underbrace{e^{i\kappa\,Q_{ab}}}_{\text{crossed term}}\;
+\underbrace{e^{-i(\theta_a-\theta_b)}}_{ZZ\text{ phase}}}
+\]
+\[
+ \kappa=\tfrac{g^2}{2}(I_{1N}-I_{N1}),\qquad
+ \theta_a=\Phi\,s_A^as_B^a,\qquad \Phi=-\tfrac{g^2}{2}(I_{1N}+I_{N1}).
+\]
+\begin{center}
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Factor & What the bulk supplies & Effect on the probes & Entangles?\\
+\midrule
+Local phases & mean edge spins $m_j$ & separate rotations & no\\
+Correlated noise & edge fluctuations $C_{jk}$ & coherences shrink & no, it competes\\
+Crossed term & unequal responses & phase, same negativity & no\\
+\textcolor{brick}{\textbf{$ZZ$ phase}} & \textcolor{brick}{\textbf{response across the bulk}} & \textcolor{brick}{\textbf{conditional rotation}} & \textcolor{brick}{\textbf{yes}}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Validity.} Guaranteed for $|g|t\ll1$ in any bulk state. At longer times it depends on $\omega_E$ (part 4).
+\end{frame}
+
+% ------------------------------------------------------------------ 4. Regime
+\begin{frame}{4. The result contains a single approximation}
+\label{fr:regime}
+\small
+\begin{columns}[T,onlytextwidth]
+\column{.47\linewidth}
+\textbf{Assumed in the model}
+\begin{itemize}\setlength\itemsep{2pt}
+\item probes and bulk start uncorrelated
+\item static Ising contacts at two sites
+\item spin-$\tfrac12$ probes with no other dynamics
+\end{itemize}
+\medskip
+\textbf{Approximated}
+\begin{itemize}\setlength\itemsep{2pt}
+\item cumulants $\kappa_3,\kappa_4,\dots$ are dropped
+\end{itemize}
+\column{.49\linewidth}
+\textbf{Never used}
+\begin{itemize}\setlength\itemsep{2pt}
+\item the XXZ form, or even locality of $H_E$
+\item a gap, integrability or a symmetry
+\item a pure, stationary or thermal $\omega_E$
+\item short times compared with $1/J$
+\end{itemize}
+\end{columns}
+\bigskip
+
+\begin{tikzpicture}
+\node[draw=accent!60,fill=accent!6,rounded corners=1.4mm,inner sep=5pt,text width=.95\linewidth,align=left]{%
+\textbf{Two different statements.} The coefficients $\kappa_1$ and $\kappa_2$ are exact for every $H_E$, $\omega_E$ and $t$. The approximation $\Gamma_{ab}\simeq e^{\kappa_1+\kappa_2}$ is accurate only while the dropped cumulants stay small. How long that lasts depends on $g$ and on the bulk state.};
+\end{tikzpicture}
+\medskip
+
+For XXZ, $J$, $\Delta$ and $N$ change the \emph{values} of $m_j$, $C_{jk}$ and $I_{jk}$. They do not change the formula.
+\end{frame}
+
+\begin{frame}{4. For $|g|t\ll1$ the result holds for every bulk}
+\label{fr:guarantee}
+\small
+Since $\|S_j^z\|=\tfrac12$, order $n$ of the overlap never exceeds $(|g|t)^n/n!$. For $|g|t<\ln2$ this alone gives (slide~\ref{fr:control})
+\[
+\boxed{\bigl|\ln\Gamma_{ab}-\kappa_1-\kappa_2\bigr|\le(|g|t)^3+O\bigl((|g|t)^4\bigr)\qquad\text{for any }H_E\text{ and any }\omega_E .}
+\]
+\textbf{Physics.} The contacts have not yet had time to change the bulk appreciably.
+\medskip
+
+\begin{itemize}\setlength\itemsep{5pt}
+\item \textbf{The small parameter is $|g|t$, not $g/J$.} Weak coupling alone does not justify the result at late times.
+\item \textbf{$Jt$ can be large.} The bulk dynamics is treated exactly, so many bulk periods fit into this window when $g\ll J$.
+\item \textbf{The Ising phase is still small.} Here $|\Phi|\le(gt)^2/4\ll1$. Entanglement can begin in this window if the noise is even smaller, but a strong gate, $\Phi\sim\pi$, cannot be reached.
+\end{itemize}
+\medskip
+To follow $\Phi$ to order one we must go beyond this guarantee. There the bulk state decides.
+\end{frame}
+
+\begin{frame}{4. At longer times, how many rotation rates does the state contain?}
+\label{fr:rates}
+\small
+\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
+Each bulk level $\ket k$ with weight $p_k=\langle k|\omega_E|k\rangle$ gives the coherence its own rotation rate. If the contacts mix the levels only weakly,
+\[
+\Gamma_{ab}(t)\approx\sum_kp_k\,e^{-i\Delta_kt},\qquad
+\Delta_k=\underbrace{\sum_j\xi_j\langle k|S_j^z|k\rangle}_{O(g):\ \text{edge magnetization}}+\underbrace{O(g^2/J)}_{\text{includes the Ising rate}} .
+\]
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize]
+\foreach \x/\a/\b/\lab in {0/30/30/{one rate},4.6/22/42/{small spread},9.2/-35/100/{rates resolved}}{
+\begin{scope}[shift={(\x,0)}]
+\draw[gray!50] (0,0) circle (.62);
+\draw[accent,line width=2pt,-{Latex}] (0,0)--(\a:.62);
+\draw[brick,dashed,thick,-{Latex}] (0,0)--(\b:.62);
+\node at (0,-.86){\lab};
+\end{scope}}
+\end{tikzpicture}
+\end{center}
+\begin{itemize}\setlength\itemsep{3pt}
+\item \textbf{One isolated level: accurate for long times.} A single rate exponentiates, so only a small error in the rate accumulates.
+\item \textbf{Several rates: accurate until they separate.} Two cumulants keep only the average rate and its lowest-order spread. They miss later beats and revivals.
+\item \textbf{Nearly degenerate levels: no guarantee.} If $|g|\,|\langle m|S_j^z|k\rangle|\gtrsim|E_m-E_k|$, the contacts mix the levels and the rates above lose their meaning.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{4. The bulk state sets how long the approximation lasts}
+\label{fr:timescales}
+\small
+\begin{center}
+\begin{tikzpicture}[thick,font=\footnotesize,x=.88cm,y=.78cm]
+\draw[-{Latex}] (0,0)--(9.4,0);
+\node[anchor=north east] at (9.75,-.03) {$t$};
+\foreach \x/\l in {1/{1/J},3.2/{1/g},5.4/{J/g^2},8.3/{J^3/g^4}}{
+\draw (\x,.09)--(\x,-.09) node[below]{$\l$};}
+\draw[brick,densely dashed] (5.4,0)--(5.4,2.6) node[above]{$\Phi\sim1$};
+\foreach \y/\e/\c in {.45/2.6/accent,1.05/2.95/muted,1.65/4.95/muted,2.25/7.8/accent}
+\shade[left color=\c!70,right color=\c!8] (0,{\y-.18}) rectangle (\e,{\y+.18});
+\node[anchor=east] at (-.1,.45) {every state (guaranteed)};
+\node[anchor=east] at (-.1,1.05) {levels, different edge magnetization};
+\node[anchor=east] at (-.1,1.65) {levels, equal edge magnetization};
+\node[anchor=east] at (-.1,2.25) {one isolated level};
+\end{tikzpicture}
+\end{center}
+\vspace{-4pt}
+\begin{itemize}\setlength\itemsep{2pt}
+\item \textbf{Different edge magnetization.} Rates differ at order $g$. They separate at $t\sim1/(g\sigma)$, with $\sigma$ the spread of $\langle k|S_j^z|k\rangle$ over the populated levels.
+\item \textbf{Equal edge magnetization.} Rates differ at order $g^2/J$ and separate just when $\Phi$ becomes large.
+\item \textbf{One isolated level.} The first missing term in the Ising rate is $O(g^4/J^3)$, so the growth of $\Phi$ to order one is covered.
+\end{itemize}
+{\footnotesize Orders of magnitude: prefactors depend on $N$, $\Delta$ and level spacings (slides~\ref{fr:conditions}--\ref{fr:validsummary}). To date a first crossing, compare the error with the entanglement margin (slide~\ref{fr:margin}).\par}
+\end{frame}
+
+% ------------------------------------------------------------------ 5. Bulk states
+\begin{frame}{5. The probes see the bulk state only through its two edge spins}
+\label{fr:whatmatters}
+\small
+At this order two bulk states with the same $m_j$, $C_{jk}$ and $I_{jk}$ act identically on the probes, however different they are inside the chain.
+\begin{center}
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.36\linewidth}>{\raggedright\arraybackslash}p{.58\linewidth}@{}}
+\toprule
+Property of $\omega_E$ & Consequence for the probes\\
+\midrule
+Mean edge spin over time & sets the local rotations, irrelevant for entanglement\\
+Edge fluctuations & set the noise that the Ising phase must overcome\\
+In-step or opposite edge fluctuations & keep one combination of edges quiet, which weakens the noise\\
+Sensitivity to an edge field & sets the Ising phase\\
+Spread of rotation rates over levels & sets how long the approximation lasts\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{What sensitivity means.} Moving the commutator onto the state,
+\[
+i\langle[Z_j(\tau_1),Z_k(\tau_2)]\rangle=i\Tr_E\bigl(\,[Z_k(\tau_2),\omega_E]\,Z_j(\tau_1)\bigr).
+\]
+An edge field must be able to \emph{change} the state. The maximally mixed bulk commutes with everything: it fluctuates but never responds, so $\Phi=0$ at all times.
+\end{frame}
+
+\begin{frame}{5. In the XXZ chain, symmetry fixes part of the answer}
+\label{fr:xxzsym}
+\small
+The open XXZ chain has three symmetries that constrain what the probes can see.
+\medskip
+\begin{itemize}\setlength\itemsep{9pt}
+\item \textbf{Conserved magnetization $M=\sum_jS_j^z$.} All four $H_a$ conserve $M$. Coherences of $\omega_E$ between sectors of different $M$ therefore never reach the probes. This is exact, at any $g$. Only the weights and the state \emph{within} each sector matter.
+\item \textbf{Global spin flip.} If $\omega_E$ is invariant, the edges have no mean magnetization: $m_1=m_N=0$ and the local phases vanish.
+\item \textbf{Reflection, alone or combined with a spin flip.} If $\omega_E$ is invariant, both directions respond equally: $\kappa=0$ and $C_{11}=C_{NN}$. The N\'eel state with even $N$ qualifies through the combination.
+\end{itemize}
+\medskip
+With these symmetries only three bulk quantities remain, and entanglement depends on nothing else at this order:
+\[
+C_{11}\ \text{(noise at an edge)},\qquad C_{1N}\ \text{(shared noise)},\qquad \Phi\ \text{(response across the chain)}.
 \]
 \end{frame}
 
-\begin{frame}{1. The common bulk evolution cancels in the overlap}
+\begin{frame}{5. Eigenstates, mixtures and product states compete differently}
+\label{fr:xxzstates}
+\small
+\begin{itemize}\setlength\itemsep{6pt}
+\item \textbf{Isolated eigenstate: the phase wins eventually.} The noise stays bounded, while $\Phi$ grows on average as $\dot\Phi\,t$. If $\dot\Phi\ne0$, the phase overtakes the noise. This holds for excited states as well as the ground state (slide~\ref{fr:factorslong}).
+\item \textbf{Thermal mixture: a contest.} Levels with different $M$ have different edge magnetization, and this spread makes $C_{jk}$ grow as $t^2$. Reflection makes that noise act in step at both ends, so $\sqrt{\det C}$ grows only roughly as $t$, like $\Phi$. The temperature and $N$ decide which one is larger.
+\item \textbf{Infinite temperature: noise only.} The state cannot be changed by an edge field, so $\Phi=0$.
+\item \textbf{Product state such as N\'eel: noise starts late.} Its initial edge variance is zero. Many levels are populated, so the approximation needs checking against exact evolution.
+\item \textbf{Fully polarized state: nothing happens.} It is an eigenstate of every $H_a$, with no noise and no response. The probes only rotate locally.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{5. Entanglement requires the Ising phase to beat the noise}
+\label{fr:beatnoise}
+\small
+Apply the entanglement test to the four factors. Local and crossed phases drop out, and one inequality remains (proof on slide~\ref{fr:beatproof}):
+\[
+\boxed{|\Phi|>g^2\sqrt{C_{11}C_{NN}-C_{1N}^2}
+\quad\Longleftrightarrow\quad
+\tfrac12|I_{1N}+I_{N1}|>\sqrt{\det C}}
+\]
+\begin{itemize}\setlength\itemsep{4pt}
+\item \textbf{Necessary.} If it fails, probes that start separable stay separable within the two-cumulant result.
+\item \textbf{Sufficient for $\ket{++}$ at weak coupling.} While the exponents are small, the probes are entangled as soon as it holds.
+\item \textbf{The coupling cancels.} Phase and noise are both of order $g^2$. For weak coupling the bulk alone fixes the onset time. In the $N=10$ ground state, $Jt_*=8.869,\ 8.859,\ 8.853$ for $g=0.1,\ 0.05,\ 0.025$ (exact evolution).
+\item \textbf{Locked edges help.} If the edges fluctuate exactly together or exactly opposite, $\det C=0$ and any small $\Phi\ne0$ entangles. The two-spin singlet does this from $t=0$ (slide~\ref{fr:dimer}).
+\end{itemize}
+\medskip
+The inequality applies to any $H_E$ and $\omega_E$ inside the regime of part 4.
+\end{frame}
+
+\begin{frame}{5. The same chain entangles or not, depending on its state}
+\label{fr:statetable}
+\small
+Open XXZ chain, $N=10$, $\Delta=\tfrac12$, $g=0.1J$, probes in $\ket{++}$, window $Jt\le60$.
+\begin{center}
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lcccl@{}}
+\toprule
+ & Peak phase-to-noise & \multicolumn{2}{c}{First entanglement $Jt_*$} & \\
+Bulk state & $|\Phi|/(g^2\sqrt{\det C})$ & exact & two cumulants & Reason\\
+\midrule
+Ground state, $M=0$ & $33$ & $8.87$ & $8.87$ & bounded noise\\
+First excited, $M=0$ & $7.4$ & $15.73$ & $15.62$ & bounded noise\\
+N\'eel & $1.13$ & $44.76$ & $45.28$ & phase barely wins\\
+Thermal, $J/T=5$ & $0.87$ & none & none & noise from level spread\\
+Thermal, $J/T=1$ & $0.06$ & none & none & weaker response\\
+Infinite temperature & $0$ & none & none & no response\\
+Fully polarized & --- & none & none & no noise, no response\\
+\bottomrule
+\end{tabular}
+\end{center}
+Entanglement appears exactly in the states whose ratio (peak over $1\le Jt\le60$) exceeds one. The ground state is a favourable case, not a special one.
+\smallskip
+
+\textbf{Near ratio one, details matter.} At $N=8$ the thermal state with $J/T=5$ does entangle, from $Jt\simeq15.2$. For N\'eel at $N=8$, exact evolution shows a weak crossing at $Jt\simeq17.4$ ($\lambda_{\min}\simeq-3\times10^{-5}$) that two cumulants miss: they cross only at $Jt\simeq34.4$.
+\end{frame}
+
+\begin{frame}{What determines whether the bulk entangles the probes?}
+\label{fr:takehome}
+\small
+\begin{enumerate}\setlength\itemsep{7pt}
+\item \textbf{Mechanism.} The field of one probe disturbs its end of the bulk. The disturbance shifts the spin seen by the other probe. The part common to both directions is an Ising phase $\Phi$, the only entangling factor at second order.
+\item \textbf{Competition.} Edge fluctuations hide the phase. Entanglement needs $|\Phi|>g^2\sqrt{\det C}$.
+\item \textbf{Generality.} The formula holds for any finite $H_E$ and any initial $\omega_E$ uncorrelated with the probes. The XXZ chain enters only through $m_j$, $C_{jk}$ and $I_{jk}$.
+\item \textbf{Regime.} It is guaranteed for $|g|t\ll1$. Beyond that, an isolated level remains accurate up to $t\sim J^3/g^4$, long enough for $\Phi$ to reach order one. Mixtures and superpositions last until their rotation rates separate.
+\item \textbf{A good bulk state} responds strongly to an edge field, has quiet or locked edges, and populates few rotation rates. The ground state is one example. Other eigenstates can qualify too.
+\end{enumerate}
+\end{frame}
+
+% ============================================================
+% ------------------------------------------------------------------ 6. Exact criterion (no cumulants)
+% Data: onsets/compute_onsets.py (NumPy only) -> onsets/d05_N*.dat, onsets/d15_N*.dat, onsets/onsets.csv
+% ============================================================
+\definecolor{onsetD}{RGB}{0,111,129}
+\definecolor{onsetT}{RGB}{188,85,13}
+\definecolor{onsetN}{RGB}{118,61,131}
+\pgfplotsset{
+  onsetbase/.style={scale only axis,width=0.385\linewidth,xmin=0,xmax=20,xtick={0,4,...,20},
+    tick label style={font=\tiny},label style={font=\tiny},title style={font=\scriptsize,yshift=-6pt},
+    ymin=0,enlarge y limits={upper,value=0.1},unbounded coords=jump,scaled y ticks=false,
+    yticklabel style={/pgf/number format/fixed},ylabel style={yshift=-4pt},
+    major tick length=2pt,every axis plot/.append style={line width=0.9pt}},
+  onsettop/.style={onsetbase,height=1.25cm,xticklabels={},ylabel={$10^3D$, thr.}},
+  onsetbot/.style={onsetbase,height=0.62cm,ytick={0},yticklabels={},extra y ticks={},ylabel={$\mathcal N$}},
+}
+\newcommand{\onsetline}[1]{\draw[muted,densely dotted,thick] ({axis cs:#1,0}|-{rel axis cs:0,0}) -- ({axis cs:#1,0}|-{rel axis cs:0,1});}
+% #1 file, #2 N, #3 onset, #4 threshold column
+\newcommand{\onsettopplot}[4]{%
+  \nextgroupplot[onsettop,title={$N=#2$:\ \ $Jt_*=#3$}]
+  \addplot[onsetD] table[x=t,y expr=1000*\thisrow{D}]{#1};
+  \addplot[onsetT,dashed] table[x=t,y expr=1000*\thisrow{#4}]{#1};
+  \onsetline{#3}}
+% #1 file, #2 onset, #3 scale (as 1e3 or 1e5), #4 label exponent
+\newcommand{\onsetbotplot}[4]{%
+  \nextgroupplot[onsetbot,ylabel={$10^{#4}\mathcal N$},ytick=\empty,extra y ticks={0},extra y tick labels={$0$},yticklabel style={font=\tiny}]
+  \addplot[onsetN,fill=onsetN!12] table[x=t,y expr=#3*\thisrow{neg}]{#1} \closedcycle;
+  \onsetline{#2}}
+\newcommand{\onsetlegend}[1]{%
+  {\scriptsize\textcolor{onsetD}{\rule[2pt]{14pt}{1pt}}\ distinguishability $D_{B\to A}$\qquad
+  \textcolor{onsetT}{\rule[2pt]{4pt}{1pt}\,\rule[2pt]{4pt}{1pt}\,\rule[2pt]{4pt}{1pt}}\ #1\qquad
+  \textcolor{onsetN}{\rule[2pt]{14pt}{1pt}}\ negativity $\mathcal N$\qquad
+  \textcolor{muted}{$\cdots$}\ birth $Jt_*$}}
+
+\begin{frame}{6. When does the bulk entangle the probes?}
+\label{fr:ppt}
+\small
+Now drop the weak-coupling expansion and use the exact overlaps $\Gamma_{ab}(t)$ of slide~\ref{fr:multiplier}. In $\ket{++}$ every entry of $\rho_{AB}(0)$ equals $\tfrac14$, so the overlaps \emph{are} the probe state:
+\[
+\rho_{AB}(t)=\tfrac14\,\Gamma(t).
+\]
+\textbf{The test.} Transpose the indices of $B$ only. A separable state stays a valid state, so a negative eigenvalue proves entanglement. For two qubits the converse also holds (Peres and Horodecki, 1996):
+\[
+ \boxed{\rho_{AB}(t)\ \text{entangled}\quad\Longleftrightarrow\quad
+ \lambda_{\min}\!\left(\Gamma(t)^{T_B}\right)<0}
+\]
+\textbf{What we want to show.} This eigenvalue is decided by a competition:
+\begin{itemize}\setlength\itemsep{4pt}
+\item \textbf{Signal $D$.} How much $A$ notices the state of $B$.
+\item \textbf{Records $\ell_{00},\ell_{01}$.} How much the bulk learns about the probes.
+\end{itemize}
+\medskip
+The probes are entangled when the signal beats the records.
+\end{frame}
+
+\begin{frame}{6. For a symmetric bulk, three overlaps are enough}
+\label{fr:threenumbers}
+\small
+\textbf{Assumption.} $H_E$ and $\omega_E$ do not change under reflection of the chain or under a flip of all its spins. A nondegenerate $M=0$ eigenstate of the XXZ chain satisfies both.
+\begin{itemize}\setlength\itemsep{2pt}
+\item \textbf{Reflection:} probes $A$ and $B$ are equivalent.
+\item \textbf{Spin flip:} reversing the partner reverses the phase of a probe, $z\to z^*$.
+\end{itemize}
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Overlap & Which probes flip & What it provides\\
+\midrule
+$z=\Gamma_{00,10}$ & one & signal $\;D=\tfrac12|\Gamma_{00,10}-\Gamma_{01,11}|=|\operatorname{Im}z|$\\
+$r=\Gamma_{00,11}$ (real) & both, parallel & record $\;\ell_{00}=\tfrac12(1-r)$\\
+$s=\Gamma_{01,10}$ (real) & both, antiparallel & record $\;\ell_{01}=\tfrac12(1-s)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Signal.} $D$ compares the coherence of $A$ when $B$ is in $\ket0$ and in $\ket1$.
+\medskip
+
+\textbf{Records.} Configuration $a$ drives a pure bulk $\ket\Psi$ to $\ket{\phi_a}=U_a\ket\Psi$, and $\Gamma_{ab}=\langle\phi_b|\phi_a\rangle$. Hence
+\[
+\ell_{00}=\tfrac14\|\ket{\phi_{00}}-\ket{\phi_{11}}\|^2,\qquad
+\ell_{01}=\tfrac14\|\ket{\phi_{01}}-\ket{\phi_{10}}\|^2 .
+\]
+{\footnotesize Mixed bulk states, symmetry relations: slides~\ref{fr:appB_gram} and~\ref{fr:symrel}.\par}
+\end{frame}
+
+\begin{frame}{6. The signal and the records meet in one $2\times2$ block}
+\label{fr:shortcut}
+\small
+\textbf{Step 1. Transposing $B$ exchanges $z$ and $z^*$.} Up to a local flip of $B$, which does not change eigenvalues, only the red entries of $\Gamma$ change:
+\[
+\Gamma=\begin{pmatrix}
+1&z&\textcolor{brick}{z}&r\\z^*&1&s&\textcolor{brick}{z^*}\\\textcolor{brick}{z^*}&s&1&z^*\\r&\textcolor{brick}{z}&z&1
+\end{pmatrix}
+\quad\longrightarrow\quad
+\begin{pmatrix}
+1&z&\textcolor{brick}{z^*}&r\\z^*&1&s&\textcolor{brick}{z}\\\textcolor{brick}{z}&s&1&z^*\\r&\textcolor{brick}{z^*}&z&1
+\end{pmatrix}.
+\]
+\textbf{Step 2. Use sums and differences.} The new matrix does not mix the sums $\ket{01}+\ket{10}$, $\ket{00}+\ket{11}$ with the differences. The sums never give a negative eigenvalue (slide~\ref{fr:appB_sym2}). The differences $\tfrac1{\sqrt2}(\ket{01}-\ket{10})$ and $\tfrac1{\sqrt2}(\ket{00}-\ket{11})$ give
+\[
+\boxed{\;2\begin{pmatrix}\ell_{01}&-i\operatorname{Im}z\\ i\operatorname{Im}z&\ell_{00}\end{pmatrix}\;}\qquad |\operatorname{Im}z|=D .
+\]
+\textbf{Physics.} The records sit on the diagonal and keep both eigenvalues positive. The signal couples the two states and pushes the lower eigenvalue down.
+\medskip
+
+{\footnotesize Entry-by-entry derivation: slides~\ref{fr:ptoverlaps}--\ref{fr:oddrecords}.\par}
+\end{frame}
+
+\begin{frame}{6. When does the signal overcome both bulk records?}
+\label{fr:exactcrit}
+\small
+\textbf{From eigenvalue to determinant.} The block of slide~\ref{fr:shortcut} has two eigenvalues. Their sum is the trace, $2(\ell_{00}+\ell_{01})\ge0$, so they cannot both be negative. One is negative exactly when their product, the determinant, is negative:
+\[
+ (2\ell_{01})(2\ell_{00})-(2D)^2<0 .
+\]
+This gives the exact test for the symmetric setting and the input $\ket{++}$:
+\[
+ \boxed{\rho_{AB}(t)\ \text{entangled}
+ \quad\Longleftrightarrow\quad
+ D(t)>\sqrt{\ell_{00}(t)\,\ell_{01}(t)}}
+\]
+\begin{itemize}\setlength\itemsep{5pt}
+\item \textbf{Why a geometric mean.} The signal couples the two difference states, so it competes with both records at once, through their product.
+\item \textbf{One quiet record is enough.} If either record vanishes, any nonzero signal entangles.
+\item \textbf{Both sides move.} Signal and records evolve together. \emph{Entanglement birth} is the start of the first interval in which the signal is above the threshold.
+\end{itemize}
+\medskip
+No expansion in $g$ or $t$ was used. Without the symmetries, a threshold still exists but depends on all six overlaps (slide~\ref{fr:appB_crit}).
+\end{frame}
+
+\begin{frame}{6. How much entanglement appears above the threshold?}
+\label{fr:exactneg}
+\small
+\textbf{Lower eigenvalue of the block.} A $2\times2$ matrix has eigenvalues $\tfrac12\bigl(\text{trace}\pm\sqrt{(\text{difference of diagonals})^2+4|\text{off-diagonal}|^2}\bigr)$. Here the lower one is
+\[
+\lambda_-=\ell_{00}+\ell_{01}-\sqrt{(\ell_{00}-\ell_{01})^2+4D^2}.
+\]
+\textbf{Negativity.} It is the size of the negative eigenvalue of $\rho_{AB}^{T_B}=\Gamma^{T_B}/4$. With $[x]_+=\max(0,x)$,
+\[
+ \boxed{\mathcal N=\tfrac14\left[\sqrt{(\ell_{00}-\ell_{01})^2+4D^2}
+ -(\ell_{00}+\ell_{01})\right]_+}
+\]
+\begin{itemize}\setlength\itemsep{5pt}
+\item \textbf{No records:} $\mathcal N=D/2$. All of the signal becomes entanglement.
+\item \textbf{Equal records $\ell$:} $\mathcal N=\tfrac12[D-\ell]_+$. The records are subtracted from the signal.
+\end{itemize}
+\medskip
+\textbf{When does it first become positive?} Follow the signal and the two records from $t=0$:
+\[
+ t_*=\inf\bigl\{t>0:D(t)>\sqrt{\ell_{00}(t)\ell_{01}(t)}\bigr\}.
+\]
+\end{frame}
+
+\begin{frame}{6. How quickly do the two bulk records form?}
+\label{fr:appB_delay}
+\small
+\textbf{Step 1. Compare two branches at short times.} Since $U_a=1-iH_at+O(t^2)$, the common $H_E$ cancels:
+\[
+ \ket{\phi_a}-\ket{\phi_b}=-it\,(H_a-H_b)\ket\Psi+O(t^2).
+\]
+\textbf{Step 2. Read off the field difference.} For $00$ and $11$ both edge fields reverse together. For $01$ and $10$ they reverse in opposite senses:
+\[
+ H_{00}-H_{11}=g(S_1^z+S_N^z),\qquad
+ H_{01}-H_{10}=g(S_1^z-S_N^z).
+\]
+\textbf{Step 3. Take a quarter of the squared norm.}
+\[
+\boxed{\begin{aligned}
+ \ell_{00}&=\bigl(\tfrac{gt}2\bigr)^2\langle(S_1^z+S_N^z)^2\rangle+O(t^3),\\
+ \ell_{01}&=\bigl(\tfrac{gt}2\bigr)^2\langle(S_1^z-S_N^z)^2\rangle+O(t^3).
+\end{aligned}}
+\]
+\textbf{Physics.} Each record starts from the fluctuations of the edge spins that are already present in the initial state. It needs only the contacts, so it forms at once. If both averages are nonzero, the threshold $\sqrt{\ell_{00}\ell_{01}}$ grows as $t^2$.
+\end{frame}
+
+\begin{frame}{6. How does the influence of $B$ reach $A$?}
+\label{fr:signalpath}
+\small
+Follow an observable $O_A$ of probe $A$. Each power of $t$ brings one commutator with $H$:
+\[
+e^{iHt}O_Ae^{-iHt}=\sum_{n\ge0}\frac{(it)^n}{n!}\,\underbrace{[H,[H,\dots[H}_{n},O_A]\dots]] .
+\]
+Terms of $H$ that do not touch the operator commute with it, so each commutator extends it by one bond at most:
+\begin{center}
+\begin{tikzpicture}[thick,font=\footnotesize,x=1.15cm,y=.36cm]
+\foreach \x/\l in {0/A,1/1,2/2,3/\cdots,4/N,5/B} \node at (\x,1.05) {$\l$};
+\foreach \r/\e/\l in {0/0/{$t^0$},1/1/{$t^1$},2/2/{$t^2$},3.6/4/{$t^{N}$},4.6/5/{$t^{N+1}$}}{
+\fill[accent!30,rounded corners=2pt] (-.3,{-\r-.32}) rectangle ({\e+.3},{-\r+.32});
+\node[anchor=east] at (-.5,-\r) {\l};}
+\node at (1.4,-2.65) {\tiny$\vdots$};
+\fill[brick!45,rounded corners=2pt] (4.7,-4.92) rectangle (5.3,-4.28);
+\node[anchor=west,text=brick] at (5.5,-4.6) {first contact with $B$};
+\node[anchor=west,text=muted] at (5.5,-1) {contact $A$--$1$};
+\node[anchor=west,text=muted] at (5.5,-3.6) {after $N-1$ bulk bonds};
+\end{tikzpicture}
+\end{center}
+\textbf{Count the steps.} Two contacts and $N-1$ bulk bonds make $N+1$ commutators. All lower orders are the same for $B$ in $\ket0$ and in $\ket1$, so they cancel in the signal: \fcolorbox{ink}{white}{$D(t)=O(t^{N+1})$}
+\par\smallskip
+{\footnotesize\textbf{Check.} For the $\Delta=\tfrac12$ ground state, exact evolution at $Jt\le0.6$ gives the powers $4.99$ at $N=4$ and $6.99$ at $N=6$.\par}
+\end{frame}
+
+\begin{frame}{6. Exact numerics: birth is where the signal crosses the records}
+\label{fr:appB_num1}
+\pgfplotsset{onsettop/.append style={height=2.05cm},onsetbot/.append style={height=1.15cm,xlabel={$Jt$},xlabel style={yshift=4pt},yticklabel style={/pgf/number format/fixed,/pgf/number format/precision=2}}}
+\centering
+{\footnotesize Open XXZ chain, unique $M=0$ ground state, $J=1$, $\Delta=\tfrac12$, $g=0.1$, probes in $\ket{++}$}\par\smallskip
+
+\onsetlegend{threshold $\sqrt{\ell_{00}\ell_{01}}$}\\[1pt]
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=2 by 2,horizontal sep=1.25cm,vertical sep=6pt}]
+\onsettopplot{../../new_info/onsets/d05_N4.dat}{4}{3.916}{thr}
+\onsettopplot{../../new_info/onsets/d05_N6.dat}{6}{5.514}{thr}
+\onsetbotplot{../../new_info/onsets/d05_N4.dat}{3.916}{1000}{3}
+\onsetbotplot{../../new_info/onsets/d05_N6.dat}{5.514}{1000}{3}
+\end{groupplot}
+\end{tikzpicture}
+\par\smallskip\raggedright\footnotesize
+\textbf{The records rise first, the signal arrives later.} The threshold starts as $t^2$ and the signal as $t^{N+1}$. The negativity becomes positive exactly at the first crossing (dotted line), later for the longer chain. The next slides show more sizes and states.
+\end{frame}
+
+\begin{frame}{6. Exact numerics: $\Delta=\tfrac12$, $M=0$ ground state, $N=8,10$}
+\pgfplotsset{onsettop/.append style={height=2.05cm},onsetbot/.append style={height=1.15cm,xlabel={$Jt$},xlabel style={yshift=4pt},yticklabel style={/pgf/number format/fixed,/pgf/number format/precision=2}}}
+\centering
+{\footnotesize $J=1$, $g=0.1$, probes in $\ket{++}$}\par\smallskip
+
+\onsetlegend{threshold $\sqrt{\ell_{00}\ell_{01}}$}\\[1pt]
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=2 by 2,horizontal sep=1.25cm,vertical sep=6pt}]
+\onsettopplot{../../new_info/onsets/d05_N8.dat}{8}{7.199}{thr}
+\onsettopplot{../../new_info/onsets/d05_N10.dat}{10}{8.869}{thr}
+\onsetbotplot{../../new_info/onsets/d05_N8.dat}{7.199}{1000}{3}
+\onsetbotplot{../../new_info/onsets/d05_N10.dat}{8.869}{1000}{3}
+\end{groupplot}
+\end{tikzpicture}
+\par\smallskip\raggedright\footnotesize
+Across all four sizes, the closed form and direct partial transpose agree in $\mathcal N$ to within $9\times10^{-16}$ at sampled times.
+\end{frame}
+
+\begin{frame}{6. Exact numerics: $\Delta=\tfrac12$, spin-flip parity state, $N=3,5$}
+\label{fr:appB_num2}
+\pgfplotsset{onsettop/.append style={height=2.05cm},onsetbot/.append style={height=1.15cm,xlabel={$Jt$},xlabel style={yshift=4pt},yticklabel style={/pgf/number format/fixed,/pgf/number format/precision=2}}}
+\centering
+{\footnotesize $J=1$, $g=0.1$, probes in $\ket{++}$}\par\smallskip
+
+\onsetlegend{threshold $\sqrt{\ell_{00}\ell_{01}}$}\\[1pt]
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=2 by 2,horizontal sep=1.25cm,vertical sep=6pt}]
+\onsettopplot{../../new_info/onsets/d05_N3.dat}{3}{6.400}{thr}
+\onsettopplot{../../new_info/onsets/d05_N5.dat}{5}{8.784}{thr}
+\onsetbotplot{../../new_info/onsets/d05_N3.dat}{6.400}{100000}{5}
+\onsetbotplot{../../new_info/onsets/d05_N5.dat}{8.784}{100000}{5}
+\end{groupplot}
+\end{tikzpicture}
+\par\smallskip\raggedright\footnotesize
+For odd $N$, use $(\ket{g_+}+F\ket{g_+})/\sqrt2$ with $\ket{g_+}$ the $M=+\tfrac12$ ground state. Conservation of $M$ makes the channel an equal mixture of the two sectors.
+\end{frame}
+
+\begin{frame}{6. Exact numerics: $\Delta=\tfrac12$, spin-flip parity state, $N=7,9$}
+\pgfplotsset{onsettop/.append style={height=2.05cm},onsetbot/.append style={height=1.15cm,xlabel={$Jt$},xlabel style={yshift=4pt},yticklabel style={/pgf/number format/fixed,/pgf/number format/precision=2}}}
+\centering
+{\footnotesize $J=1$, $g=0.1$, probes in $\ket{++}$}\par\smallskip
+
+\onsetlegend{threshold $\sqrt{\ell_{00}\ell_{01}}$}\\[1pt]
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=2 by 2,horizontal sep=1.25cm,vertical sep=6pt}]
+\onsettopplot{../../new_info/onsets/d05_N7.dat}{7}{13.465}{thr}
+\onsettopplot{../../new_info/onsets/d05_N9.dat}{9}{16.325}{thr}
+\onsetbotplot{../../new_info/onsets/d05_N7.dat}{13.465}{100000}{5}
+\onsetbotplot{../../new_info/onsets/d05_N9.dat}{16.325}{100000}{5}
+\end{groupplot}
+\end{tikzpicture}
+\par\smallskip\raggedright\footnotesize
+Entanglement disappears and returns. The two calculations of $\mathcal N$ agree within $4\times10^{-16}$ across all four sizes.
+\end{frame}
+
+\begin{frame}{6. Exact numerics: $\Delta=\tfrac32$, $M=0$ ground state, $N=4,6$}
+\label{fr:appB_num3}
+\pgfplotsset{onsettop/.append style={height=2.05cm},onsetbot/.append style={height=1.15cm,xlabel={$Jt$},xlabel style={yshift=4pt},yticklabel style={/pgf/number format/fixed,/pgf/number format/precision=2}}}
+\centering
+{\footnotesize $J=1$, $g=0.1$, probes in $\ket{++}$}\par\smallskip
+
+\onsetlegend{threshold $\sqrt{\ell_{00}\ell_{01}}$}\\[1pt]
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=2 by 2,horizontal sep=1.25cm,vertical sep=6pt}]
+\onsettopplot{../../new_info/onsets/d15_N4.dat}{4}{3.122}{thr}
+\onsettopplot{../../new_info/onsets/d15_N6.dat}{6}{4.442}{thr}
+\onsetbotplot{../../new_info/onsets/d15_N4.dat}{3.122}{1000}{3}
+\onsetbotplot{../../new_info/onsets/d15_N6.dat}{4.442}{1000}{3}
+\end{groupplot}
+\end{tikzpicture}
+\par\smallskip\raggedright\footnotesize
+The unique $M=0$ ground state gives an earlier onset than at $\Delta=\tfrac12$ for each matching length.
+\end{frame}
+
+\begin{frame}{6. Exact numerics: $\Delta=\tfrac32$, $M=0$ ground state, $N=8,10$}
+\pgfplotsset{onsettop/.append style={height=2.05cm},onsetbot/.append style={height=1.15cm,xlabel={$Jt$},xlabel style={yshift=4pt},yticklabel style={/pgf/number format/fixed,/pgf/number format/precision=2}}}
+\centering
+{\footnotesize $J=1$, $g=0.1$, probes in $\ket{++}$}\par\smallskip
+
+\onsetlegend{threshold $\sqrt{\ell_{00}\ell_{01}}$}\\[1pt]
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=2 by 2,horizontal sep=1.25cm,vertical sep=6pt}]
+\onsettopplot{../../new_info/onsets/d15_N8.dat}{8}{5.775}{thr}
+\onsettopplot{../../new_info/onsets/d15_N10.dat}{10}{7.065}{thr}
+\onsetbotplot{../../new_info/onsets/d15_N8.dat}{5.775}{1000}{3}
+\onsetbotplot{../../new_info/onsets/d15_N10.dat}{7.065}{1000}{3}
+\end{groupplot}
+\end{tikzpicture}
+\par\smallskip\raggedright\footnotesize
+As the doublet forms, $r_k$ decreases (slide~\ref{fr:scan_gapped}). The two calculations of $\mathcal N$ agree within $1.1\times10^{-15}$ across all four sizes.
+\end{frame}
+
+\begin{frame}{6. Exact numerics: $\Delta=\tfrac32$, fixed $M=+\tfrac12$ ground state, $N=3,5$}
+\label{fr:appB_num4}
+\pgfplotsset{onsettop/.append style={height=2.05cm},onsetbot/.append style={height=1.15cm,xlabel={$Jt$},xlabel style={yshift=4pt},yticklabel style={/pgf/number format/fixed,/pgf/number format/precision=2}}}
+\centering
+{\footnotesize $J=1$, $g=0.1$, probes in $\ket{++}$}\par\smallskip
+
+\onsetlegend{critical $D_c$ (any state, slide~\ref{fr:appB_crit})}\\[1pt]
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=2 by 2,horizontal sep=1.25cm,vertical sep=6pt}]
+\onsettopplot{../../new_info/onsets/d15_N3.dat}{3}{1.824}{Dc}
+\onsettopplot{../../new_info/onsets/d15_N5.dat}{5}{3.906}{Dc}
+\onsetbotplot{../../new_info/onsets/d15_N3.dat}{1.824}{1000}{3}
+\onsetbotplot{../../new_info/onsets/d15_N5.dat}{3.906}{1000}{3}
+\end{groupplot}
+\end{tikzpicture}
+\par\smallskip\raggedright\footnotesize
+The $M=+\tfrac12$ ground state breaks flip symmetry. Use $D_c$ from slide~\ref{fr:appB_crit}. At $N=3$ the sector has dimension three, so $\Gamma$ is singular.
+\end{frame}
+
+\begin{frame}{6. Exact numerics: $\Delta=\tfrac32$, fixed $M=+\tfrac12$ ground state, $N=7,9$}
+\pgfplotsset{onsettop/.append style={height=2.05cm},onsetbot/.append style={height=1.15cm,xlabel={$Jt$},xlabel style={yshift=4pt},yticklabel style={/pgf/number format/fixed,/pgf/number format/precision=2}}}
+\centering
+{\footnotesize $J=1$, $g=0.1$, probes in $\ket{++}$}\par\smallskip
+
+\onsetlegend{critical $D_c$ (any state, slide~\ref{fr:appB_crit})}\\[1pt]
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=2 by 2,horizontal sep=1.25cm,vertical sep=6pt}]
+\onsettopplot{../../new_info/onsets/d15_N7.dat}{7}{5.174}{Dc}
+\onsettopplot{../../new_info/onsets/d15_N9.dat}{9}{6.472}{Dc}
+\onsetbotplot{../../new_info/onsets/d15_N7.dat}{5.174}{1000}{3}
+\onsetbotplot{../../new_info/onsets/d15_N9.dat}{6.472}{1000}{3}
+\end{groupplot}
+\end{tikzpicture}
+\par\smallskip\raggedright\footnotesize
+The threshold crossing, determinant sign change and direct partial transpose agree in $Jt_*$ within $10^{-11}$ for $N\ge5$ and $2\times10^{-8}$ for $N=3$.
+\end{frame}
+
+\appendix
+
+\begin{frame}{Appendix}
+\small
+\begin{description}
+\item[Derivation details] Term-by-term algebra, error bounds and the entanglement condition (slide~\ref{fr:interaction}).
+\item[Probe states] Entanglement, independent environments and the spectral representation (slide~\ref{fr:message}).
+\item[Cumulants] Convergence, higher orders and bounds on noise and response (slide~\ref{fr:expansion}).
+\item[Applications] Phase extraction, entangling power and long-time tests (slide~\ref{fr:extractphase}).
+\item[Examples] Propagation bounds, the dimer and probe fields (slide~\ref{fr:liebrobinson}).
+\item[General theory] Ordered cumulants (slide~\ref{fr:app_setup}).
+\item[Exact criterion] Full derivation, weak-coupling link, more numerics, states without symmetry (slide~\ref{fr:appB_title}).
+\end{description}
+\end{frame}
+
+% ===================================================================
+% Derivation details for the main part
+\begin{frame}{Details. The common bulk evolution cancels in the overlap}
 \small
 \label{fr:interaction}
 Write $H_a=H_E+V_a$ and define $U_a^I(t)=e^{iH_Et}U_a(t)$. Then
@@ -216,32 +1182,8 @@ The bulk dynamics remains in the operators at the two ends,
 \]
 \end{frame}
 
-\begin{frame}{1. Which boundary fields differ between branches?}
-\label{fr:dyson}
-\small
-\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
-\setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{2pt}
-All sums over $j,k$ below run over $1,N$. The two fields multiplying the edge operators are real numbers.
-
-\medskip
-\textbf{Boundary coefficients.} The indices $j,k$ run over the two coupled sites $\{1,N\}$:
-\[
-V_a(\tau)=\sum_{j\in\{1,N\}}x_j^a\,Z_j(\tau),\qquad x_1^a=g\,s_A^a,\qquad x_N^a=g\,s_B^a .
-\]
-For a pair of configurations $(a,b)$ define the difference and the sum (each equal to $0$ or $\pm g$):
-\[
-\xi_j=x_j^a-x_j^b,\qquad \bar x_j=x_j^a+x_j^b .
-\]
-
-
-\textbf{Example.} For $a=00$ and $b=01$, the left field stays at $g/2$ while the right field switches sign.
-\[
- (\xi_1,\xi_N)=(0,g),\qquad(\bar x_1,\bar x_N)=(g,0).
-\]
-The bar denotes the sum. The average field is $\bar x_j/2$.
-\end{frame}
-
-\begin{frame}{2. Iterating the evolution equation orders the times}
+\begin{frame}{Details. Iterating the evolution equation orders the times}
+\label{fr:iterate}
 \small
 Hold $t\ge0$, $H_E$, $N$ and the initial states fixed as $g\to0$.
 Integrating the interaction-picture equation gives
@@ -257,7 +1199,7 @@ Insert the same equation at time $\tau_1$ into the integral,
 Each insertion supplies a factor of $g$. Since $U_a^I(\tau_2)=I_E+O(g)$ on this finite interval, replacing it by $I_E$ in the double integral costs $O(g^3)$. This is the Dyson expansion.
 \end{frame}
 
-\begin{frame}{2. Taking the adjoint reverses the operator order}
+\begin{frame}{Details. Taking the adjoint reverses the operator order}
 \small
 Each $V_b(\tau)$ is Hermitian. The adjoint conjugates $-i$ and reverses each product.
 \medskip
@@ -272,7 +1214,7 @@ U^{I\dagger}_b(t)=1+i\int_0^t\!d\tau\,V_b(\tau)-\int_0^t\!d\tau_1\!\int_0^{\tau_
 The adjoint reverses the operator order: in $U^{I\dagger}_b$ the earlier time $\tau_2$ stands on the left.
 \end{frame}
 
-\begin{frame}{2. How branch order fixes the time integrals}
+\begin{frame}{Details. How branch order fixes the time integrals}
 \label{fr:dyson2}\label{fr:timeorder}
 \footnotesize
 \setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
@@ -332,7 +1274,7 @@ The linear term is $-i\int_0^t [V_a(\tau)-V_b(\tau)]\,d\tau$. Three products con
 \end{columns}
 \end{frame}
 
-\begin{frame}{2. The bulk trace gives one mean and three integrals}
+\begin{frame}{Details. The bulk trace gives one mean and three integrals}
 \label{fr:dyson3}
 \footnotesize
 \setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
@@ -349,34 +1291,7 @@ Then $\Gamma_{ab}=1+\Gamma^{(1)}+\Gamma^{(2)}+O(g^3)$ with
 In the last term the adjoint puts site $k$ at the earlier time on the left. Both times matter for a nonstationary state.
 \end{frame}
 
-\begin{frame}{2. Why does the second cumulant contain a subtraction?}
-\label{fr:logcum}
-\small
-\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}
-\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{3pt}
-At fixed $t$, the finite bulk gives an analytic overlap with $\Gamma_{ab}=1$ at $g=0$.
-Choose $\ln 1=0$. The Dyson terms expand the overlap, while the cumulants expand its logarithm.
-\[
-\begin{aligned}
- \Gamma_{ab} &= 1+\Gamma^{(1)}+\Gamma^{(2)}+O(g^3),\\
- \ln\Gamma_{ab} &= \kappa_1+\kappa_2+O(g^3).
-\end{aligned}
-\]
-\textbf{Compare the same quantity.} Exponentiate the second line using $e^x=1+x+x^2/2+\cdots$.
-Since $\kappa_1=O(g)$ and $\kappa_2=O(g^2)$, their product first enters at order $g^3$.
-\[
- \Gamma_{ab}=1+\underbrace{\kappa_1}_{\Gamma^{(1)}}
- +\underbrace{\kappa_2+\tfrac12\kappa_1^2}_{\Gamma^{(2)}}+O(g^3).
-\]
-Matching powers of $g$ with the first line gives
-\[
- \boxed{\kappa_1=\Gamma^{(1)},\qquad
- \kappa_2=\Gamma^{(2)}-\tfrac12\bigl(\Gamma^{(1)}\bigr)^2.}
-\]
-Exponentiating the mean phase already generates $\tfrac12\kappa_1^2$. Keeping all of $\Gamma^{(2)}$ in the exponent would count that contribution twice.
-\end{frame}
-
-\begin{frame}{2. The mean products integrate over a square or a triangle}
+\begin{frame}{Details. The mean products integrate over a square or a triangle}
 \label{fr:connected}
 \footnotesize
 \setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
@@ -403,7 +1318,7 @@ Reason: swapping $j\leftrightarrow k$ and renaming $\tau_1\leftrightarrow\tau_2$
 The third term of $\Gamma^{(2)}$ contains $M_{kj}(\tau_2,\tau_1)$, whose mean part $\mu_k(\tau_2)\mu_j(\tau_1)$ is the same product.
 \end{frame}
 
-\begin{frame}{2. The quadratic mean cancels from the logarithm}
+\begin{frame}{Details. The quadratic mean cancels from the logarithm}
 \label{fr:connected2}
 \footnotesize
 \setlength{\abovedisplayskip}{1pt}\setlength{\belowdisplayskip}{1pt}
@@ -424,21 +1339,7 @@ Since the sum is symmetric in $j,k$, the bracket is a complete square:
 The mean fields now appear only in $\kappa_1$. The real and imaginary parts of $G_{jk}$ determine the two contributions to $\kappa_2$.
 \end{frame}
 
-\begin{frame}{2. The mean fields rotate the probes separately}
-\small
-The first cumulant depends on the integrated mean spin at each end,
-\[
- \kappa_1=-i\sum_j\xi_jm_j
- =-ig(s_A^a-s_A^b)m_1-ig(s_B^a-s_B^b)m_N .
-\]
-For a diagonal unitary, the entry $ab$ acquires the phase of $a$ times the conjugate phase of $b$. Here $e^{\kappa_1}$ is exactly the multiplier from
-\[
- e^{-ig m_1 S_A^z}\otimes e^{-ig m_N S_B^z}.
-\]
-Each angle depends on one end of the chain. These local rotations leave the magnitude unchanged. The remaining cumulant depends on fluctuations about the means.
-\end{frame}
-
-\begin{frame}{2. Operator order separates fluctuations and response}
+\begin{frame}{Details. Operator order separates fluctuations and response}
 \label{fr:corrresp}
 \footnotesize
 \setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
@@ -466,24 +1367,7 @@ S_{jk}(\tau_1,\tau_2)=S_{kj}(\tau_2,\tau_1)\quad(\text{symmetric}),\qquad
 \]
 \end{frame}
 
-\begin{frame}{2. The integrated fluctuations define a covariance}
-\small
-\label{fr:whycorr}
-Integrating the symmetric correlation over both times gives
-\[
- X_j=\int_0^t\delta Z_j(\tau)\,d\tau,\qquad
- C_{jk}=\int_0^t d\tau_1\int_0^t d\tau_2\,S_{jk}(\tau_1,\tau_2)
- =\tfrac12\langle X_jX_k+X_kX_j\rangle .
-\]
-The $X_j$ are Hermitian with zero mean. For real $v_1,v_N$,
-\[
- \sum_{j,k}v_jv_k C_{jk}=
- \left\langle\left(\sum_j v_j X_j\right)^2\right\rangle\ge0 .
-\]
-Thus $C$ is real, symmetric and positive semidefinite. Its diagonal entries measure fluctuations at each end. $C_{1N}$ measures how the two ends fluctuate together.
-\end{frame}
-
-\begin{frame}{2. The symmetric correlation gives a real exponent}
+\begin{frame}{Details. The symmetric correlation gives a real exponent}
 \label{fr:kappa2}
 \footnotesize
 \setlength{\abovedisplayskip}{1pt}\setlength{\belowdisplayskip}{1pt}
@@ -506,23 +1390,7 @@ $\displaystyle\sum_{j,k}y_jy_k\int_0^t\!d\tau_1\!\int_0^{\tau_1}\!d\tau_2\,S_{jk
 \]
 \end{frame}
 
-\begin{frame}{2. The field difference selects the dephasing noise}
-\small
-Expand the real exponent for the two ends,
-\[
- -\tfrac12\sum_{j,k}\xi_j\xi_k C_{jk}
- =-\tfrac12\bigl(\xi_1^2C_{11}+\xi_N^2C_{NN}+2\xi_1\xi_N C_{1N}\bigr).
-\]
-\textbf{One flip.} For $00,01$, only $\xi_N=g$ survives. The magnitude factor is $e^{-g^2 C_{NN}/2}$.
-\medskip
-
-\textbf{Two flips.} For $00,11$ the differences have equal signs. For $01,10$ they have opposite signs. The covariance therefore adds to one variance and subtracts from the other.
-\medskip
-
-Both variances remain nonnegative. This bounds the factor by one at each time while still allowing revivals.
-\end{frame}
-
-\begin{frame}{2. A perturbation at the earlier time fixes the response sign}
+\begin{frame}{Details. A perturbation at the earlier time fixes the response sign}
 \small
 \label{fr:whyresponse}
 To interpret $\chi_{jk}$, add $-h_k(\tau)S_k^z$ to $H_E$ temporarily. The first Dyson term gives $U^I=I_E+i\int_0^{\tau_1} h_k(\tau_2)Z_k(\tau_2)d\tau_2+O(h^2)$.
@@ -539,7 +1407,7 @@ For a constant field, integrating this shift over $\tau_1$ gives the response pe
 The index $k$ marks the source and $j$ the responding site. The actual contact $+x_k^a S_k^z$ corresponds to $h_k=-x_k^a$.
 \end{frame}
 
-\begin{frame}{2. Exchanging the times reverses the commutator sign}
+\begin{frame}{Details. Exchanging the times reverses the commutator sign}
 \label{fr:kappa2b}
 \footnotesize
 \setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
@@ -560,7 +1428,7 @@ $\displaystyle\int_0^t\!d\tau_1\!\int_0^{t}\!d\tau_2\,\chi_{jk}(\tau_1,\tau_2)=I
 \]
 \end{frame}
 
-\begin{frame}{2. The response couples a field difference to a field sum}
+\begin{frame}{Details. The response couples a field difference to a field sum}
 \label{fr:kappa2c}
 \footnotesize
 \setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
@@ -580,22 +1448,7 @@ that is, $\kappa_2|_\chi=\tfrac i2\sum_{j,k}\xi_j\,\bar x_k\,I_{jk}$. \textbf{Re
 \]
 \end{frame}
 
-\begin{frame}{3. Only the response across the chain survives}
-\label{fr:crossonly}
-\small
-For each probe, both eigenvalues of $S^z$ have the same square. Hence
-\[
- \xi_j\bar x_j=(x_j^a)^2-(x_j^b)^2=g^2(1/4-1/4)=0.
-\]
-The terms with $I_{11}$ and $I_{NN}$ drop out even if the local responses themselves are large. The phase contribution reduces to
-\[
- \tfrac i2\sum_{j,k}\xi_j\bar x_k I_{jk}
- =\tfrac i2(\xi_1\bar x_N I_{1N}+\xi_N\bar x_1 I_{N1}).
-\]
-For $00,01$ only $ig^2 I_{N1}/2$ survives. The field at site $1$ is common to both branches. It shifts the spin at $N$, where the branches differ.
-\end{frame}
-
-\begin{frame}{3. The two directions give a sum and a difference}
+\begin{frame}{Details. The two directions give a sum and a difference}
 \small
 Expand the two surviving coefficients using $x_1^a=g s_A^a$ and $x_N^a=g s_B^a$,
 \begin{align*}
@@ -614,41 +1467,7 @@ Collect the coefficients of each product,
 \]
 \end{frame}
 
-\begin{frame}{3. Unequal directional responses give the crossed phase}
-\small
-The difference between the two directions multiplies signs taken from different branches,
-\[
- \kappa=\tfrac{g^2}{2}(I_{1N}-I_{N1}),\qquad
- e^{i\kappa Q_{ab}},\qquad Q_{ab}=s_A^as_B^b-s_A^bs_B^a .
-\]
-For $00,01$ we have $Q_{ab}=-1/2$. For $00,10$ we have $Q_{ab}=+1/2$. Interchanging the flipped probe reverses this contribution to the phase.
-\medskip
-
-If reflection exchanges the ends and leaves both $H_E$ and $\omega_E$ invariant, it maps one commutator average to the other. Then $I_{1N}=I_{N1}$ and this factor equals one.
-\medskip
-
-In general the crossed factor belongs to the full overlap. It need not define a physical channel on its own.
-\end{frame}
-
-\begin{frame}{3. The response sum generates an Ising rotation}
-\small
-The remaining product compares the two spins within each branch. Define
-\[
- \Phi=-\tfrac{g^2}{2}(I_{1N}+I_{N1}),\qquad
- \theta_a=\Phi\,s_A^as_B^a .
-\]
-With this sign convention the response sum contributes
-\[
- \tfrac{ig^2}{2}(I_{1N}+I_{N1})P_{ab}
- =-i\Phi P_{ab}=-i(\theta_a-\theta_b).
-\]
-The unitary $e^{-i\Phi S_A^zS_B^z}$ gives precisely this phase difference in the exponent. Equal probe signs give $\theta_a=+\Phi/4$ and opposite signs give $-\Phi/4$.
-\medskip
-
-The rotation of either probe depends on the other probe's spin. This conditional phase can entangle a product superposition.
-\end{frame}
-
-\begin{frame}{3. Exponentiating the two cumulants preserves both orders}
+\begin{frame}{Details. Exponentiating the two cumulants preserves both orders}
 \small
 The traced overlap is a scalar. Its exponent separates into commuting contributions, so each contribution gives a multiplicative factor. Define
 \[
@@ -663,7 +1482,7 @@ Since $\kappa_1=O(g)$ and $\kappa_2=O(g^2)$, expanding back gives
 The exponential reproduces the exact overlap through second order. Its higher powers generally omit contributions from higher cumulants.
 \end{frame}
 
-\begin{frame}{3. When is the approximation controlled?}
+\begin{frame}{Details. When is the approximation controlled?}
 \label{fr:control}
 \small
 For fixed finite $t$ and fixed bulk parameters, $\Gamma_{ab}-\Gamma_{ab}^{(2c)}=O(g^3)$ as $g\to0$. A conservative condition over $0\le t\le T$ is
@@ -673,10 +1492,14 @@ For fixed finite $t$ and fixed bulk parameters, $\Gamma_{ab}-\Gamma_{ab}^{(2c)}=
 Each $Z_j$ has operator norm $1/2$, so $\|V_a(\tau)\|\le |g|/2$. The ordered $n$-fold integral has volume $t^n/n!$. The norm of the $n$th branch term is therefore at most $(|g|t/2)^n/n!$.
 \medskip
 
-Multiplying the two series gives a bound $(|g|t)^n/n!$ at total degree $n$ by the binomial theorem. This keeps the overlap close to one and controls the expansion of its logarithm for every initial bulk state.
+Multiplying the two series gives a bound $(|g|t)^n/n!$ at total degree $n$ by the binomial theorem. With $x=|g|t<\ln2$, the overlap stays within $e^x-1<1$ of unity, and comparing the logarithmic series term by term gives for every $H_E$ and $\omega_E$
+\[
+ |\ln\Gamma_{ab}-\kappa_1-\kappa_2|\le-\ln(2-e^x)-x-x^2=x^3+O(x^4).
+\]
+For example, $|g|t=0.3$ gives an error of at most $0.041$.
 \end{frame}
 
-\begin{frame}{3. What changes at longer observation times?}
+\begin{frame}{Details. What changes at longer observation times?}
 \small
 Where the overlap stays nonzero, follow its logarithm continuously from $t=0$. The exact relative correction to the two-cumulant result is
 \[
@@ -689,7 +1512,7 @@ Small real and imaginary remainders throughout the interval suffice to control b
 Small $|g|/|J|$ alone gives no uniform guarantee at times growing as $1/g^2$ in units with $J=1$. Populated bulk levels can accumulate different phases. Longer windows require a bound on omitted terms or comparison with the exact branch overlaps for the chosen state.
 \end{frame}
 
-\begin{frame}{3. How long must the approximation remain accurate?}
+\begin{frame}{Details. How long must the approximation remain accurate?}
 \label{fr:longtime}
 \small
 For the onset test prepare $\ket{++}$, with $\ket{+}=(\ket0+\ket1)/\sqrt2$.
@@ -709,7 +1532,7 @@ Since $\|Z_j\|=1/2$, $|\chi_{jk}|\le1/2$ and $|I_{jk}|\le t^2/4$. Thus
 A small conditional phase can already beat weak dephasing. The singlet dimer has $t_*=0$ (slide~\ref{fr:dimer}). In the $N=10$ chain, the sampled ground and N\'eel states give $|g|t_*\simeq0.89$ and $4.48$. Neither lies safely inside $|g|T\ll1$.
 \end{frame}
 
-\begin{frame}{3. Which bulk levels contribute over the onset window?}
+\begin{frame}{Details. Which bulk levels contribute over the onset window?}
 \small
 Let $H_E\ket k=E_k\ket k$ and $p_k=\langle k|\omega_E|k\rangle$.
 For an isolated simple level, first-order perturbation theory gives
@@ -728,7 +1551,7 @@ Large $r_k$ suggests weak mixing. Check the total weight outside the tracked lev
 \textbf{Spread (C2).} For each coherence, compare $|\Delta_k^{ab}-\Delta_l^{ab}|T$ with one. Several levels can stay in phase. Appreciable weights with resolved frequencies can produce beats that the second cumulant misses.
 \end{frame}
 
-\begin{frame}{3. Which errors accumulate over a long window?}
+\begin{frame}{Details. Which errors accumulate over a long window?}
 \small
 \textbf{Isolated levels (C3).} For analytic branch energies and fixed gaps, the Ising rate is odd in each contact. With $J=1$, its first omitted term is generally $O(g^4)$, whereas local rates can have $O(g^3)$ corrections.
 \[
@@ -744,7 +1567,7 @@ If the leading rate is nonzero and of order $g^2/J$, an order-one angle takes ti
 \textbf{Rapidly decaying correlations.} If connected correlations decay before recurrences, check that higher cumulants stay small after integration up to $T$ (slide~\ref{fr:app_regimes2}). A short correlation time alone cannot establish this.
 \end{frame}
 
-\begin{frame}{3. Can the approximation resolve the first crossing?}
+\begin{frame}{Details. Can the approximation resolve the first crossing?}
 \label{fr:margin}
 \small
 Let $\lambda$ and $\lambda^{(2c)}$ be the smallest partial-transpose eigenvalues for $\ket{++}$, using the exact and approximate overlaps. Suppose each complex overlap error is at most $\varepsilon(t)$.
@@ -764,44 +1587,30 @@ $\lambda=-1.97\times10^{-4}$ but $\lambda^{(2c)}=+2.68\times10^{-4}$.
 A small absolute error reverses the verdict. A time grid alone can miss an earlier crossing.
 \end{frame}
 
-\begin{frame}{The four factors of a two-probe coherence}
-\small
-\label{fr:secondorder}\label{fr:assumptions}
-Take a closed finite bulk with fixed Hermitian $H_E$, equal constant longitudinal contacts $g$ at $1,N$, and spin-$\tfrac12$ probes with no other interactions. For any $\rho_{AB}(0)\otimes\omega_E$, at fixed $t$ as $g\to0$,
-\[
-\boxed{\Gamma_{ab}(t)\simeq
-\underbrace{e^{-i\sum_{j\in\{1,N\}}\xi_jm_j}}_{\text{local phases}}\;
-\underbrace{e^{-\frac12\sum_{j,k\in\{1,N\}}\xi_j\xi_kC_{jk}}}_{\text{correlated noise}}\;
-\underbrace{e^{i\kappa\,Q_{ab}}}_{\text{crossed term}}\;
-\underbrace{e^{-i(\theta_a-\theta_b)}}_{ZZ\text{ phase}}}
-\]
+\begin{frame}{Details. Why entanglement requires $|\Phi|>g^2\sqrt{\det C}$}
+\label{fr:beatproof}
+\footnotesize
+\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
+\setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{2pt}
+Work with $\Gamma^{(2c)}=e^{\kappa_1+\kappa_2}$ and transpose the indices of $B$, $s_B^a\leftrightarrow s_B^b$.
 
+\textbf{1. What the transpose does.} Local phases stay local. The crossed factor becomes a conjugation by a diagonal unitary (slide~\ref{fr:crossed}). In the noise, $C_{1N}\to-C_{1N}$. The Ising factor becomes $e^{-i\Phi Q_{ab}}$. Up to a diagonal unitary,
 \[
- \xi_j=x_j^a-x_j^b,\qquad Q_{ab}=s_A^as_B^b-s_A^bs_B^a,\qquad j,k\in\{1,N\}.
+(\Gamma^{(2c)})^{T_B}_{ab}\;\to\; f_a\,f_b\;e^{K_{ab}},\qquad f_a>0,\qquad
+K_{ab}=\sum_{j,k}s_j^a\,\mathcal K_{jk}\,s_k^b,\qquad
+\mathcal K=\begin{pmatrix}g^2C_{11}&-g^2C_{1N}-i\Phi\\-g^2C_{1N}+i\Phi&g^2C_{NN}\end{pmatrix},
 \]
-\[
- \kappa=\tfrac{g^2}{2}(I_{1N}-I_{N1}),\qquad
- \theta_a=-\tfrac{g^2}{2}(I_{1N}+I_{N1})s_A^as_B^a .
-\]
-The means rotate each probe separately. The covariance sets the surviving magnitude. The response difference gives the crossed phase, and the sum gives the conditional Ising rotation.
-\medskip
+with $s_1^a=s_A^a$ and $s_N^a=s_B^a$. The factors $f_a$ collect the terms that depend on one configuration only.
 
-\textbf{Accuracy.} $\Gamma_{ab}=\Gamma_{ab}^{(2c)}+O(g^3)$ at fixed time, without a gap, symmetry or stationarity assumption. $|g|T\ll1$ suffices for small overlap errors. For delayed birth, check the error against the partial-transpose eigenvalue throughout the onset window (slide~\ref{fr:margin}).
+\textbf{2. Necessary.} $\mathcal K\succeq0$ exactly when $\det\mathcal K=g^4\det C-\Phi^2\ge0$. Then $K\succeq0$, every entrywise power of $K$ is positive semidefinite (Schur product theorem), and so is the entrywise exponential. Hence $(\Gamma^{(2c)})^{T_B}\succeq0$. For a separable input, $\rho_{AB}(0)^{T_B}\succeq0$, and the Schur product with $(\Gamma^{(2c)})^{T_B}$ stays positive. By the Peres--Horodecki test the output is separable.
+
+\textbf{3. Sufficient at weak coupling.} For $\ket{++}$, $\rho_{AB}^{T_B}=\Gamma^{T_B}/4$. On the plane spanned by the vectors $s_A^a$ and $s_B^a$, which is orthogonal to $(1,1,1,1)$, the leading part of this matrix is $\mathcal K/4$. If $\det\mathcal K<0$, it has a negative direction of order $g^2$, while corrections are of higher order. The probes are then entangled. At fixed $t$ and $g\to0$ this also holds for the exact $\Gamma$.
+
+\smallskip
+\textbf{Check.} For the states of slide~\ref{fr:statetable} and for an asymmetric product state, at $N=8$ and $N=10$, the two-cumulant onset coincides with the first time the inequality holds, to the grid step $0.05/J$ (\texttt{check\_main\_claims.py}).
 \end{frame}
 
-\appendix
-
-\begin{frame}{Appendix}
-\small
-\begin{description}
-\item[Probe states] Entanglement, independent environments and the spectral representation (slide~\ref{fr:message}).
-\item[Cumulants] Convergence, higher orders and bounds on noise and response (slide~\ref{fr:expansion}).
-\item[Applications] Phase extraction, entangling power and long-time tests (slide~\ref{fr:extractphase}).
-\item[Examples] Propagation bounds, the dimer and probe fields (slide~\ref{fr:liebrobinson}).
-\item[General theory] Ordered cumulants (Appendix A) and the entanglement criterion (Appendix B).
-\end{description}
-\end{frame}
-
+% ===================================================================
 \begin{frame}{How can two distant probes become entangled?}
 \label{fr:message}
 Each probe couples to one end of the chain. There is no direct interaction between the probes.
@@ -870,7 +1679,7 @@ The bulk must carry a \emph{joint}, coherent dependence on both probes.
 \textbf{Assumptions}
 \begin{enumerate}\setlength\itemsep{2pt}
 \item Equal couplings, $g_A=g_B=g$.
-\item No boundary fields, $H_{\rm bnd}=0$:
+\item Open XXZ chain as the bulk:
 \[
 H_E=J\sum_{j=1}^{N-1}\bigl(S_j^xS_{j+1}^x+S_j^yS_{j+1}^y+\Delta S_j^zS_{j+1}^z\bigr).
 \]
@@ -889,7 +1698,7 @@ H_E=J\sum_{j=1}^{N-1}\bigl(S_j^xS_{j+1}^x+S_j^yS_{j+1}^y+\Delta S_j^zS_{j+1}^z\b
 \end{columns}
 \medskip
 
-Here $\ket+=(\ket0+\ket1)/\sqrt2$. Unless stated otherwise, the numerical example uses $N=10$, $J=1$, $\Delta=\tfrac12$, $g=0.1$, $H_{\rm bnd}=0$ and time in units of $1/J$.
+Here $\ket+=(\ket0+\ket1)/\sqrt2$. Unless stated otherwise, the numerical example uses $N=10$, $J=1$, $\Delta=\tfrac12$, $g=0.1$ and time in units of $1/J$.
 \end{frame}
 
 \begin{frame}{Exact evolution gives a finite sum of rotating phases}
@@ -1708,7 +2517,6 @@ Coupled (near-)degenerate levels ($r_k\lesssim1$, e.g.\ $\Delta>1$, $M=0$ GS as 
 \begin{itemize}\setlength\itemsep{1pt}
 \item $g_A=g_B=g$: in general $g^2\to g_Ag_B$ in $\Phi,\kappa$.
 \item Probes in $\ket{++}$: only for $\rho_{AB}=\Gamma/4$; $\Gamma_{ab}$ and its decomposition hold for any probe input.
-\item $H_{\rm bnd}=0$: optional. Boundary fields leave the derivation intact but change the means, covariances and responses (even if reflection-symmetric); fields that break the reflection can make $\kappa\neq0$.
 \end{itemize}
 \smallskip
 \textbf{Not used in deriving $\kappa_1,\kappa_2$:}
@@ -1822,7 +2630,7 @@ The bound limits the induced phase. The bulk can already have correlated ends at
 
 \begin{frame}{Entanglement onset in the sampled chain}
 \small
-\textbf{$N=10$, $J=1$, $\Delta=\tfrac12$, $g=0.1$, $H_{\mathrm{bnd}}=0$, and probes in $\ket{++}$.}
+\textbf{$N=10$, $J=1$, $\Delta=\tfrac12$, $g=0.1$, and probes in $\ket{++}$.}
 \begin{itemize}\setlength\itemsep{6pt}
 \item The numerical test uses the full conditional propagators $U_a(t)=e^{-iH_at}$. Among the sampled preparations, the earliest onset occurs for the ground state at $Jt\simeq8.9$, followed by the N\'eel state at $Jt\simeq44.8$.
 \item The fixed random product, Haar-random, and rainbow preparations remain separable at the sampled times through $Jt=500$. All 20 sampled bulk eigenstates in the initial spectral check develop probe entanglement.
@@ -1836,7 +2644,7 @@ The bound limits the induced phase. The bulk can already have correlated ends at
 \begin{frame}{How accurately do two cumulants locate the first crossing?}
 \label{fr:onsetcompare}
 \small
-Open XXZ chain, $N=10$, $J=1$, $\Delta=1/2$, $g=0.1$, $H_{\rm bnd}=0$.
+Open XXZ chain, $N=10$, $J=1$, $\Delta=1/2$, $g=0.1$.
 The probes start in $\ket{++}$. Both bulk preparations lie in $M=0$.
 \begin{center}
 \begin{tabular}{lrrr}
@@ -2017,7 +2825,7 @@ The coherent terms $\nu(S_A^z+S_B^z)$ and $\dot\Phi S_A^zS_B^z$ commute. Removin
 \textbf{Accuracy.} Check the logarithm, level mixing, the spread of populated rates and accumulated phase errors over the observation window.
 
 \medskip
-\textbf{Exact check.} For $\ket{++}$, use the six conditional overlaps to test $\Gamma^{T_B}/4$ directly. Appendix B relates this test to the information one probe can obtain about the other.
+\textbf{Exact check.} For $\ket{++}$, use the six conditional overlaps to test $\Gamma^{T_B}/4$ directly. Part 6 relates this test to the information one probe can obtain about the other.
 \end{frame}
 
 % ===================================================================
@@ -2225,291 +3033,335 @@ the exact Rayleigh--Schr\"odinger shift $\Delta_k^{(2)}$, valid up to $\epsilon^
 
 
 % ============================================================
-% Appendix B: exact (non-perturbative) birth of probe entanglement
-% Data: onsets/compute_onsets.py (NumPy only) -> onsets/d05_N*.dat, onsets/d15_N*.dat, onsets/onsets.csv
+% Appendix: exact criterion, full derivation and further results (supplements part 6)
 % ============================================================
-\definecolor{onsetD}{RGB}{0,111,129}
-\definecolor{onsetT}{RGB}{188,85,13}
-\definecolor{onsetN}{RGB}{118,61,131}
-\pgfplotsset{
-  onsetbase/.style={scale only axis,width=0.385\linewidth,xmin=0,xmax=20,xtick={0,4,...,20},
-    tick label style={font=\tiny},label style={font=\tiny},title style={font=\scriptsize,yshift=-6pt},
-    ymin=0,enlarge y limits={upper,value=0.1},unbounded coords=jump,scaled y ticks=false,
-    yticklabel style={/pgf/number format/fixed},ylabel style={yshift=-4pt},
-    major tick length=2pt,every axis plot/.append style={line width=0.9pt}},
-  onsettop/.style={onsetbase,height=1.25cm,xticklabels={},ylabel={$10^3D$, thr.}},
-  onsetbot/.style={onsetbase,height=0.62cm,ytick={0},yticklabels={},extra y ticks={},ylabel={$\mathcal N$}},
-}
-\newcommand{\onsetline}[1]{\draw[muted,densely dotted,thick] ({axis cs:#1,0}|-{rel axis cs:0,0}) -- ({axis cs:#1,0}|-{rel axis cs:0,1});}
-% #1 file, #2 N, #3 onset, #4 threshold column
-\newcommand{\onsettopplot}[4]{%
-  \nextgroupplot[onsettop,title={$N=#2$:\ \ $Jt_*=#3$}]
-  \addplot[onsetD] table[x=t,y expr=1000*\thisrow{D}]{#1};
-  \addplot[onsetT,dashed] table[x=t,y expr=1000*\thisrow{#4}]{#1};
-  \onsetline{#3}}
-% #1 file, #2 onset, #3 scale (as 1e3 or 1e5), #4 label exponent
-\newcommand{\onsetbotplot}[4]{%
-  \nextgroupplot[onsetbot,ylabel={$10^{#4}\mathcal N$},ytick=\empty,extra y ticks={0},extra y tick labels={$0$},yticklabel style={font=\tiny}]
-  \addplot[onsetN,fill=onsetN!12] table[x=t,y expr=#3*\thisrow{neg}]{#1} \closedcycle;
-  \onsetline{#2}}
-\newcommand{\onsetlegend}[1]{%
-  {\scriptsize\textcolor{onsetD}{\rule[2pt]{14pt}{1pt}}\ distinguishability $D_{B\to A}$\qquad
-  \textcolor{onsetT}{\rule[2pt]{4pt}{1pt}\,\rule[2pt]{4pt}{1pt}\,\rule[2pt]{4pt}{1pt}}\ #1\qquad
-  \textcolor{onsetN}{\rule[2pt]{14pt}{1pt}}\ negativity $\mathcal N$\qquad
-  \textcolor{muted}{$\cdots$}\ birth $Jt_*$}}
-
-\begin{frame}[plain]
+\begin{frame}{Exact criterion. Full derivation and further results}
 \label{fr:appB_title}
-\centering
-{\Large\bfseries\color{accent} Appendix B: Exact Birth of Probe Entanglement from Distinguishability}\\[10pt]
-\begin{minipage}{0.84\textwidth}
-\small\color{muted}
-Non-perturbative: starts from the exact object of slide~\ref{fr:object} and uses no expansion in $g$, no restriction on $t$, $N$, $H_E$ or the initial bulk state, unless stated:
-\medskip
-\begin{enumerate}\setlength\itemsep{3pt}
-\item[\textbf{B.1}] The exact object as the overlap matrix of four conditional bulk states
-\item[\textbf{B.2}] Distinguishability: how strongly one probe's preparation changes the other probe
-\item[\textbf{B.3}] How the signal enters the partial transpose
-\item[\textbf{B.4}] How symmetry reduces the problem to one signal and two bulk records
-\item[\textbf{B.5}] Symmetric bulk: closed form, birth $\iff D>\sqrt{\ell_{00}\ell_{01}}$, and why it is exact
-\item[\textbf{B.6}] Why the birth is delayed: a local record against a signal that must cross the chain
-\item[\textbf{B.7--B.9}] Numerics: $\Delta=\tfrac12$ and $\Delta=\tfrac32$ ground states, $N=3$--$10$
-\end{enumerate}
-\end{minipage}
+\small
+These slides support part 6, which starts on slide~\ref{fr:ppt}.
+\begin{description}
+\item[Derivation] Conditional bulk states, signal, partial transpose, symmetries and the two blocks (slides~\ref{fr:appB_gram}--\ref{fr:appB_sym2}).
+\item[Delay] Why birth cannot be immediate, and a guaranteed separability time (slide~\ref{fr:toolate}).
+\item[Weak coupling] The criterion reduces to $|\Phi|>g^2\sqrt{\det C}$ (slides~\ref{fr:fourlink}--\ref{fr:fourlink2}).
+\item[Numerics] How to read the plots, table of birth times and their growth with $N$ (slides~\ref{fr:numintro}--\ref{fr:exactsummary}).
+\item[No symmetry] General threshold, and the ideal Ising gate (slide~\ref{fr:generalbulk}).
+\end{description}
 \end{frame}
 
-\begin{frame}{B.1. What does the bulk remember about the probes?}
+\begin{frame}{Exact criterion. What does the bulk remember about the probes?}
 \label{fr:appB_gram}
 \small
-Each probe configuration $a\in\{00,01,10,11\}$ selects a bulk evolution.
-For a mixed state, purify $\omega_E=\Tr_R\ket\Psi\bra\Psi$. For a pure state, omit $R$.
+Each probe configuration $a\in\{00,01,10,11\}$ drives the bulk with its own $U_a(t)=e^{-iH_at}$.
+\medskip
+
+\textbf{Write the bulk as a pure state.} A mixed $\omega_E$ is the reduced state of a pure state $\ket\Psi$ of the bulk and a reference $R$ that never evolves: $\omega_E=\Tr_R\ket\Psi\bra\Psi$. For a pure bulk, omit $R$. Configuration $a$ then produces one conditional state,
 \[
-\ket{\phi_a(t)}=(U_a(t)\otimes1_R)\ket\Psi,\qquad U_a(t)=e^{-iH_at}.
+\ket{\phi_a(t)}=(U_a(t)\otimes1_R)\ket\Psi .
 \]
-The probe coherences follow from the overlaps of four states (slide~\ref{fr:object}).
+\textbf{The trace becomes an inner product.} For any bulk operator $O$, $\Tr_E[\omega_EO]=\langle\Psi|O\otimes1_R|\Psi\rangle$. Take $O=U_b^\dagger U_a$:
 \[
 \boxed{\Gamma_{ab}(t)=\Tr_E[\omega_E U_b^\dagger U_a]=\langle\phi_b(t)|\phi_a(t)\rangle}
 \]
-\begin{itemize}
-\item If $|\Gamma_{ab}|<1$, the conditional states are distinguishable in the purified space. The corresponding probe coherence decreases in magnitude.
-\item The Gram matrix satisfies $\Gamma\succeq0$ and $\Gamma_{aa}=1$.
-\end{itemize}
-\centering\textbf{For probes initially in $\ket{++}$, the output is $\rho_{AB}=\Gamma/4$.}
+\textbf{Physics.} $|\Gamma_{ab}|$ measures how similar the two conditional states are. If they differ, the bulk (with its reference) holds a record of whether the probes were in $a$ or $b$, and that coherence shrinks. If they agree up to a phase, no record exists and the phase stays with the probes.
 \end{frame}
 
-\begin{frame}{B.2. When does the bulk entangle the probes?}
+\begin{frame}{Exact criterion. The four bulk states fix the probe state}
+\label{fr:gramstate}
 \small
-Prepare the probes in $\ket{++}$ and the bulk independently in $\omega_E$.
-The six overlaps on the previous slide determine the output $\rho_{AB}(t)=\Gamma(t)/4$.
-
-\medskip
-\textbf{The exact test.} For two qubits, entanglement means that transposing the indices of $B$ produces a negative eigenvalue (Peres and Horodecki, 1996).
+\textbf{Start.} $\ket{++}=\tfrac12\sum_a\ket a$ contains all four configurations with equal weight. Each one drags the bulk to its own state:
 \[
- \rho_{AB}(t)\ \text{entangled}\quad\Longleftrightarrow\quad
- \lambda_{\min}\!\left(\Gamma(t)^{T_B}\right)<0 .
+\ket{++}\ket\Psi\;\longrightarrow\;\tfrac12\sum_a\ket a\otimes\ket{\phi_a(t)} .
 \]
-\textbf{What can make this eigenvalue negative?} Compare two effects of the same bulk evolution.
-\begin{itemize}
-\item Changing the preparation of $B$ can shift the coherence of $A$. We call this change the signal.
-\item Different probe configurations can leave different states in the bulk. Their overlaps determine how much probe coherence survives.
+\textbf{Discard the bulk.} Tracing out $E$ and $R$ replaces each pair of bulk states by its overlap:
+\[
+\boxed{\rho_{AB}(t)=\tfrac14\sum_{a,b}\langle\phi_b|\phi_a\rangle\,\ket a\bra b=\tfrac14\,\Gamma(t)}
+\]
+So the $4\times4$ table of overlaps \emph{is} the probe state, up to the factor $\tfrac14$.
+\medskip
+
+\textbf{Two properties used below.}
+\begin{itemize}\setlength\itemsep{4pt}
+\item $\Gamma_{aa}=1$, because each conditional state is normalized.
+\item $\Gamma\succeq0$, because for any numbers $v_a$
+\[
+\sum_{a,b}v_a^*\,\Gamma_{ab}\,v_b=\Bigl\|\sum_av_a^*\ket{\phi_a}\Bigr\|^2\ge0 .
+\]
 \end{itemize}
-We will find the signal strength required for entanglement when the bulk has reflection and spin-flip symmetry.
 \end{frame}
 
-\begin{frame}{B.2. How much does the preparation of $B$ change $A$?}
+\begin{frame}{Exact criterion. How much does the preparation of $B$ change $A$?}
 \label{fr:appB_dist}
 \small
-To measure the signal, compare two auxiliary runs at the same time $t$ with the same bulk state. Keep $A$ in $\ket+$ and prepare $B$ in $\ket0$ or $\ket1$.
+Compare two auxiliary runs with the same bulk state. Keep $A$ in $\ket+$ and prepare $B$ in $\ket0$ or in $\ket1$. Only the static field at site $N$ differs between the runs.
+\medskip
+
+\textbf{Run with $B$ in $\ket0$.} Only the configurations $00$ and $10$ occur:
 \[
-\begin{array}{ccl}
- \text{Input} & \text{Branches compared} & \text{Coherence of }A\text{ at }t\\[3pt]
- \ket{+0} & 00,\ 10 & [\sigma_0]_{01}=\Gamma_{00,10}/2\\
- \ket{+1} & 01,\ 11 & [\sigma_1]_{01}=\Gamma_{01,11}/2
-\end{array}
+\tfrac1{\sqrt2}\bigl(\ket{00}\ket{\phi_{00}}+\ket{10}\ket{\phi_{10}}\bigr)
+\quad\Longrightarrow\quad
+\sigma_0=\tfrac12\begin{pmatrix}1&\Gamma_{00,10}\\\Gamma_{00,10}^*&1\end{pmatrix}.
 \]
-Here $\sigma_b$ is the output state of $A$ alone. Both populations stay at $1/2$, so the trace distance between the outputs equals the magnitude of the coherence difference.
+\textbf{Run with $B$ in $\ket1$.} The configurations are $01$ and $11$, so $\Gamma_{01,11}$ replaces $\Gamma_{00,10}$ in $\sigma_1$.
+\medskip
+
+\textbf{Compare the two states of $A$.} The populations are equal, so only the coherences differ:
+\[
+\sigma_0-\sigma_1=\begin{pmatrix}0&c\\c^*&0\end{pmatrix},\qquad
+c=\tfrac12(\Gamma_{00,10}-\Gamma_{01,11}),\qquad\text{eigenvalues }\pm|c| .
+\]
+The trace distance is half the sum of the absolute eigenvalues:
 \[
  \boxed{D_{B\to A}=\tfrac12\|\sigma_0-\sigma_1\|_1
  =\tfrac12|\Gamma_{00,10}-\Gamma_{01,11}|}
 \]
-The same two overlaps occur in the $\ket{++}$ experiment. We now return to that input and ask how their difference affects the entanglement test.
+\textbf{Physics.} $D_{B\to A}$ is the largest change that any measurement on $A$ alone can detect.
 \end{frame}
 
-\begin{frame}{B.3. Where does the signal enter the entanglement test?}
-\label{fr:appB_identity}
+\begin{frame}{Exact criterion. What does transposing $B$ do to the overlaps?}
+\label{fr:ptoverlaps}
 \small
-Order the basis as $00,01,10,11$. The partial transpose transposes each $2\times2$ block of $\Gamma$. Flipping $B$ afterwards preserves the spectrum and swaps the diagonal entries of each original block,
+Order the basis as $00,01,10,11$. Transposing $B$ exchanges the $B$ labels of row and column. The entry $(00,11)$ becomes $(01,10)$ and vice versa, while $(00,10)$ and $(01,11)$ stay in place. In the block that connects $A=0$ with $A=1$:
 \[
- X\begin{pmatrix}a&b\\c&e\end{pmatrix}^{\!T}X
- =\begin{pmatrix}e&b\\c&a\end{pmatrix},\qquad
- X=\begin{pmatrix}0&1\\1&0\end{pmatrix}.
+\begin{pmatrix}\Gamma_{00,10}&\Gamma_{00,11}\\\Gamma_{01,10}&\Gamma_{01,11}\end{pmatrix}
+\;\xrightarrow{\ T_B\ }\;
+\begin{pmatrix}\Gamma_{00,10}&\Gamma_{01,10}\\\Gamma_{00,11}&\Gamma_{01,11}\end{pmatrix}
+\;\xrightarrow{\ \text{flip }B\ }\;
+\begin{pmatrix}\textcolor{brick}{\Gamma_{01,11}}&\Gamma_{00,11}\\\Gamma_{01,10}&\textcolor{brick}{\Gamma_{00,10}}\end{pmatrix}.
 \]
-The diagonal blocks have ones on both diagonals. In the upper right block, the swap exchanges $\Gamma_{00,10}$ and $\Gamma_{01,11}$. The lower left block follows by Hermitian conjugation.
-\[
- (1\otimes X)\Gamma^{T_B}(1\otimes X)=\Gamma+\Delta,\qquad
- \Delta=\begin{pmatrix}0&dZ\\d^*Z&0\end{pmatrix},\quad Z=\diag(1,-1).
-\]
-Here $d=\Gamma_{01,11}-\Gamma_{00,10}$, so $|d|=2D_{B\to A}$.
-Since $\Gamma\succeq0$, a zero signal rules out entanglement. How large must a nonzero signal be?
-\end{frame}
-
-\begin{frame}{B.4. Symmetry reduces the six overlaps to three}
-\label{fr:appB_sym}
-\small
-Take equal contacts and no probe fields. Assume both $H_E$ and $\omega_E$ are invariant under reflection of the chain and global spin flip $F=\prod_j X_j$.
+\textbf{Why flip $B$ afterwards?} The flip $1\otimes X$ is a local rotation, so it leaves the eigenvalues unchanged. It returns the double-flip coherences $\Gamma_{00,11}$ and $\Gamma_{01,10}$ to their original places. Now only the two red entries differ from $\Gamma$.
 \medskip
 
-Reflection interchanges $01$ and $10$. Spin flip also interchanges $00$ and $11$. Applying these exchanges to both indices of each overlap gives
+\textbf{The other blocks do not change.} The block with $A=0$ in row and column has ones on its diagonal. The transpose exchanges its off-diagonal entries and the flip exchanges them back:
+\[
+\begin{pmatrix}1&\Gamma_{00,01}\\\Gamma_{01,00}&1\end{pmatrix}
+\;\xrightarrow{\ T_B\text{, then flip }B\ }\;
+\begin{pmatrix}1&\Gamma_{00,01}\\\Gamma_{01,00}&1\end{pmatrix}.
+\]
+\textbf{Physics.} The whole test reduces to swapping two coherences of $A$: the one with $B$ in $\ket0$ and the one with $B$ in $\ket1$.
+\end{frame}
+
+\begin{frame}{Exact criterion. Where does the signal enter the entanglement test?}
+\label{fr:appB_identity}
+\small
+Subtract $\Gamma$ from the matrix found on slide~\ref{fr:ptoverlaps}. Only the two swapped entries survive, with opposite signs:
+\[
+\boxed{(1\otimes X)\,\Gamma^{T_B}(1\otimes X)=\Gamma+W},\qquad
+ W=\begin{pmatrix}0&dZ\\d^*Z&0\end{pmatrix},\quad Z=\diag(1,-1),
+\]
+\[
+d=\Gamma_{01,11}-\Gamma_{00,10},\qquad |d|=2D_{B\to A}.
+\]
+\begin{itemize}\setlength\itemsep{6pt}
+\item \textbf{$\Gamma$ is the probe state itself.} It has no negative eigenvalue, and it contains the records.
+\item \textbf{$W$ is the signal.} Its eigenvalues are $\pm|d|$, so it is the only term that can push an eigenvalue below zero.
+\end{itemize}
+\medskip
+\textbf{No signal, no entanglement.} If $D_{B\to A}=0$, then $W=0$ and $\Gamma^{T_B}$ has the same eigenvalues as $\Gamma$. Correlated noise alone cannot entangle the probes, at any coupling and at any time.
+\medskip
+
+\textbf{This is exact and needs no symmetry.} What remains is to find how large a nonzero signal must be.
+\end{frame}
+
+\begin{frame}{Exact criterion. How does each symmetry relate the overlaps?}
+\label{fr:symrel}
+\small
+Take equal contacts and no probe fields. Assume that $H_E$ and $\omega_E$ are invariant under reflection $\mathcal R$ of the chain and under the global spin flip $F=\prod_jX_j$.
+\medskip
+
+\textbf{Symmetries relabel the branches.} Reflection exchanges the two edge fields. Spin flip reverses both:
+\[
+\mathcal R H_{01}\mathcal R^\dagger=H_{10},\qquad FH_{00}F^\dagger=H_{11},\qquad FH_{01}F^\dagger=H_{10}.
+\]
+Since $\omega_E$ does not change, relabelling both indices leaves an overlap unchanged.
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Symmetry & Relation & Consequence\\
+\midrule
+$\mathcal R$ & $\Gamma_{00,10}=\Gamma_{00,01}\equiv z$ & flipping $A$ or $B$ is equivalent\\
+$F$ & $\Gamma_{01,11}=\Gamma_{10,00}=z^*$ & flipping the spectator conjugates $z$\\
+$F$ & $\Gamma_{00,11}=\Gamma_{11,00}=\Gamma_{00,11}^*\equiv r$ & $r$ is real\\
+$F$ or $\mathcal R$ & $\Gamma_{01,10}=\Gamma_{10,01}=\Gamma_{01,10}^*\equiv s$ & $s$ is real\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Physics.} The second line carries the signal. Turning the spectator probe over reverses the angle by which the other probe rotates, and leaves the size of its coherence unchanged. This is what an Ising coupling does.
+\end{frame}
+
+\begin{frame}{Exact criterion. Symmetry reduces the six overlaps to three}
+\label{fr:appB_sym}
+\small
+With the relations of slide~\ref{fr:symrel}, one complex and two real numbers describe the probes:
 \[
  \Gamma=\begin{pmatrix}
  1&z&z&r\\z^*&1&s&z^*\\z^*&s&1&z^*\\r&z&z&1
  \end{pmatrix},\qquad
  \begin{aligned}
- z&=\Gamma_{00,10}=\Gamma_{00,01},\\
- r&=\Gamma_{00,11}\in\mathbb R,\\
- s&=\Gamma_{01,10}\in\mathbb R .
+ z&\ \text{one probe flips},\\
+ r&\ \text{both flip, parallel spins }(00,11),\\
+ s&\ \text{both flip, antiparallel spins }(01,10).
  \end{aligned}
 \]
-Changing $B$ replaces $z$ by $z^*$. Reflection gives the same change when we exchange the probes. Both directions therefore carry the same signal,
+\textbf{The signal.} Insert $\Gamma_{00,10}=z$ and $\Gamma_{01,11}=z^*$ into $D_{B\to A}$. Reflection gives the same value when the probes are exchanged:
 \[
- D_{B\to A}=D_{A\to B}=\tfrac12|z-z^*|=|\operatorname{Im}z|\equiv D.
+ \boxed{D_{B\to A}=D_{A\to B}=\tfrac12|z-z^*|=|\operatorname{Im}z|\equiv D}
 \]
-The other two overlaps compare branches in which both probes flip.
+\begin{itemize}\setlength\itemsep{5pt}
+\item \textbf{$\operatorname{Im}z$} is the part of the coherence whose sign depends on the other probe.
+\item \textbf{$\operatorname{Re}z$} is the part that does not depend on it. It carries no signal.
+\item \textbf{$r$ and $s$} compare branches in which both probes flip. They will provide the records.
+\end{itemize}
 \end{frame}
 
-\begin{frame}{B.4. What do the two double flips leave in the bulk?}
+\begin{frame}{Exact criterion. What do the two double flips leave in the bulk?}
+\label{fr:records}
 \small
-Each probe configuration produces a normalized conditional state $\ket{\phi_a}$. For a mixed bulk, include the purifying reference as on slide~\ref{fr:appB_gram}.
+The distance between two conditional bulk states follows from their overlap. Expand the square and use normalization:
 \[
- \|\ket{\phi_a}-\ket{\phi_b}\|^2=2-2\operatorname{Re}\Gamma_{ab}.
+ \|\ket{\phi_a}-\ket{\phi_b}\|^2=1+1-\langle\phi_a|\phi_b\rangle-\langle\phi_b|\phi_a\rangle=2-2\operatorname{Re}\Gamma_{ab}.
 \]
-\textbf{Parallel probe spins.} Reversing both spins compares $00$ with $11$.
+\textbf{Parallel probe spins.} Reversing both spins compares $00$ with $11$:
 \[
  \ell_{00}=\tfrac14\|\ket{\phi_{00}}-\ket{\phi_{11}}\|^2=\tfrac{1-r}{2}.
 \]
-\textbf{Antiparallel probe spins.} Reversing both spins compares $01$ with $10$.
+\textbf{Antiparallel probe spins.} Reversing both spins compares $01$ with $10$:
 \[
  \ell_{01}=\tfrac14\|\ket{\phi_{01}}-\ket{\phi_{10}}\|^2=\tfrac{1-s}{2}.
 \]
-These nonnegative quantities measure the loss of overlap in each pair. For a pure bulk with definite spin-flip parity, each equals the probability that the corresponding branch changes that parity.
+The factor $\tfrac14$ sets the scale: $\ell=0$ for identical states, $\ell=\tfrac12$ for orthogonal states, and $\ell=1$ for states of opposite sign.
+\medskip
+
+\textbf{Physics.} We call $\ell_{00}$ and $\ell_{01}$ the \emph{records}. Each one says how well the bulk can tell a probe pair from its flipped copy.
 \end{frame}
 
-\begin{frame}{B.5. The signal couples two differences of probe states}
+\begin{frame}{Exact criterion. A record is the probability that the bulk changes parity}
+\label{fr:parityrecord}
+\small
+Take a pure bulk state with definite spin-flip parity, $F\ket\Psi=p\ket\Psi$ with $p=\pm1$. A nondegenerate eigenstate with $M=0$ is an example.
+\medskip
+
+\textbf{Step 1. The flipped branch is the mirror image.} Since $FU_{00}F^\dagger=U_{11}$,
+\[
+\ket{\phi_{11}}=U_{11}\ket\Psi=FU_{00}F^\dagger\ket\Psi=p\,F\ket{\phi_{00}} .
+\]
+\textbf{Step 2. The difference selects the opposite parity.}
+\[
+\tfrac12\bigl(\ket{\phi_{00}}-\ket{\phi_{11}}\bigr)=\tfrac12(1-pF)\ket{\phi_{00}} .
+\]
+The operator $\tfrac12(1-pF)$ projects onto states of parity $-p$. Its squared norm is a probability:
+\[
+\boxed{\ell_{00}=\Bigl\|\tfrac12(1-pF)\ket{\phi_{00}}\Bigr\|^2=\text{Prob}\bigl(\text{the bulk has changed parity in branch }00\bigr)}
+\]
+The same steps with $01$ and $10$ give $\ell_{01}$.
+\medskip
+
+\textbf{Physics.} $H_E$ conserves parity. Each contact flips it, because $FS_j^zF^\dagger=-S_j^z$. A record is therefore the probability that the contacts have acted an odd number of times on the bulk.
+\end{frame}
+
+\begin{frame}{Exact criterion. The flipped matrix splits into sums and differences}
+\label{fr:splitmatrix}
+\small
+Insert the symmetric form into $\Gamma+W$. With $d=z^*-z$, the swap exchanges $z$ and $z^*$ in the block that connects $A=0$ with $A=1$:
+\[
+\Gamma+W=\begin{pmatrix}
+1&z&\textcolor{brick}{z^*}&r\\
+z^*&1&s&\textcolor{brick}{z}\\
+\textcolor{brick}{z}&s&1&z^*\\
+r&\textcolor{brick}{z^*}&z&1
+\end{pmatrix}.
+\]
+\textbf{A leftover symmetry.} Exchanging $00\leftrightarrow11$ and $01\leftrightarrow10$ in rows and columns leaves this matrix unchanged: it commutes with the double flip $X_A\otimes X_B$. States that are even under this flip never mix with odd ones:
+\[
+\begin{aligned}
+\text{even:}&\quad \tfrac1{\sqrt2}(\ket{01}+\ket{10}),\quad \tfrac1{\sqrt2}(\ket{00}+\ket{11}),\\
+\text{odd:}&\quad \tfrac1{\sqrt2}(\ket{01}-\ket{10}),\quad \tfrac1{\sqrt2}(\ket{00}-\ket{11}).
+\end{aligned}
+\]
+The $4\times4$ problem becomes two $2\times2$ problems.
+\medskip
+
+\textbf{Physics.} The odd states are \emph{differences} of a probe pair and its flipped copy. This is where the records live, since $\ell_{00}$ and $\ell_{01}$ measure how such pairs differ.
+\end{frame}
+
+\begin{frame}{Exact criterion. The signal couples two differences of probe states}
 \label{fr:oddrecords}
 \small
-The matrix $\Gamma+\Delta$ commutes with the simultaneous flip $X_A\otimes X_B$. The sums and differences within each pair therefore belong to separate matrix blocks.
+Evaluate $\Gamma+W$ between $\ket u=\tfrac1{\sqrt2}(\ket{01}-\ket{10})$ and $\ket v=\tfrac1{\sqrt2}(\ket{00}-\ket{11})$.
 \medskip
 
-Consider the two states that change sign under the flip, in this order,
+\textbf{Diagonal entries: the records.}
 \[
- \frac{\ket{01}-\ket{10}}{\sqrt2},\qquad
- \frac{\ket{00}-\ket{11}}{\sqrt2}.
+\langle u|\Gamma+W|u\rangle=1-s=2\ell_{01},\qquad
+\langle v|\Gamma+W|v\rangle=1-r=2\ell_{00}.
 \]
-In this basis the two contributions are
+\textbf{Off-diagonal entry: the signal.} Four matrix entries contribute, with signs from $\ket u$ and $\ket v$:
 \[
- \underbrace{\begin{pmatrix}1-s&0\\0&1-r\end{pmatrix}}_{\Gamma\ \text{on the odd subspace}}
- +\underbrace{\begin{pmatrix}0&-2i\,\operatorname{Im}z\\2i\,\operatorname{Im}z&0\end{pmatrix}}_{\Delta\ \text{on the odd subspace}}
- =2\begin{pmatrix}\ell_{01}&-i\,\operatorname{Im}z\\i\,\operatorname{Im}z&\ell_{00}\end{pmatrix}.
+\begin{aligned}
+\langle v|\Gamma|u\rangle&=\tfrac12\,(z-z-z+z)=0,\\
+\langle v|\Gamma+W|u\rangle&=\tfrac12\,(z-\textcolor{brick}{z^*}-\textcolor{brick}{z^*}+z)=2i\operatorname{Im}z .
+\end{aligned}
 \]
-The two bulk records set the diagonal entries. The signal sets the magnitude of the off-diagonal entries. The determinant compares their products.
+In the probe state itself the entries cancel. After the swap they add up, and the signal appears:
+\[
+\boxed{(\Gamma+W)_{\rm odd}=2\begin{pmatrix}\ell_{01}&-i\operatorname{Im}z\\ i\operatorname{Im}z&\ell_{00}\end{pmatrix}},\qquad |\operatorname{Im}z|=D .
+\]
+\textbf{Physics.} The records keep the two levels away from zero. The signal couples them and pushes the lower one down.
 \end{frame}
 
-\begin{frame}{B.5. When does the signal overcome both bulk records?}
-\small
-The odd block has nonnegative trace. Its lower eigenvalue becomes negative exactly when its determinant is negative,
-\[
- (2\ell_{01})(2\ell_{00})-(2D)^2<0.
-\]
-The even block stays positive semidefinite, as shown on the next slide. For the symmetric setting and the $\ket{++}$ input, the exact test is therefore
-\[
- \boxed{\rho_{AB}(t)\ \text{entangled}
- \quad\Longleftrightarrow\quad
- D(t)>\sqrt{\ell_{00}(t)\,\ell_{01}(t)}} .
-\]
-The geometric mean comes from the product of the two diagonal entries. If either record vanishes, any nonzero signal suffices. Equality gives a separable state.
-\medskip
-
-\textbf{Entanglement birth} is the start of the first interval in which the signal exceeds this moving threshold. The test uses the exact overlaps at each time and requires no weak-coupling expansion.
-\end{frame}
-
-\begin{frame}{B.5. Why can only the odd block become negative?}
+\begin{frame}{Exact criterion. Why can only the odd block become negative?}
 \label{fr:appB_sym2}
 \small
-We used the differences of the two probe configurations in each pair. The corresponding sums span the even block,
-\[
- \frac{\ket{01}+\ket{10}}{\sqrt2},\qquad
- \frac{\ket{00}+\ket{11}}{\sqrt2}.
-\]
-In this basis, the partial transpose followed by the flip on $B$ replaces $z$ by its real part in the upper right entry,
+The even block uses the sums $\tfrac1{\sqrt2}(\ket{01}+\ket{10})$ and $\tfrac1{\sqrt2}(\ket{00}+\ket{11})$. The four off-diagonal contributions now add with equal signs:
 \[
  \Gamma_{\rm even}=
- \begin{pmatrix}1+s&2z^*\\2z&1+r\end{pmatrix},
- \qquad
- (\Gamma+\Delta)_{\rm even}=
+ \begin{pmatrix}1+s&2z^*\\2z&1+r\end{pmatrix}
+ \quad\xrightarrow{\ \text{swap}\ }\quad
+ (\Gamma+W)_{\rm even}=
  \begin{pmatrix}1+s&2\operatorname{Re}z\\2\operatorname{Re}z&1+r\end{pmatrix}.
 \]
-Since $\Gamma\succeq0$, the diagonal entries are nonnegative and
+The swap averages $z$ with $z^*$, so the off-diagonal entry can only shrink.
+\medskip
+
+\textbf{Compare the determinants.} $\Gamma$ is a valid state, so $\Gamma_{\rm even}$ has nonnegative diagonal entries and a nonnegative determinant:
 \[
- (1+s)(1+r)\ge4|z|^2\ge4(\operatorname{Re}z)^2 .
+ (1+s)(1+r)\;\ge\;4|z|^2\;\ge\;4(\operatorname{Re}z)^2 .
 \]
-The determinant stays nonnegative. The even block therefore cannot change the entanglement threshold.
+The first inequality is $\det\Gamma_{\rm even}\ge0$. The second gives $\det(\Gamma+W)_{\rm even}\ge0$.
+\medskip
+
+\textbf{Conclusion.} The even block never has a negative eigenvalue. Entanglement is decided by the odd block alone.
+\medskip
+
+\textbf{Physics.} The even block only sees $\operatorname{Re}z$, the part of the coherence that carries no signal.
 \end{frame}
 
-\begin{frame}{B.5. How much entanglement appears above the threshold?}
+\begin{frame}{Exact criterion. Why can the signal arrive too late for immediate birth?}
+\label{fr:toolate}
 \small
-The odd block on slide~\ref{fr:oddrecords} has diagonal entries $2\ell_{01}$ and $2\ell_{00}$ and off-diagonal magnitude $2D$. Its lower eigenvalue is
+Compare the two short-time laws:
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}lll@{}}
+\toprule
+ & Growth & Reason\\
+\midrule
+Records, $\sqrt{\ell_{00}\ell_{01}}$ & $t^2$ & formed locally at the two contacts\\
+Signal, $D$ & $t^{N+1}$ or slower & must cross the whole chain\\
+\bottomrule
+\end{tabular}
+\end{center}
+If both leading record coefficients are nonzero, the ratio vanishes at short times:
 \[
- \ell_{00}+\ell_{01}-\sqrt{(\ell_{00}-\ell_{01})^2+4D^2}.
+ \boxed{\frac{D(t)}{\sqrt{\ell_{00}(t)\ell_{01}(t)}}=O(t^{N-1})\to0\qquad(N>1)}
 \]
-For the $\ket{++}$ input, $\rho_{AB}=\Gamma/4$. Divide by four and keep the magnitude of the negative part to obtain the negativity,
-\[
- \boxed{\mathcal N=\tfrac14\left[\sqrt{(\ell_{00}-\ell_{01})^2+4D^2}
- -(\ell_{00}+\ell_{01})\right]_+},\qquad [x]_+=\max(0,x).
-\]
-\textbf{When does it first become positive?} Follow the signal and the two records from $t=0$. In the symmetric setting,
-\[
- t_*=\inf\{t>0:D(t)>\sqrt{\ell_{00}(t)\ell_{01}(t)}\}.
-\]
+\textbf{Consequence.} The records win first. The probes stay separable for a finite time, for any coupling strength, and entanglement can only be born later.
+\medskip
+
+\textbf{When the argument does not apply.} If one record starts more slowly than $t^2$, the leading powers do not decide. In the two-spin singlet $S_1^z+S_2^z=0$, so $\ell_{00}=0$ and any signal entangles from the start (slide~\ref{fr:dimer}).
 \end{frame}
 
-\begin{frame}{B.6. How quickly do the two bulk records form?}
-\label{fr:appB_delay}
-\small
-Keep equal contacts, reflection and spin-flip symmetry. For short times the common bulk evolution cancels from the difference between two branches,
-\[
- U_a(t)-U_b(t)=-it(H_a-H_b)+O(t^2).
-\]
-For $00$ versus $11$, both boundary fields change in the same direction. For $01$ versus $10$, they change in opposite directions.
-\[
- H_{00}-H_{11}=g(S_1^z+S_N^z),\qquad
- H_{01}-H_{10}=g(S_1^z-S_N^z).
-\]
-Each record is one quarter of the squared distance between the corresponding conditional states. Hence
-\begin{align*}
- \ell_{00}&=(gt/2)^2\langle(S_1^z+S_N^z)^2\rangle+O(t^3),\\
- \ell_{01}&=(gt/2)^2\langle(S_1^z-S_N^z)^2\rangle+O(t^3).
-\end{align*}
-If both leading coefficients are positive, the threshold $\sqrt{\ell_{00}\ell_{01}}$ grows as $t^2$.
-\end{frame}
-
-\begin{frame}{B.6. Why can the signal arrive too late for immediate birth?}
-\small
-Each contact changes its nearby bulk spin directly. For the preparation of $B$ to affect $A$, the influence must travel through the open nearest-neighbour chain.
-\[
- \underbrace{B\longrightarrow N}_{1\ \text{contact}}
- \quad\underbrace{N\longrightarrow\cdots\longrightarrow1}_{N-1\ \text{bulk bonds}}
- \quad\underbrace{1\longrightarrow A}_{1\ \text{contact}}
-\]
-Each commutator with the Hamiltonian extends a local observable by at most one bond. The first term that can depend on the other probe therefore needs at least $N+1$ powers of $t$.
-\[
- D(t)=O(t^{N+1}),\qquad
- \frac{D(t)}{\sqrt{\ell_{00}(t)\ell_{01}(t)}}=O(t^{N-1})\to0
- \quad(N>1).
-\]
-The ratio assumes both quadratic record coefficients are positive. Then the probes stay separable for a finite initial interval. If either coefficient vanishes, the leading powers alone cannot decide onset.
-\end{frame}
-
-\begin{frame}{B.6. How long must the probes remain separable?}
+\begin{frame}{Exact criterion. How long must the probes remain separable?}
 \small
 For the open XXZ chain with $J>0$ and equal contacts, the propagation bound gives an upper limit on the signal for any initial bulk state,
 \[
@@ -2520,7 +3372,7 @@ For the open XXZ chain with $J>0$ and equal contacts, the propagation bound give
 Each contact contributes $|g|/2$. Each bulk bond contributes its spectral width $2J\bar h$, with $2\bar h=\max\{1,(1+|\Delta|)/2\}$ for XXZ anisotropy $\Delta$.
 \medskip
 
-\textbf{Compare the bound with the records.} Under the symmetries of B.4,
+\textbf{Compare the bound with the records.} With reflection and spin-flip symmetry,
 \[
  \boxed{B_N(t)\le\sqrt{\ell_{00}(t)\ell_{01}(t)}
  \quad\text{for every }t\in[0,T]\quad\Longrightarrow\quad t_*\ge T.}
@@ -2528,173 +3380,79 @@ Each contact contributes $|g|/2$. Each bulk bond contributes its spectral width 
 Once the bound rises above the threshold, the actual signal may still lie below it. Only the actual crossing establishes birth.
 \end{frame}
 
-\begin{frame}{B.6. How do the four factors predict the crossing?}
+\begin{frame}{Exact criterion. Link to the four factors (i): signal and records at weak coupling}
+\label{fr:fourlink}
 \small
-With the symmetries of B.4, spin flip sets the mean fields to zero and reflection sets $\kappa=0$. The two remaining factors give
-\[
- z\simeq e^{-g^2C_{11}/2}e^{-i\Phi/2},
- \qquad D=|\operatorname{Im}z|\simeq e^{-g^2C_{11}/2}|\sin(\Phi/2)|.
-\]
-\textbf{Signal.} The Ising phase rotates the coherence. Dephasing reduces the magnitude available to carry the signal.
+\textbf{This is an approximate step.} Insert the two-cumulant result of slide~\ref{fr:noisevsresponse}. Spin flip removes the mean fields, and reflection gives $C_{11}=C_{NN}$, $I_{1N}=I_{N1}$, hence $\kappa=0$ and $\Phi=-g^2I_{1N}$.
 \medskip
 
-\textbf{Records.} For the two double flips, the Ising phase cancels. Expanding the noise factor for small dephasing exponents gives
-\begin{align*}
- \ell_{00}&\simeq\tfrac{g^2}4(C_{11}+C_{NN}+2C_{1N}),\\
- \ell_{01}&\simeq\tfrac{g^2}4(C_{11}+C_{NN}-2C_{1N}).
-\end{align*}
-Compare $D$ with $\sqrt{\ell_{00}\ell_{01}}$ only where the approximation resolves their difference. The following plots use exact conditional propagators.
+\textbf{Signal.} For $00,10$ only $A$ flips: $\xi=(g,0)$ and $\bar x=(0,g)$. The noise of one edge and the response to the other field remain:
+\[
+\ln z\simeq-\tfrac{g^2}2C_{11}+\tfrac i2g^2I_{1N}=-\tfrac{g^2}2C_{11}-\tfrac i2\Phi
+\quad\Longrightarrow\quad
+D=|\operatorname{Im}z|\simeq e^{-g^2C_{11}/2}\,|\sin(\Phi/2)| .
+\]
+\textbf{Records.} For $00,11$ and $01,10$ both probes flip, so $\bar x=0$ and no response enters. Only noise is left:
+\[
+r\simeq e^{-\frac{g^2}2(C_{11}+C_{NN}+2C_{1N})},\qquad
+s\simeq e^{-\frac{g^2}2(C_{11}+C_{NN}-2C_{1N})} .
+\]
+Expand $\ell_{00}=(1-r)/2$ and $\ell_{01}=(1-s)/2$ for small exponents:
+\[
+ \ell_{00}\simeq\tfrac{g^2}4(C_{11}+C_{NN}+2C_{1N}),\qquad
+ \ell_{01}\simeq\tfrac{g^2}4(C_{11}+C_{NN}-2C_{1N}).
+\]
+\textbf{Physics.} The Ising phase is the signal. The noise is the record.
 \end{frame}
 
-\begin{frame}{B.7. $\Delta=\tfrac12$, $M=0$ ground state, $N=4,6$}
-\label{fr:appB_num1}
-\pgfplotsset{onsettop/.append style={height=2.05cm},onsetbot/.append style={height=1.15cm,xlabel={$Jt$},xlabel style={yshift=4pt},yticklabel style={/pgf/number format/fixed,/pgf/number format/precision=2}}}
-\centering
-{\footnotesize $J=1$, $g=0.1$, $H_{\rm bnd}=0$, probes in $\ket{++}$}\par\smallskip
+\begin{frame}{Exact criterion. Link to the four factors (ii): the condition of part 5 returns}
+\label{fr:fourlink2}
+\small
+\textbf{Multiply the two records.} The sum and the difference of the edge noises combine into the determinant of $C$. With $C_{11}=C_{NN}$,
+\[
+\ell_{00}\ell_{01}\simeq\tfrac{g^4}{16}\bigl[(2C_{11})^2-(2C_{1N})^2\bigr]
+=\tfrac{g^4}4\bigl(C_{11}^2-C_{1N}^2\bigr)=\tfrac{g^4}4\det C .
+\]
+\textbf{Expand the signal} for a small phase and weak noise: $D\simeq|\Phi|/2$.
+\medskip
 
-\onsetlegend{threshold $\sqrt{\ell_{00}\ell_{01}}$}\\[1pt]
-\begin{tikzpicture}
-\begin{groupplot}[group style={group size=2 by 2,horizontal sep=1.25cm,vertical sep=6pt}]
-\onsettopplot{../../new_info/onsets/d05_N4.dat}{4}{3.916}{thr}
-\onsettopplot{../../new_info/onsets/d05_N6.dat}{6}{5.514}{thr}
-\onsetbotplot{../../new_info/onsets/d05_N4.dat}{3.916}{1000}{3}
-\onsetbotplot{../../new_info/onsets/d05_N6.dat}{5.514}{1000}{3}
-\end{groupplot}
-\end{tikzpicture}
-\par\smallskip\raggedright\footnotesize
-Unique $M=0$ ground state. The dotted line marks the first crossing into $D>\sqrt{\ell_{00}\ell_{01}}$.
+\textbf{Insert both into the exact criterion.}
+\[
+D>\sqrt{\ell_{00}\ell_{01}}\qquad\xrightarrow{\ \text{weak coupling}\ }\qquad
+\boxed{|\Phi|>g^2\sqrt{\det C}}
+\]
+This is the inequality of slide~\ref{fr:beatnoise}, now obtained from the exact side.
+\begin{itemize}\setlength\itemsep{5pt}
+\item \textbf{Same physics, two languages.} ``The phase beats the noise'' is the weak-coupling form of ``the signal beats the records''.
+\item \textbf{When to trust the short form.} Only while it resolves the gap between $D$ and the threshold. In the $N=10$ ground state at $g=0.1J$ both give $Jt_*=8.87$ (slide~\ref{fr:statetable}).
+\end{itemize}
+\medskip
+The numerical plots use exact evolution, without cumulants.
 \end{frame}
 
-\begin{frame}{B.7. $\Delta=\tfrac12$, $M=0$ ground state, $N=8,10$}
-\pgfplotsset{onsettop/.append style={height=2.05cm},onsetbot/.append style={height=1.15cm,xlabel={$Jt$},xlabel style={yshift=4pt},yticklabel style={/pgf/number format/fixed,/pgf/number format/precision=2}}}
-\centering
-{\footnotesize $J=1$, $g=0.1$, $H_{\rm bnd}=0$, probes in $\ket{++}$}\par\smallskip
+\begin{frame}{Exact numerics. What the plots show}
+\label{fr:numintro}
+\small
+Open XXZ chain, $J=1$, $g=0.1$, probes in $\ket{++}$, $N=3$--$10$, $\Delta=\tfrac12$ and $\Delta=\tfrac32$. Diagonalizing the four $H_a$ gives the overlaps $\Gamma_{ab}(t)$ without any expansion in $g$ or $t$.
+\medskip
 
-\onsetlegend{threshold $\sqrt{\ell_{00}\ell_{01}}$}\\[1pt]
-\begin{tikzpicture}
-\begin{groupplot}[group style={group size=2 by 2,horizontal sep=1.25cm,vertical sep=6pt}]
-\onsettopplot{../../new_info/onsets/d05_N8.dat}{8}{7.199}{thr}
-\onsettopplot{../../new_info/onsets/d05_N10.dat}{10}{8.869}{thr}
-\onsetbotplot{../../new_info/onsets/d05_N8.dat}{7.199}{1000}{3}
-\onsetbotplot{../../new_info/onsets/d05_N10.dat}{8.869}{1000}{3}
-\end{groupplot}
-\end{tikzpicture}
-\par\smallskip\raggedright\footnotesize
-Across all four sizes, the closed form and direct partial transpose agree in $\mathcal N$ to within $9\times10^{-16}$ at sampled times.
+\textbf{How to read a plot} (from slide~\ref{fr:appB_num1}).
+\begin{itemize}\setlength\itemsep{3pt}
+\item \textbf{Top.} Signal $D$ (solid) and threshold (dashed). The probes are entangled where the solid line is higher.
+\item \textbf{Bottom.} Negativity $\mathcal N$, computed directly from the partial transpose. It should become positive exactly where the lines cross.
+\item \textbf{Dotted line.} The birth time $Jt_*$.
+\end{itemize}
+\smallskip
+\textbf{Which bulk state is used.}
+\begin{itemize}\setlength\itemsep{3pt}
+\item \textbf{Even $N$:} the unique $M=0$ ground state. It has both symmetries.
+\item \textbf{Odd $N$:} the ground states come in a pair, $M=\pm\tfrac12$. Their superposition with definite spin-flip parity has both symmetries. One member alone, with fixed $M=+\tfrac12$, breaks the spin flip and needs the general threshold $D_c$ of slide~\ref{fr:appB_crit}.
+\end{itemize}
+\smallskip
+\textbf{Check.} In every symmetric case the closed form and the direct test agree to within $2\times10^{-15}$.
 \end{frame}
 
-\begin{frame}{B.7. $\Delta=\tfrac12$, spin-flip parity state, $N=3,5$}
-\label{fr:appB_num2}
-\pgfplotsset{onsettop/.append style={height=2.05cm},onsetbot/.append style={height=1.15cm,xlabel={$Jt$},xlabel style={yshift=4pt},yticklabel style={/pgf/number format/fixed,/pgf/number format/precision=2}}}
-\centering
-{\footnotesize $J=1$, $g=0.1$, $H_{\rm bnd}=0$, probes in $\ket{++}$}\par\smallskip
-
-\onsetlegend{threshold $\sqrt{\ell_{00}\ell_{01}}$}\\[1pt]
-\begin{tikzpicture}
-\begin{groupplot}[group style={group size=2 by 2,horizontal sep=1.25cm,vertical sep=6pt}]
-\onsettopplot{../../new_info/onsets/d05_N3.dat}{3}{6.400}{thr}
-\onsettopplot{../../new_info/onsets/d05_N5.dat}{5}{8.784}{thr}
-\onsetbotplot{../../new_info/onsets/d05_N3.dat}{6.400}{100000}{5}
-\onsetbotplot{../../new_info/onsets/d05_N5.dat}{8.784}{100000}{5}
-\end{groupplot}
-\end{tikzpicture}
-\par\smallskip\raggedright\footnotesize
-For odd $N$, use $(\ket{g_+}+F\ket{g_+})/\sqrt2$ with $\ket{g_+}$ the $M=+\tfrac12$ ground state. Conservation of $M$ makes the channel an equal mixture of the two sectors.
-\end{frame}
-
-\begin{frame}{B.7. $\Delta=\tfrac12$, spin-flip parity state, $N=7,9$}
-\pgfplotsset{onsettop/.append style={height=2.05cm},onsetbot/.append style={height=1.15cm,xlabel={$Jt$},xlabel style={yshift=4pt},yticklabel style={/pgf/number format/fixed,/pgf/number format/precision=2}}}
-\centering
-{\footnotesize $J=1$, $g=0.1$, $H_{\rm bnd}=0$, probes in $\ket{++}$}\par\smallskip
-
-\onsetlegend{threshold $\sqrt{\ell_{00}\ell_{01}}$}\\[1pt]
-\begin{tikzpicture}
-\begin{groupplot}[group style={group size=2 by 2,horizontal sep=1.25cm,vertical sep=6pt}]
-\onsettopplot{../../new_info/onsets/d05_N7.dat}{7}{13.465}{thr}
-\onsettopplot{../../new_info/onsets/d05_N9.dat}{9}{16.325}{thr}
-\onsetbotplot{../../new_info/onsets/d05_N7.dat}{13.465}{100000}{5}
-\onsetbotplot{../../new_info/onsets/d05_N9.dat}{16.325}{100000}{5}
-\end{groupplot}
-\end{tikzpicture}
-\par\smallskip\raggedright\footnotesize
-Entanglement disappears and returns. The two calculations of $\mathcal N$ agree within $4\times10^{-16}$ across all four sizes.
-\end{frame}
-
-\begin{frame}{B.8. $\Delta=\tfrac32$, $M=0$ ground state, $N=4,6$}
-\label{fr:appB_num3}
-\pgfplotsset{onsettop/.append style={height=2.05cm},onsetbot/.append style={height=1.15cm,xlabel={$Jt$},xlabel style={yshift=4pt},yticklabel style={/pgf/number format/fixed,/pgf/number format/precision=2}}}
-\centering
-{\footnotesize $J=1$, $g=0.1$, $H_{\rm bnd}=0$, probes in $\ket{++}$}\par\smallskip
-
-\onsetlegend{threshold $\sqrt{\ell_{00}\ell_{01}}$}\\[1pt]
-\begin{tikzpicture}
-\begin{groupplot}[group style={group size=2 by 2,horizontal sep=1.25cm,vertical sep=6pt}]
-\onsettopplot{../../new_info/onsets/d15_N4.dat}{4}{3.122}{thr}
-\onsettopplot{../../new_info/onsets/d15_N6.dat}{6}{4.442}{thr}
-\onsetbotplot{../../new_info/onsets/d15_N4.dat}{3.122}{1000}{3}
-\onsetbotplot{../../new_info/onsets/d15_N6.dat}{4.442}{1000}{3}
-\end{groupplot}
-\end{tikzpicture}
-\par\smallskip\raggedright\footnotesize
-The unique $M=0$ ground state gives an earlier onset than at $\Delta=\tfrac12$ for each matching length.
-\end{frame}
-
-\begin{frame}{B.8. $\Delta=\tfrac32$, $M=0$ ground state, $N=8,10$}
-\pgfplotsset{onsettop/.append style={height=2.05cm},onsetbot/.append style={height=1.15cm,xlabel={$Jt$},xlabel style={yshift=4pt},yticklabel style={/pgf/number format/fixed,/pgf/number format/precision=2}}}
-\centering
-{\footnotesize $J=1$, $g=0.1$, $H_{\rm bnd}=0$, probes in $\ket{++}$}\par\smallskip
-
-\onsetlegend{threshold $\sqrt{\ell_{00}\ell_{01}}$}\\[1pt]
-\begin{tikzpicture}
-\begin{groupplot}[group style={group size=2 by 2,horizontal sep=1.25cm,vertical sep=6pt}]
-\onsettopplot{../../new_info/onsets/d15_N8.dat}{8}{5.775}{thr}
-\onsettopplot{../../new_info/onsets/d15_N10.dat}{10}{7.065}{thr}
-\onsetbotplot{../../new_info/onsets/d15_N8.dat}{5.775}{1000}{3}
-\onsetbotplot{../../new_info/onsets/d15_N10.dat}{7.065}{1000}{3}
-\end{groupplot}
-\end{tikzpicture}
-\par\smallskip\raggedright\footnotesize
-As the doublet forms, $r_k$ decreases (slide~\ref{fr:scan_gapped}). The two calculations of $\mathcal N$ agree within $1.1\times10^{-15}$ across all four sizes.
-\end{frame}
-
-\begin{frame}{B.8. $\Delta=\tfrac32$, fixed $M=+\tfrac12$ ground state, $N=3,5$}
-\label{fr:appB_num4}
-\pgfplotsset{onsettop/.append style={height=2.05cm},onsetbot/.append style={height=1.15cm,xlabel={$Jt$},xlabel style={yshift=4pt},yticklabel style={/pgf/number format/fixed,/pgf/number format/precision=2}}}
-\centering
-{\footnotesize $J=1$, $g=0.1$, $H_{\rm bnd}=0$, probes in $\ket{++}$}\par\smallskip
-
-\onsetlegend{critical $D_c$ (B.4, any state)}\\[1pt]
-\begin{tikzpicture}
-\begin{groupplot}[group style={group size=2 by 2,horizontal sep=1.25cm,vertical sep=6pt}]
-\onsettopplot{../../new_info/onsets/d15_N3.dat}{3}{1.824}{Dc}
-\onsettopplot{../../new_info/onsets/d15_N5.dat}{5}{3.906}{Dc}
-\onsetbotplot{../../new_info/onsets/d15_N3.dat}{1.824}{1000}{3}
-\onsetbotplot{../../new_info/onsets/d15_N5.dat}{3.906}{1000}{3}
-\end{groupplot}
-\end{tikzpicture}
-\par\smallskip\raggedright\footnotesize
-The $M=+\tfrac12$ ground state breaks flip symmetry. Use $D_c$ from B.4. At $N=3$ the sector has dimension three, so $\Gamma$ is singular.
-\end{frame}
-
-\begin{frame}{B.8. $\Delta=\tfrac32$, fixed $M=+\tfrac12$ ground state, $N=7,9$}
-\pgfplotsset{onsettop/.append style={height=2.05cm},onsetbot/.append style={height=1.15cm,xlabel={$Jt$},xlabel style={yshift=4pt},yticklabel style={/pgf/number format/fixed,/pgf/number format/precision=2}}}
-\centering
-{\footnotesize $J=1$, $g=0.1$, $H_{\rm bnd}=0$, probes in $\ket{++}$}\par\smallskip
-
-\onsetlegend{critical $D_c$ (B.4, any state)}\\[1pt]
-\begin{tikzpicture}
-\begin{groupplot}[group style={group size=2 by 2,horizontal sep=1.25cm,vertical sep=6pt}]
-\onsettopplot{../../new_info/onsets/d15_N7.dat}{7}{5.174}{Dc}
-\onsettopplot{../../new_info/onsets/d15_N9.dat}{9}{6.472}{Dc}
-\onsetbotplot{../../new_info/onsets/d15_N7.dat}{5.174}{1000}{3}
-\onsetbotplot{../../new_info/onsets/d15_N9.dat}{6.472}{1000}{3}
-\end{groupplot}
-\end{tikzpicture}
-\par\smallskip\raggedright\footnotesize
-The threshold crossing, determinant sign change and direct partial transpose agree in $Jt_*$ within $10^{-11}$ for $N\ge5$ and $2\times10^{-8}$ for $N=3$.
-\end{frame}
-
-\begin{frame}{B.9. When does entanglement first appear?}
+\begin{frame}{Exact numerics. When does entanglement first appear?}
 \label{fr:appB_table}
 \small
 For even $N$, the symmetric preparation is the $M=0$ ground state.
@@ -2721,7 +3479,7 @@ $Jt_{\rm LR}$ ends the guaranteed separability interval for the \textbf{symmetri
 At $\Delta=\tfrac32$, no onset was observed by $Jt=20$ for the parity states at $N=7,9$.
 \end{frame}
 
-\begin{frame}{B.9. Eigenstate onset times grow approximately linearly over $N=4$--$10$}
+\begin{frame}{Exact numerics. Eigenstate onset times grow approximately linearly over $N=4$--$10$}
 \small
 \begin{columns}[c,onlytextwidth]
 \column{.56\linewidth}
@@ -2755,9 +3513,25 @@ Before rounding the fits, the absolute residuals are below $0.09$.
 \centering
 Onset is earlier at $\Delta=\tfrac32$ for every size shown. These short sequences do not establish an asymptotic propagation speed.
 \end{frame}
-\begin{frame}{General bulk states. Entanglement requires a signal in both directions}
+
+\begin{frame}{Exact criterion. What the exact route adds}
+\label{fr:exactsummary}
 \small
-Drop both symmetry assumptions. The eigenvalues of $\Delta$ are $\pm|d|$, each twice. The signal can lower the smallest eigenvalue of $\Gamma$ by at most $2D_{B\to A}$ (Weyl's inequality).
+\begin{enumerate}\setlength\itemsep{7pt}
+\item \textbf{A signal is necessary.} If the preparation of $B$ does not change $A$, the probes are separable. This holds for any bulk state and any coupling.
+\item \textbf{The signal must beat the records.} With reflection and spin-flip symmetry, the probes are entangled exactly when $D>\sqrt{\ell_{00}\ell_{01}}$.
+\item \textbf{Birth is delayed.} Records form at the contacts and grow as $t^2$. The signal crosses the chain and starts no earlier than $t^{N+1}$. The records therefore win first, unless one of them starts more slowly.
+\item \textbf{In the chain, birth moves later with size.} For the eigenstates studied, $Jt_*$ grows roughly linearly between $N=4$ and $N=10$.
+\item \textbf{Consistent with weak coupling.} For small phase and noise the exact criterion becomes $|\Phi|>g^2\sqrt{\det C}$.
+\end{enumerate}
+\medskip
+All statements are for probes starting in $\ket{++}$. Without the two symmetries, the same signal competes with a threshold set by all six overlaps (slide~\ref{fr:appB_crit}).
+\end{frame}
+
+\begin{frame}{General bulk states. Entanglement requires a signal in both directions}
+\label{fr:generalbulk}
+\small
+Drop both symmetry assumptions of part 6. The signal matrix $W$ (slide~\ref{fr:appB_identity}) has eigenvalues $\pm|d|$, each twice. The signal can lower the smallest eigenvalue of $\Gamma$ by at most $2D_{B\to A}$ (Weyl's inequality).
 \[
 4\lambda_{\min}(\rho_{AB}^{T_B})\ge\lambda_{\min}(\Gamma)-2D_{B\to A}.
 \]
@@ -2776,9 +3550,9 @@ This holds for any bulk state, including with longitudinal probe fields.
 \begin{frame}{General bulk states. How large must the signal be?}
 \label{fr:appB_crit}
 \small
-If $d=0$, B.3 already gives $\mathcal N=0$. Otherwise, keep $\Gamma$ and the phase of $d$ fixed and vary only the size of the correction.
+If $d=0$, slide~\ref{fr:appB_identity} already gives $\mathcal N=0$. Otherwise, keep $\Gamma$ and the phase of $d$ fixed and vary only the size of the correction.
 \[
-\hat\Delta=\Delta/|d|,\qquad f(y)=\lambda_{\min}(\Gamma+y\hat\Delta).
+\hat W=W/|d|,\qquad f(y)=\lambda_{\min}(\Gamma+y\hat W).
 \]
 Since $f(0)\ge0$ and $f$ is concave, positivity holds on an interval
 $0\le y\le y_c$. The physical value is $y=2D_{B\to A}$.
