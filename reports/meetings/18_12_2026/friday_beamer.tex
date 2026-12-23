@@ -569,6 +569,33 @@ Crossed term & unequal responses & phase, same negativity & no\\
 \end{frame}
 
 % ------------------------------------------------------------------ 4. Regime
+\begin{frame}{4. When can one bulk eigenstate sustain the Ising phase?}
+\label{fr:eigenchecks}
+\small
+\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{3pt}
+To follow $\Phi$ beyond $|g|t\ll1$, first consider a single isolated level $H_E\ket{k}=E_k\ket{k}$, ground or excited. Resolve degeneracies before applying these two checks.
+
+\medskip
+\textbf{A. Do the contacts mix other levels into $\ket{k}$?}
+For each probe configuration $a$, check the total weight of the first-order correction to the bulk eigenstate,
+\[
+ V_a=g(s_A^a S_1^z+s_B^a S_N^z),\qquad
+ \sum_{m\ne k}\frac{|\bra{m}V_a\ket{k}|^2}{(E_m-E_k)^2}\ll1 .
+\]
+A nearby level matters only to the extent that the contacts couple it to $\ket{k}$.
+
+\medskip
+\textbf{B. Does the Ising phase stay accurate up to time $T$?}
+The response sum on slide~\ref{fr:secondorder} gives the second-order mean rate (slide~\ref{fr:factorslong}),
+\[
+ J_{\rm eff}^{(k)}=2g^2\sum_{m\ne k}
+ \frac{\operatorname{Re}\!\left[\bra{k}S_1^z\ket{m}\bra{m}S_N^z\ket{k}\right]}{E_k-E_m},
+ \qquad T\,|\dot\Phi_{\rm exact}-J_{\rm eff}^{(k)}|\ll1 .
+\]
+This limits the accumulated phase drift. Predicting birth also requires accurate dephasing and phase oscillations near the crossing.
+\end{frame}
+
 \begin{frame}{4. The result contains a single approximation}
 \label{fr:regime}
 \small
@@ -1143,11 +1170,239 @@ The $M=+\tfrac12$ ground state breaks flip symmetry. Use $D_c$ from slide~\ref{f
 The threshold crossing, determinant sign change and direct partial transpose agree in $Jt_*$ within $10^{-11}$ for $N\ge5$ and $2\times10^{-8}$ for $N=3$.
 \end{frame}
 
+% Long times. Data: long_time_entanglement.py -> long_time/*.dat, long_time/summary_*.csv
+\pgfplotsset{longt/.style={scale only axis,width=0.39\linewidth,height=1.5cm,ymin=0,ymax=0.56,ytick={0,0.25,0.5},
+  tick label style={font=\tiny},label style={font=\tiny},title style={font=\scriptsize,yshift=-6pt},ylabel={$\mathcal N$},ylabel style={yshift=-4pt},
+  major tick length=2pt,every axis plot/.append style={line width=0.8pt}}}
+\newcommand{\longlegend}{{\scriptsize\textcolor{onsetN!45}{\rule[1.5pt]{14pt}{2pt}}\ exact evolution\qquad
+  \textcolor{onsetT}{\rule[2pt]{4pt}{1pt}\,\rule[2pt]{4pt}{1pt}\,\rule[2pt]{4pt}{1pt}}\ two cumulants (four factors)}}
+\begin{frame}{6. Long times: entanglement nearly reaches its maximum, $\Delta=\tfrac12$}
+\label{fr:long05}
+\centering
+\longlegend\\[1pt]
+\begin{tikzpicture}
+\begin{groupplot}[longt,xmin=0,xmax=10,group style={group size=2 by 2,horizontal sep=1.25cm,vertical sep=.95cm,xlabels at=edge bottom},xlabel={$Jt/10^3$},xlabel style={yshift=4pt}]
+\nextgroupplot[title={$N=4$:\ \ $\pi/|J_{\rm eff}|=1043/J$}]
+\addplot[onsetN!45,line width=1.9pt] table[x expr=\thisrow{t}/1000,y=exact]{long_time/d05_N4_sym.dat};
+\addplot[onsetT,dashed] table[x expr=\thisrow{t}/1000,y=cum]{long_time/d05_N4_sym.dat};
+\nextgroupplot[title={$N=6$:\ \ $\pi/|J_{\rm eff}|=1444/J$}]
+\addplot[onsetN!45,line width=1.9pt] table[x expr=\thisrow{t}/1000,y=exact]{long_time/d05_N6_sym.dat};
+\addplot[onsetT,dashed] table[x expr=\thisrow{t}/1000,y=cum]{long_time/d05_N6_sym.dat};
+\nextgroupplot[title={$N=8$:\ \ $\pi/|J_{\rm eff}|=1840/J$}]
+\addplot[onsetN!45,line width=1.9pt] table[x expr=\thisrow{t}/1000,y=exact]{long_time/d05_N8_sym.dat};
+\addplot[onsetT,dashed] table[x expr=\thisrow{t}/1000,y=cum]{long_time/d05_N8_sym.dat};
+\nextgroupplot[title={$N=10$:\ \ $\pi/|J_{\rm eff}|=2232/J$}]
+\addplot[onsetN!45,line width=1.9pt] table[x expr=\thisrow{t}/1000,y=exact]{long_time/d05_N10_sym.dat};
+\addplot[onsetT,dashed] table[x expr=\thisrow{t}/1000,y=cum]{long_time/d05_N10_sym.dat};
+\end{groupplot}
+\end{tikzpicture}
+\par\smallskip\raggedright\footnotesize
+Same $M=0$ states, $g=0.1$. \textbf{Entanglement climbs to $\mathcal N\simeq0.498$--$0.500$} (maximum $\tfrac12$) at $t\simeq\pi/|J_{\rm eff}|$, where $\Phi\simeq\pi$. Then it falls and returns as $\Phi$ keeps growing at its average rate $J_{\rm eff}$. \textbf{Two cumulants follow the exact curve}: the error in $\mathcal N$ stays below $0.01$ up to the first maximum and below $0.03$ up to $Jt=10^4=J^4/g^4$.
+\end{frame}
+
+\begin{frame}{6. Long times: faster growth but larger drift, $\Delta=\tfrac32$}
+\label{fr:long15}
+\centering
+\longlegend\\[1pt]
+\begin{tikzpicture}
+\begin{groupplot}[longt,xmin=0,xmax=10,group style={group size=2 by 2,horizontal sep=1.25cm,vertical sep=.95cm,xlabels at=edge bottom},xlabel={$Jt/10^3$},xlabel style={yshift=4pt}]
+\nextgroupplot[title={$N=4$:\ \ $\pi/|J_{\rm eff}|=662/J$}]
+\addplot[onsetN!45,line width=1.9pt] table[x expr=\thisrow{t}/1000,y=exact]{long_time/d15_N4_sym.dat};
+\addplot[onsetT,dashed] table[x expr=\thisrow{t}/1000,y=cum]{long_time/d15_N4_sym.dat};
+\nextgroupplot[title={$N=6$:\ \ $\pi/|J_{\rm eff}|=669/J$}]
+\addplot[onsetN!45,line width=1.9pt] table[x expr=\thisrow{t}/1000,y=exact]{long_time/d15_N6_sym.dat};
+\addplot[onsetT,dashed] table[x expr=\thisrow{t}/1000,y=cum]{long_time/d15_N6_sym.dat};
+\nextgroupplot[title={$N=8$:\ \ $\pi/|J_{\rm eff}|=662/J$}]
+\addplot[onsetN!45,line width=1.9pt] table[x expr=\thisrow{t}/1000,y=exact]{long_time/d15_N8_sym.dat};
+\addplot[onsetT,dashed] table[x expr=\thisrow{t}/1000,y=cum]{long_time/d15_N8_sym.dat};
+\nextgroupplot[title={$N=10$:\ \ $\pi/|J_{\rm eff}|=648/J$}]
+\addplot[onsetN!45,line width=1.9pt] table[x expr=\thisrow{t}/1000,y=exact]{long_time/d15_N10_sym.dat};
+\addplot[onsetT,dashed] table[x expr=\thisrow{t}/1000,y=cum]{long_time/d15_N10_sym.dat};
+\end{groupplot}
+\end{tikzpicture}
+\par\smallskip\raggedright\footnotesize
+The response is stronger, so the first maximum comes at $Jt\simeq670$ for all four sizes, again with $\mathcal N>0.498$. \textbf{The approximation drifts out of step.} The gap closes with $N$ (from $0.62J$ to $0.27J$), and the missing correction to the rate of $\Phi$ grows. The error up to the first maximum is $0.010$ at $N=4$ and $0.025$ at $N=10$. Up to $Jt=10^4$ it reaches $0.06$ and $0.15$.
+\end{frame}
+
+\begin{frame}{6. Long times: odd chains show where two cumulants fail}
+\label{fr:longodd}
+\centering
+\longlegend\\[1pt]
+\begin{tikzpicture}
+\begin{groupplot}[longt,height=2.1cm,xmin=0,xmax=2.5,group style={group size=2 by 1,horizontal sep=1.25cm},xlabel={$Jt/10^3$},xlabel style={yshift=4pt}]
+\nextgroupplot[title={$\Delta=\tfrac12$, $N=5$, one member, $M=+\tfrac12$}]
+\addplot[onsetN!45,line width=1.9pt] table[x expr=\thisrow{t}/1000,y=exact]{long_time/d05_N5_fixed.dat};
+\addplot[onsetT,dashed] table[x expr=\thisrow{t}/1000,y=cum]{long_time/d05_N5_fixed.dat};
+\nextgroupplot[title={$\Delta=\tfrac12$, $N=5$, spin-flip parity state}]
+\addplot[onsetN!45,line width=1.9pt] table[x expr=\thisrow{t}/1000,y=exact]{long_time/d05_N5_sym.dat};
+\addplot[onsetT,dashed] table[x expr=\thisrow{t}/1000,y=cum]{long_time/d05_N5_sym.dat};
+\end{groupplot}
+\end{tikzpicture}
+\par\smallskip\raggedright\footnotesize
+\begin{itemize}\setlength\itemsep{1pt}
+\item \textbf{One member: one rotation rate.} The approximation works, as for even $N$ (error below $0.01$ up to $Jt=10^4$).
+\item \textbf{Parity state: two opposite rates.} The members $M=\pm\tfrac12$ rotate the probes locally in opposite directions, at rates $\pm g|\langle S_1^z\rangle|$. The mixture loses its entanglement when the rotations disagree and recovers it each time they realign, every $\pi/(g|\langle S_1^z\rangle|)\simeq151/J$.
+\item \textbf{Two cumulants miss every revival.} They replace the two rates by a Gaussian spread, so coherence decays for good. For this state they hold only for $t\lesssim1/(g|\langle S_1^z\rangle|)\simeq48/J$, as part 4 predicts.
+\end{itemize}
+\end{frame}
+
+\definecolor{sectorc}{RGB}{0,120,70}
+\newcommand{\sectorlegend}{{\scriptsize\textcolor{onsetN!45}{\rule[1.5pt]{14pt}{2pt}}\ exact\qquad
+  \textcolor{onsetT}{\rule[2pt]{4pt}{1pt}\,\rule[2pt]{4pt}{1pt}\,\rule[2pt]{4pt}{1pt}}\ two cumulants, whole state\qquad
+  \textcolor{sectorc}{\rule[2pt]{1.5pt}{1.2pt}\,\rule[2pt]{1.5pt}{1.2pt}\,\rule[2pt]{1.5pt}{1.2pt}\,\rule[2pt]{1.5pt}{1.2pt}}\ two cumulants in each $M$ sector, then average}}
+\begin{frame}{6. Why it fails, and the repair: treat each $M$ sector separately}
+\label{fr:sectorwhy}
+\footnotesize
+All four $H_a$ conserve $M$, so the parity state acts on the probes \emph{exactly} as a 50/50 mixture of $M=\pm\tfrac12$. The members rotate each probe by $\pm\theta$, with $\theta=g\,m\,t$ and $m=|\langle S_1^z\rangle|$. A coherence in which one probe differs is multiplied by
+\begin{center}
+\begin{minipage}{.47\linewidth}
+\[
+\begin{aligned}
+\text{exact:}\quad&\tfrac12\bigl(e^{i\theta}+e^{-i\theta}\bigr)=\cos\theta\\
+\text{two cumulants:}\quad&e^{-\theta^2/2}
+\end{aligned}
+\]
+\[
+\ln\cos\theta=-\tfrac{\theta^2}{2}\underbrace{-\tfrac{\theta^4}{12}-\tfrac{\theta^6}{45}-\dots}_{\text{dropped; not small once }gmt\gtrsim1}
+\]
+\end{minipage}\hfill
+\begin{minipage}{.5\linewidth}\centering
+\begin{tikzpicture}
+\begin{axis}[scale only axis,width=.82\linewidth,height=1.75cm,xmin=0,xmax=3,ymin=0,ymax=1.08,xtick={0,1,2,3},ytick={0,1},xlabel={$\theta/\pi$},xlabel style={yshift=4pt},
+ tick label style={font=\tiny},label style={font=\tiny},title={size of the factor},title style={font=\scriptsize,yshift=-6pt},samples=181,domain=0:3,major tick length=2pt]
+\addplot[onsetN!45,line width=1.9pt]{abs(cos(180*x))};
+\addplot[onsetT,dashed,line width=.8pt]{exp(-(pi*x)^2/2)};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+\end{center}
+\textbf{Repair.} Average the two sectors exactly. Use two cumulants only \emph{inside} each one, where there is a single rate:
+\[
+\boxed{\;\Gamma_{ab}(t)\simeq\sum_M p_M\,\exp\!\bigl[\kappa_{1,ab}^{(M)}(t)+\kappa_{2,ab}^{(M)}(t)\bigr],\qquad p_{\pm1/2}=\tfrac12\;}
+\]
+$\kappa_1^{(M)}$ now holds the rotation $\pm\theta$ with its sign, as a pure phase. It is no longer mistaken for noise.\par
+\end{frame}
+
+\begin{frame}{6. The repaired approximation recovers the revivals}
+\label{fr:sectorfix}
+\centering
+\sectorlegend\\[1pt]
+\begin{tikzpicture}
+\begin{groupplot}[longt,height=1.75cm,group style={group size=2 by 1,horizontal sep=1.25cm},xlabel={$Jt/10^3$},xlabel style={yshift=4pt},restrict x to domain=0:2.5]
+\nextgroupplot[xmin=0,xmax=2.5,title={parity state, $\Delta=\tfrac12$, $N=5$}]
+\addplot[onsetN!45,line width=1.9pt] table[x expr=\thisrow{t}/1000,y=exact]{long_time/d05_N5_sym.dat};
+\addplot[onsetT,dashed] table[x expr=\thisrow{t}/1000,y=cum]{long_time/d05_N5_sym.dat};
+\addplot[sectorc,densely dotted,line width=.9pt] table[x expr=\thisrow{t}/1000,y=sector]{long_time/d05_N5_sym.dat};
+\nextgroupplot[xmin=1.6,xmax=2.4,title={the same, enlarged around the first maximum}]
+\addplot[onsetN!45,line width=1.9pt] table[x expr=\thisrow{t}/1000,y=exact]{long_time/d05_N5_sym.dat};
+\addplot[onsetT,dashed] table[x expr=\thisrow{t}/1000,y=cum]{long_time/d05_N5_sym.dat};
+\addplot[sectorc,densely dotted,line width=.9pt] table[x expr=\thisrow{t}/1000,y=sector]{long_time/d05_N5_sym.dat};
+\end{groupplot}
+\end{tikzpicture}
+
+\vspace{1pt}
+{\footnotesize\renewcommand{\arraystretch}{1.1}\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Parity states, $N=3,5,7,9$: largest error in $\mathcal N$ & $\Delta=\tfrac12$ & $\Delta=1$ & $\Delta=\tfrac32$\\
+\midrule
+whole state, up to the first main maximum & 0.497--0.499 & 0.498--0.499 & 0.499\\
+each $M$ sector, up to the first main maximum & 0.003--0.023 & 0.008--0.031 & 0.013--0.055\\
+each $M$ sector, up to $Jt=10^4$ & 0.013--0.073 & 0.022--0.089 & 0.017--0.067\\
+\bottomrule
+\end{tabular}\par}
+\raggedright\footnotesize
+\begin{itemize}\setlength\itemsep{1pt}
+\item \textbf{Every revival is back}, at the right time and with the right height.
+\item \textbf{What remains is a small timing error.} The true local rate differs from $gm$ by $0.01$--$0.12\%$ (order $g^3$). For one member this is a harmless local rotation; here the two members rotate oppositely, so it shifts the revivals. Inserting the exact level shifts brings the error down to at most $0.008$.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{6. Long times at the isotropic point, $\Delta=1$: even chains}
+\label{fr:long10}
+\centering
+\longlegend\\[1pt]
+\begin{tikzpicture}
+\begin{groupplot}[longt,xmin=0,xmax=10,group style={group size=2 by 2,horizontal sep=1.25cm,vertical sep=.95cm,xlabels at=edge bottom},xlabel={$Jt/10^3$},xlabel style={yshift=4pt}]
+\nextgroupplot[title={$N=4$:\ \ $\pi/|J_{\rm eff}|=831/J$}]
+\addplot[onsetN!45,line width=1.9pt] table[x expr=\thisrow{t}/1000,y=exact]{long_time/d10_N4_sym.dat};
+\addplot[onsetT,dashed] table[x expr=\thisrow{t}/1000,y=cum]{long_time/d10_N4_sym.dat};
+\nextgroupplot[title={$N=6$:\ \ $\pi/|J_{\rm eff}|=1005/J$}]
+\addplot[onsetN!45,line width=1.9pt] table[x expr=\thisrow{t}/1000,y=exact]{long_time/d10_N6_sym.dat};
+\addplot[onsetT,dashed] table[x expr=\thisrow{t}/1000,y=cum]{long_time/d10_N6_sym.dat};
+\nextgroupplot[title={$N=8$:\ \ $\pi/|J_{\rm eff}|=1163/J$}]
+\addplot[onsetN!45,line width=1.9pt] table[x expr=\thisrow{t}/1000,y=exact]{long_time/d10_N8_sym.dat};
+\addplot[onsetT,dashed] table[x expr=\thisrow{t}/1000,y=cum]{long_time/d10_N8_sym.dat};
+\nextgroupplot[title={$N=10$:\ \ $\pi/|J_{\rm eff}|=1309/J$}]
+\addplot[onsetN!45,line width=1.9pt] table[x expr=\thisrow{t}/1000,y=exact]{long_time/d10_N10_sym.dat};
+\addplot[onsetT,dashed] table[x expr=\thisrow{t}/1000,y=cum]{long_time/d10_N10_sym.dat};
+\end{groupplot}
+\end{tikzpicture}
+\par\smallskip\raggedright\footnotesize
+Ground state with $M=0$ (total spin zero), $g=0.1$. \textbf{The same behaviour, between $\Delta=\tfrac12$ and $\Delta=\tfrac32$.} The first maximum, $\mathcal N\simeq0.498$--$0.500$, comes at $Jt\simeq830$--$1330$ and moves to later times as $N$ grows. \textbf{Two cumulants stay close}: the error is at most $0.014$ up to the first maximum and $0.047$ up to $Jt=10^4$.
+\end{frame}
+
+\begin{frame}{6. Long times at the isotropic point, $\Delta=1$: odd chains}
+\label{fr:long10odd}
+\centering
+\sectorlegend\\[1pt]
+\begin{tikzpicture}
+\begin{groupplot}[longt,height=2.1cm,xmin=0,xmax=3.6,group style={group size=2 by 1,horizontal sep=1.25cm},xlabel={$Jt/10^3$},xlabel style={yshift=4pt}]
+\nextgroupplot[title={$\Delta=1$, $N=5$, one member, $M=+\tfrac12$}]
+\addplot[onsetN!45,line width=1.9pt] table[x expr=\thisrow{t}/1000,y=exact]{long_time/d10_N5_fixed.dat};
+\addplot[onsetT,dashed] table[x expr=\thisrow{t}/1000,y=cum]{long_time/d10_N5_fixed.dat};
+\nextgroupplot[title={$\Delta=1$, $N=5$, spin-flip parity state}]
+\addplot[onsetN!45,line width=1.9pt] table[x expr=\thisrow{t}/1000,y=exact]{long_time/d10_N5_sym.dat};
+\addplot[onsetT,dashed] table[x expr=\thisrow{t}/1000,y=cum]{long_time/d10_N5_sym.dat};
+\addplot[sectorc,densely dotted,line width=.9pt] table[x expr=\thisrow{t}/1000,y=sector]{long_time/d10_N5_sym.dat};
+\end{groupplot}
+\end{tikzpicture}
+\par\smallskip\raggedright\footnotesize
+\begin{itemize}\setlength\itemsep{2pt}
+\item \textbf{One member:} the maximum $\mathcal N\simeq0.500$ comes at $Jt\simeq3030$. Two cumulants are accurate to $0.004$ up to $Jt=10^4$.
+\item \textbf{Parity state:} revivals every $\pi/(gm)\simeq123/J$, up to $\mathcal N\simeq0.499$. The whole-state version misses them; the sector version follows them.
+\item \textbf{Special to $\Delta=1$:} the two members form a spin-$\tfrac12$ doublet, and the parity state is the same doublet pointing along $x$ instead of $z$. Turning the bulk spin by $90^\circ$ is enough to turn steady growth into revivals.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{6. How much entanglement, and how good is the approximation?}
+\label{fr:longtable}
+\small
+Same states and $g=0.1$ as in the preceding plots, exact evolution up to $Jt=10^4$.
+\begin{center}
+\footnotesize
+\renewcommand{\arraystretch}{1.0}\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+ & Largest $\mathcal N$ & First main & Reached & \multicolumn{2}{c}{Largest error of two cumulants}\\
+Bulk states & for $Jt\le20$ & maximum & at $Jt$ & up to that time & to $Jt=10^4$\\
+\midrule
+$\Delta=\tfrac12$, even $N$, $M=0$ & 0.006--0.013 & 0.498--0.500 & 1032--2202 & 0.008--0.010 & 0.020--0.029\\
+$\Delta=\tfrac12$, odd $N$, $M=+\tfrac12$ & 0.004--0.007 & 0.499--0.500 & 1952--2722 & 0.001--0.005 & 0.001--0.014\\
+$\Delta=\tfrac12$, odd $N$, parity & $<4\times10^{-4}$ & 0.497--0.499 & 1961--2608 & 0.497--0.499 & 0.497--0.499\\
+$\Delta=1$, even $N$, $M=0$ & 0.011--0.018 & 0.498--0.500 & 833--1333 & 0.009--0.014 & 0.042--0.047\\
+$\Delta=1$, odd $N$, $M=+\tfrac12$ & 0.002--0.004 & 0.499--0.500 & 3030--3392 & 0.002--0.005 & 0.003--0.007\\
+$\Delta=1$, odd $N$, parity & $<10^{-4}$ & 0.498--0.499 & 2992--3392 & 0.498--0.499 & 0.498--0.499\\
+$\Delta=\tfrac32$, even $N$, $M=0$ & 0.016--0.025 & 0.499--0.500 & 665--684 & 0.010--0.025 & 0.059--0.146\\
+$\Delta=\tfrac32$, odd $N$, $M=+\tfrac12$ & 0.002--0.003 & 0.500 & 5186--6024 & 0.001--0.005 & 0.002--0.005\\
+$\Delta=\tfrac32$, odd $N$, parity & $<5\times10^{-5}$ & 0.499 & 5202--5906 & 0.499 & 0.499\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}\setlength\itemsep{0pt}
+\item \textbf{All these states come close to $\mathcal N=\tfrac12$.} The bulk sets how long it takes, through $J_{\rm eff}$.
+\item \textbf{Eigenstates:} the approximation is accurate through the first maximum.
+\item \textbf{Parity states:} two cumulants work only sector by sector (slide~\ref{fr:sectorfix}).
+\end{itemize}
+{\footnotesize Closed evolution: any loss outside the model must be slower than $\pi/|J_{\rm eff}|$.\par}
+\end{frame}
+
 \appendix
 
 \begin{frame}{Appendix}
 \small
 \begin{description}
+\item[Worked example] $N=4$ from start to end: Hamiltonian, states, $\Gamma_{ab}$, cumulants, error bound (slide~\ref{fr:ex4}).
 \item[Derivation details] Term-by-term algebra, error bounds and the entanglement condition (slide~\ref{fr:interaction}).
 \item[Probe states] Entanglement, independent environments and the spectral representation (slide~\ref{fr:message}).
 \item[Cumulants] Convergence, higher orders and bounds on noise and response (slide~\ref{fr:expansion}).
@@ -1156,6 +1411,457 @@ The threshold crossing, determinant sign change and direct partial transpose agr
 \item[General theory] Ordered cumulants (slide~\ref{fr:app_setup}).
 \item[Exact criterion] Full derivation, weak-coupling link, more numerics, states without symmetry (slide~\ref{fr:appB_title}).
 \end{description}
+\end{frame}
+
+% ===================================================================
+% Worked example N=4. Checks and data: n4_example.py -> long_time/n4_*.dat
+\begin{frame}{Example $N=4$. Two initial states, start to end}
+\label{fr:ex4}
+\small
+Bulk of four spins, probes $A$ on site 1 and $B$ on site 4, probes start in $\ket{++}$. We use $J=1$, $g=0.1$ and the anisotropies of slides~\ref{fr:long15} and~\ref{fr:long10}: $\Delta=\tfrac32$ and $\Delta=1$.
+\begin{description}\setlength\itemsep{4pt}
+\item[State G] the \textbf{ground state} $\ket g$, with $M=0$. This is the $N=4$ curve of those two slides.
+\item[State P] a \textbf{spin-flip parity state}, $\ket P=\tfrac1{\sqrt2}\bigl(\ket e+F\ket e\bigr)$. Here $\ket e$ is the lowest level with $M=+1$, and $F$ flips every bulk spin.
+\end{description}
+\textbf{Why not build P from the ground state?} For even $N$ the ground state is its own flip, $F\ket g=\ket g$. Two different members need $M\ne0$, and the lowest such pair is $M=\pm1$. For $N=4$ it is an excited pair.
+\medskip
+
+\textbf{Route:}\quad Hamiltonian $\to$ small blocks $\to$ states $\ket{\phi_a(t)}$ $\to$ $\Gamma_{ab}$ $\to$ cumulants $\to$ plots $\to$ error bound.\par\smallskip
+{\footnotesize Symmetries used: $M$ (conserved by every $H_a$), the flip $F$, and the reflection $R$ (site $j\to5-j$).\par}
+\end{frame}
+
+\begin{frame}{Example $N=4$. The full Hamiltonian}
+\footnotesize
+\[
+H=\underbrace{\sum_{j=1}^{3}\Bigl[\tfrac12\bigl(S_j^+S_{j+1}^-+S_j^-S_{j+1}^+\bigr)+\Delta S_j^zS_{j+1}^z\Bigr]}_{H_E}+g\,S_A^zS_1^z+g\,S_B^zS_4^z
+\]
+Six spins: a $64\times64$ matrix. $S_A^z$ and $S_B^z$ are conserved, so it splits into four $16\times16$ blocks, one per probe state $a=(a_A,a_B)$, with $s=+\tfrac12$ for $\ket0$ and $-\tfrac12$ for $\ket1$:
+\[
+H=\sum_a\ket a\bra a\otimes H_a,\qquad H_a=H_E+g\bigl(s_A^aS_1^z+s_B^aS_4^z\bigr)
+\]
+\begin{align*}
+H_{00}&=H_E+\tfrac g2(S_1^z+S_4^z), & H_{01}&=H_E+\tfrac g2(S_1^z-S_4^z),\\
+H_{11}&=H_E-\tfrac g2(S_1^z+S_4^z), & H_{10}&=H_E-\tfrac g2(S_1^z-S_4^z).
+\end{align*}
+Each $16\times16$ block conserves $M$ and splits again into sizes $1,4,6,4,1$ for $M=2,1,0,-1,-2$. \textbf{G needs only the $6\times6$ block, P only the two $4\times4$ blocks.}
+\smallskip
+
+\textbf{Two rules for the matrix elements of $H_E$}
+\begin{itemize}\setlength\itemsep{1pt}
+\item Diagonal: each bond gives $+\tfrac\Delta4$ if its spins are parallel, $-\tfrac\Delta4$ if antiparallel.
+\item Off-diagonal: each antiparallel bond is exchanged, with amplitude $\tfrac12$.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Example $N=4$, state G. The bulk in the $M=0$ sector}
+\footnotesize
+Six configurations, in three flip pairs (a bar means all spins flipped):
+\begin{center}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}lcccl@{}}
+\toprule
+State & bonds & diagonal & $(S_1^z,S_4^z)$ & $H_E$ exchanges it into ($\times\tfrac12$)\\
+\midrule
+$\ket{\mathsf a}=\ket{\uparrow\uparrow\downarrow\downarrow}$ & $+\,-\,+$ & $+\Delta/4$ & $(\tfrac12,-\tfrac12)$ & $\ket{\mathsf b}$\\
+$\ket{\mathsf b}=\ket{\uparrow\downarrow\uparrow\downarrow}$ & $-\,-\,-$ & $-3\Delta/4$ & $(\tfrac12,-\tfrac12)$ & $\ket{\mathsf a}+\ket{\mathsf c}+\ket{\bar{\mathsf c}}$\\
+$\ket{\mathsf c}=\ket{\uparrow\downarrow\downarrow\uparrow}$ & $-\,+\,-$ & $-\Delta/4$ & $(\tfrac12,\tfrac12)$ & $\ket{\mathsf b}+\ket{\bar{\mathsf b}}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Take $\ket{\mathsf x_\pm}=(\ket{\mathsf x}\pm\ket{\bar{\mathsf x}})/\sqrt2$. The flip-even and flip-odd states do not mix:
+\[
+H_E^{(+)}=\begin{pmatrix}\frac\Delta4&\frac12&0\\ \frac12&-\frac{3\Delta}4&1\\ 0&1&-\frac\Delta4\end{pmatrix}_{\mathsf a_+,\mathsf b_+,\mathsf c_+}
+\qquad
+H_E^{(-)}=\begin{pmatrix}\frac\Delta4&\frac12&0\\ \frac12&-\frac{3\Delta}4&0\\ 0&0&-\frac\Delta4\end{pmatrix}_{\mathsf a_-,\mathsf b_-,\mathsf c_-}
+\]
+\textbf{Where the $1$ comes from:} $H_E\ket{\mathsf b_+}=\tfrac12\ket{\mathsf a_+}+\tfrac12\cdot\tfrac{2}{\sqrt2}\bigl(\ket{\mathsf c}+\ket{\bar{\mathsf c}}\bigr)=\tfrac12\ket{\mathsf a_+}+\ket{\mathsf c_+}-\tfrac{3\Delta}4\ket{\mathsf b_+}$, once the diagonal term is included. For $\ket{\mathsf b_-}$ the two contributions to $\mathsf c$ cancel.
+\end{frame}
+
+\begin{frame}{Example $N=4$, state G. The ground state and the levels it can reach}
+\footnotesize
+\textbf{Ground state} $\ket g=g_{\mathsf a}\ket{\mathsf a_+}+g_{\mathsf b}\ket{\mathsf b_+}+g_{\mathsf c}\ket{\mathsf c_+}$. Its energy $E_0$ is the lowest root of $\det(H_E^{(+)}-E)=0$:
+\[
+\bigl(\tfrac\Delta4-E\bigr)\Bigl[\bigl(\tfrac{3\Delta}4+E\bigr)\bigl(\tfrac\Delta4+E\bigr)-1\Bigr]+\tfrac14\bigl(\tfrac\Delta4+E\bigr)=0
+\]
+The first and third rows then fix the amplitudes, up to normalization:
+\[
+g_{\mathsf a}=-\frac{g_{\mathsf b}}{2(\Delta/4-E_0)},\qquad g_{\mathsf c}=\frac{g_{\mathsf b}}{\Delta/4+E_0}.
+\]
+\textbf{Levels reached by the edge spins.} $S_1^z$ and $S_4^z$ turn $\mathsf x_+$ into $\mathsf x_-$, so only the three flip-odd levels appear:
+\[
+E_{\mathsf c}=-\tfrac\Delta4,\qquad E_\pm=-\tfrac\Delta4\pm\tfrac12\sqrt{\Delta^2+1}.
+\]
+\begin{center}
+\renewcommand{\arraystretch}{1.1}\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+ & $E_0$ & $g_{\mathsf a}$ & $g_{\mathsf b}$ & $g_{\mathsf c}$ & $w_-=E_--E_0$ & $w_{\mathsf c}=E_{\mathsf c}-E_0$ & $w_+=E_+-E_0$\\
+\midrule
+$\Delta=1$ & $-1.6160$ & $0.2113$ & $-0.7887$ & $0.5774$ & $0.6589$ & $1.3660$ & $2.0731$\\
+$\Delta=\tfrac32$ & $-1.8937$ & $0.1810$ & $-0.8214$ & $0.5409$ & $0.6173$ & $1.5187$ & $2.4201$\\
+\bottomrule
+\end{tabular}
+\end{center}
+At $\Delta=1$ these are exact numbers: $E_0=-\tfrac34-\tfrac{\sqrt3}2$, $g_{\mathsf c}=\tfrac1{\sqrt3}$, $g_{\mathsf a}=\tfrac12(1-\tfrac1{\sqrt3})$, $g_{\mathsf b}=-\tfrac12(1+\tfrac1{\sqrt3})$.
+\end{frame}
+
+\begin{frame}{Example $N=4$, state G. The four conditional Hamiltonians}
+\footnotesize
+\textbf{Edge fields.} In $\mathsf a,\mathsf b$ the edge spins are opposite; in $\mathsf c$ they are equal. Hence
+\[
+(S_1^z+S_4^z)\ket{\mathsf c_\pm}=\ket{\mathsf c_\mp},\qquad (S_1^z-S_4^z)\ket{\mathsf a_\pm}=\ket{\mathsf a_\mp},\quad (S_1^z-S_4^z)\ket{\mathsf b_\pm}=\ket{\mathsf b_\mp},
+\]
+and all other combinations give zero. Starting from $\ket g$, only these states are visited:
+\[
+H_{00}=\begin{pmatrix}\frac\Delta4&\frac12&0&0\\ \frac12&-\frac{3\Delta}4&1&0\\ 0&1&-\frac\Delta4&\frac g2\\ 0&0&\frac g2&-\frac\Delta4\end{pmatrix}_{\mathsf a_+,\mathsf b_+,\mathsf c_+,\mathsf c_-}
+\]
+\[
+H_{01}=\begin{pmatrix}\frac\Delta4+\frac g2&\frac12&0&0&0\\ \frac12&-\frac{3\Delta}4+\frac g2&\frac1{\sqrt2}&0&0\\ 0&\frac1{\sqrt2}&-\frac\Delta4&\frac1{\sqrt2}&0\\ 0&0&\frac1{\sqrt2}&-\frac{3\Delta}4-\frac g2&\frac12\\ 0&0&0&\frac12&\frac\Delta4-\frac g2\end{pmatrix}_{\mathsf a,\mathsf b,\mathsf c_+,\bar{\mathsf b},\bar{\mathsf a}}
+\]
+$H_{11}$ and $H_{10}$ follow with $g\to-g$. Two consequences:
+\begin{itemize}\setlength\itemsep{1pt}
+\item \textbf{Equal probes} ($00$, $11$) leak only into $\mathsf c_-$. The sign of $g$ only changes the sign of that amplitude.
+\item \textbf{Opposite probes} ($01$, $10$) tilt the chain $\mathsf a$--$\mathsf b$--$\mathsf c_+$--$\bar{\mathsf b}$--$\bar{\mathsf a}$ one way or the other.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Example $N=4$, state G. The time-dependent states}
+\footnotesize
+Two vectors contain everything:
+\[
+x(t)=e^{-iH_{00}t}\bigl(g_{\mathsf a},g_{\mathsf b},g_{\mathsf c},0\bigr)^T,\qquad u(t)=e^{-iH_{01}t}\bigl(\tfrac{g_{\mathsf a}}{\sqrt2},\tfrac{g_{\mathsf b}}{\sqrt2},g_{\mathsf c},\tfrac{g_{\mathsf b}}{\sqrt2},\tfrac{g_{\mathsf a}}{\sqrt2}\bigr)^T.
+\]
+\vspace{-8pt}
+\begin{align*}
+\ket{\phi_{00}}&=x_1\ket{\mathsf a_+}+x_2\ket{\mathsf b_+}+x_3\ket{\mathsf c_+}+x_4\ket{\mathsf c_-}, & \ket{\phi_{01}}&=u_1\ket{\mathsf a}+u_2\ket{\mathsf b}+u_3\ket{\mathsf c_+}+u_4\ket{\bar{\mathsf b}}+u_5\ket{\bar{\mathsf a}},\\
+\ket{\phi_{11}}&=x_1\ket{\mathsf a_+}+x_2\ket{\mathsf b_+}+x_3\ket{\mathsf c_+}-x_4\ket{\mathsf c_-}, & \ket{\phi_{10}}&=u_5\ket{\mathsf a}+u_4\ket{\mathsf b}+u_3\ket{\mathsf c_+}+u_2\ket{\bar{\mathsf b}}+u_1\ket{\bar{\mathsf a}}.
+\end{align*}
+\textbf{Probes and bulk together:}\quad $\ket{\Psi(t)}=\tfrac12\bigl[\ket{00}\ket{\phi_{00}}+\ket{01}\ket{\phi_{01}}+\ket{10}\ket{\phi_{10}}+\ket{11}\ket{\phi_{11}}\bigr]$.
+\medskip
+
+\textbf{Explicitly}, with the eigenvectors $\xi_n$ and energies $\varepsilon_n$ of each block, $x(t)=\sum_ne^{-i\varepsilon_nt}\,\xi_n\,(\xi_n\!\cdot x(0))$. For $\Delta=1$:
+\begin{center}
+\renewcommand{\arraystretch}{1.05}\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+ & lowest level of the block & weight in it\\
+\midrule
+$x(t)\simeq$ & $e^{1.61664\,it}\,(0.2111,\,-0.7881,\,0.5774,\,-0.0211)$ & $0.9996$\\
+$u(t)\simeq$ & $e^{1.61852\,it}\,(0.1343,\,-0.5154,\,0.5745,\,-0.5964,\,0.1640)$ & $0.9963$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{The bulk hardly moves; it mainly collects a phase.} The two energies differ by $0.00188$: this is $J_{\rm eff}/2$.
+\end{frame}
+
+\begin{frame}{Example $N=4$, state G. The full $\Gamma_{ab}$}
+\footnotesize
+Insert the four states into $\Gamma_{ab}=\langle\phi_b|\phi_a\rangle$. In the order $00,01,10,11$:
+\[
+\boxed{\;\Gamma(t)=\begin{pmatrix}1&z&z&r\\ z^*&1&s&z^*\\ z^*&s&1&z^*\\ r&z&z&1\end{pmatrix}\;}
+\qquad \rho_{AB}(t)=\tfrac14\Gamma(t)
+\]
+\vspace{-6pt}
+\begin{align*}
+r&=\langle\phi_{11}|\phi_{00}\rangle=|x_1|^2+|x_2|^2+|x_3|^2-|x_4|^2=1-2|x_4|^2,\\
+s&=\langle\phi_{10}|\phi_{01}\rangle=1-|u_1-u_5|^2-|u_2-u_4|^2,\\
+z&=\langle\phi_{01}|\phi_{00}\rangle=\tfrac1{\sqrt2}\bigl[x_1(u_1+u_5)^*+x_2(u_2+u_4)^*\bigr]+x_3u_3^*.
+\end{align*}
+\textbf{Why one $z$ fills eight entries:} $R$ exchanges $01\leftrightarrow10$ and $F$ maps $a\to\bar a$, and $\ket g$ is unchanged by both. \textbf{Negativity} (the exact formula of part 6 needs exactly these two symmetries):
+\[
+\mathcal N=\tfrac14\Bigl[\sqrt{(\ell_{00}-\ell_{01})^2+4D^2}-(\ell_{00}+\ell_{01})\Bigr]_+,\quad
+\begin{aligned}\ell_{00}&=\tfrac{1-r}2=|x_4|^2,\\ \ell_{01}&=\tfrac{1-s}2,\quad D=|\operatorname{Im}z|.\end{aligned}
+\]
+\begin{itemize}\setlength\itemsep{1pt}
+\item \textbf{Records:} $\ell_{00}$ is the probability of finding the bulk in $\mathsf c_-$; $\ell_{01}$ of finding it in $\mathsf a_-$ or $\mathsf b_-$. At $\Delta=1$ they never exceed $0.0018$ and $0.0149$.
+\item \textbf{Signal:} $z\simeq e^{-i\Phi/2}$ turns slowly, and $D\simeq|\sin(\Phi/2)|$ reaches almost $1$.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Example $N=4$, state G. The cumulant expansion}
+\footnotesize
+\textbf{First cumulant:} $\langle g|S_1^z|g\rangle=\langle g|S_4^z|g\rangle=0$, because $S^z$ is flip-odd. \textbf{Second cumulant:} insert the three levels $m$, with $v_m=\langle m|S_1^z|g\rangle$, $(\alpha_\pm,\beta_\pm)$ the $\mathsf a_-,\mathsf b_-$ components of the $E_\pm$ levels:
+\[
+v_{\mathsf c}=\tfrac12g_{\mathsf c},\qquad v_\pm=\tfrac12(g_{\mathsf a}\alpha_\pm+g_{\mathsf b}\beta_\pm);\qquad
+\langle\mathsf c_-|S_4^z|g\rangle=+v_{\mathsf c},\quad \langle\pm|S_4^z|g\rangle=-v_\pm .
+\]
+The double time integrals are elementary for each level:
+\[
+C_{11}=C_{44}=\sum_mv_m^2\,\frac{4\sin^2(w_mt/2)}{w_m^2},\qquad
+I_{14}=\sum_m\sigma_mv_m^2\Bigl[\frac{2t}{w_m}-\frac{2\sin w_mt}{w_m^2}\Bigr],\quad \sigma_{\mathsf c}=+1,\ \sigma_\pm=-1 .
+\]
+$C_{14}$ is $C_{11}$ with the signs $\sigma_m$ inside the sum. \textbf{Now combine them for each pair of probe states.} With $\xi_j=s_j^a-s_j^b$ and $\bar\xi_j=s_j^a+s_j^b$,
+\[
+\ln\Gamma^{(2)}_{ab}=-\tfrac{g^2}2\sum_{jk}\xi_j\xi_kC_{jk}+\tfrac{i g^2}2\sum_{jk}\xi_j\bar\xi_kI_{jk}.
+\]
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lccl@{}}
+\toprule
+$a,b$ & $(\xi_1,\xi_4)$ & $(\bar\xi_1,\bar\xi_4)$ & $\ln\Gamma^{(2)}_{ab}$\\
+\midrule
+$00,11$ & $(1,1)$ & $(0,0)$ & $-g^2(C_{11}+C_{14})$: only $\mathsf c$ survives\\
+$01,10$ & $(1,-1)$ & $(0,0)$ & $-g^2(C_{11}-C_{14})$: only $\pm$ survive\\
+$00,01$ & $(0,1)$ & $(1,0)$ & $-\tfrac{g^2}2C_{44}+\tfrac{ig^2}2I_{41}$, with $I_{41}=I_{14}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{frame}
+
+\begin{frame}{Example $N=4$, state G. $\Gamma_{ab}$ with two cumulants}
+\footnotesize
+\[
+\boxed{\;
+\begin{aligned}
+r_2&=\exp\Bigl[-8g^2v_{\mathsf c}^2\tfrac{\sin^2(w_{\mathsf c}t/2)}{w_{\mathsf c}^2}\Bigr], &
+s_2&=\exp\Bigl[-8g^2\sum_\pm v_\pm^2\tfrac{\sin^2(w_\pm t/2)}{w_\pm^2}\Bigr],\\
+z_2&=e^{-\frac{g^2}2C_{11}(t)}\,e^{-i\Phi(t)/2}, & \Phi(t)&=-g^2I_{14}(t)=J_{\rm eff}t+\text{bounded oscillation}
+\end{aligned}\;}
+\]
+\[
+J_{\rm eff}=2g^2\Bigl[\frac{v_-^2}{w_-}+\frac{v_+^2}{w_+}-\frac{v_{\mathsf c}^2}{w_{\mathsf c}}\Bigr]
+\]
+\begin{center}
+\renewcommand{\arraystretch}{1.02}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+ & $v_-^2$ & $v_{\mathsf c}^2$ & $v_+^2$ & $J_{\rm eff}/g^2$ & $\pi/J_{\rm eff}$\\
+\midrule
+$\Delta=1$ & $0.1638$ & $0.0833$ & $0.0028$ & $0.3780$ & $831/J$\\
+$\Delta=\tfrac32$ & $0.1758$ & $0.0731$ & $0.0010$ & $0.4742$ & $662/J$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Compare with the exact result.} $1-r_2\simeq8g^2v_{\mathsf c}^2\sin^2(\cdot)/w_{\mathsf c}^2$ is the small leak into $\mathsf c_-$, and $\Phi$ carries the energy difference of the two blocks, computed to order $g^2$.\par
+\end{frame}
+
+\begin{frame}{Example $N=4$, state G. Two full peaks, exact and approximate}
+\label{fr:ex4_plotG}
+\centering
+\longlegend\\[1pt]
+\begin{tikzpicture}
+\begin{groupplot}[longt,height=1.6cm,xmin=0,group style={group size=2 by 2,horizontal sep=1.35cm,vertical sep=.95cm,xlabels at=edge bottom},xlabel={$Jt/10^3$},xlabel style={yshift=4pt}]
+\nextgroupplot[title={State G, $\Delta=1$},xmax=3.325]
+\addplot[onsetN!45,line width=1.9pt] table[x expr=\thisrow{t}/1000,y=exact]{long_time/n4_ground_d10.dat};
+\addplot[onsetT,dashed] table[x expr=\thisrow{t}/1000,y=cum]{long_time/n4_ground_d10.dat};
+\nextgroupplot[title={State G, $\Delta=\tfrac32$},xmax=2.65]
+\addplot[onsetN!45,line width=1.9pt] table[x expr=\thisrow{t}/1000,y=exact]{long_time/n4_ground_d15.dat};
+\addplot[onsetT,dashed] table[x expr=\thisrow{t}/1000,y=cum]{long_time/n4_ground_d15.dat};
+\nextgroupplot[title={error in $\mathcal N$ and its bound, $\Delta=1$},xmax=3.325,ymax=.055,ytick={0,.025,.05},yticklabels={0,0.025,0.05},scaled y ticks=false,ylabel={}]
+\addplot[accent,line width=.4pt] table[x expr=\thisrow{t}/1000,y=err]{long_time/n4_ground_d10.dat};
+\addplot[brick,dashdotted] table[x expr=\thisrow{t}/1000,y=bound]{long_time/n4_ground_d10.dat};
+\nextgroupplot[title={error in $\mathcal N$ and its bound, $\Delta=\tfrac32$},xmax=2.65,ymax=.055,ytick={0,.025,.05},yticklabels={0,0.025,0.05},scaled y ticks=false,ylabel={}]
+\addplot[accent,line width=.4pt] table[x expr=\thisrow{t}/1000,y=err]{long_time/n4_ground_d15.dat};
+\addplot[brick,dashdotted] table[x expr=\thisrow{t}/1000,y=bound]{long_time/n4_ground_d15.dat};
+\end{groupplot}
+\end{tikzpicture}
+\par\smallskip\raggedright\footnotesize
+\textcolor{accent}{Solid}: true error. \textcolor{brick}{Dash-dotted}: rigorous bound, derived on slide~\ref{fr:ex4_bound}.
+\begin{itemize}\setlength\itemsep{1pt}
+\item \textbf{Both peaks reach $\mathcal N=0.4998$--$0.5000$}: $Jt\simeq834,\,2501$ ($\Delta=1$) and $667,\,1989$ ($\Delta=\tfrac32$).
+\item \textbf{Largest error:} $0.009$ and $0.010$ during the first peak, $0.017$ and $0.019$ during the second.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Example $N=4$, state P. The member with $M=+1$}
+\footnotesize
+\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}%
+One down spin: $\ket j$ has $\downarrow$ at site $j$. The two rules for $H_E$ give
+\[
+H_E=\begin{pmatrix}\frac\Delta4&\frac12&0&0\\ \frac12&-\frac\Delta4&\frac12&0\\ 0&\frac12&-\frac\Delta4&\frac12\\ 0&0&\frac12&\frac\Delta4\end{pmatrix}_{\ket1,\ket2,\ket3,\ket4}
+\qquad
+\begin{aligned}&\ket{A_1}=\tfrac{\ket1-\ket4}{\sqrt2},\ \ \ket{A_2}=\tfrac{\ket2-\ket3}{\sqrt2}\ \ \text{(reflection-odd)}\\[2pt]
+&\ket{B_1}=\tfrac{\ket1+\ket4}{\sqrt2},\ \ \ket{B_2}=\tfrac{\ket2+\ket3}{\sqrt2}\ \ \text{(reflection-even)}\end{aligned}
+\]
+\[
+H_E^{\rm odd}=\begin{pmatrix}\frac\Delta4&\frac12\\ \frac12&-\frac\Delta4-\frac12\end{pmatrix}\qquad
+H_E^{\rm even}=\begin{pmatrix}\frac\Delta4&\frac12\\ \frac12&-\frac\Delta4+\frac12\end{pmatrix}\qquad
+\begin{aligned}E^{\rm odd}&=-\tfrac14\mp\tfrac14\sqrt{(\Delta+1)^2+4}\\ E^{\rm even}&=+\tfrac14\mp\tfrac14\sqrt{(\Delta-1)^2+4}\end{aligned}
+\]
+\textbf{The lowest level is reflection-odd.} With $w_o=\tfrac12\sqrt{(\Delta+1)^2+4}$, the gap to the other odd level:
+\[
+\ket e=\sqrt p\,\ket{A_1}-\sqrt{1-p}\,\ket{A_2},\qquad p=\tfrac12\Bigl(1-\frac{\Delta+1}{2w_o}\Bigr),\qquad E_e=-\tfrac14-\tfrac{w_o}2 .
+\]
+\textbf{The edges are polarized:} $S_1^z=\tfrac12-\ket1\bra1$, so $m=\langle e|S_1^z|e\rangle=\langle e|S_4^z|e\rangle=\tfrac12-\tfrac p2$.
+\begin{center}
+\renewcommand{\arraystretch}{1.02}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+ & $E_e$ & $\sqrt p$ & $\sqrt{1-p}$ & $m$ & $\pi/(gm)$\\
+\midrule
+$\Delta=1$ & $-0.9571$ & $0.3827$ & $0.9239$ & $0.4268$ & $73.6/J$\\
+$\Delta=\tfrac32$ & $-1.0504$ & $0.3310$ & $0.9436$ & $0.4452$ & $70.6/J$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{frame}
+
+\begin{frame}{Example $N=4$, state P. Conditional Hamiltonians and states}
+\footnotesize
+\textbf{Equal probes} keep the reflection symmetry, so two states suffice. \textbf{Opposite probes} need all four:
+\[
+H_{00}=\begin{pmatrix}\frac\Delta4&\frac12\\ \frac12&-\frac\Delta4-\frac12+\frac g2\end{pmatrix}_{A_1,A_2}\qquad
+H_{01}=\begin{pmatrix}\frac\Delta4-\frac g2&\frac12&0&0\\ \frac12&-\frac\Delta4&\frac12&0\\ 0&\frac12&-\frac\Delta4&\frac12\\ 0&0&\frac12&\frac\Delta4+\frac g2\end{pmatrix}_{\ket1,\ket2,\ket3,\ket4}
+\]
+$H_{11}$ and $H_{10}$ have $g\to-g$. With $c=(\sqrt p,-\sqrt{1-p})$ define
+\[
+f(t)=e^{-iH_{00}t}c^T,\qquad f'(t)=e^{-iH_{11}t}c^T,\qquad u(t)=e^{-iH_{01}t}\tfrac1{\sqrt2}(c_1,c_2,-c_2,-c_1)^T .
+\]
+\textbf{Member $M=+1$:}
+\begin{align*}
+\ket{e_{00}}&=f_1\ket{A_1}+f_2\ket{A_2}, & \ket{e_{01}}&=\textstyle\sum_ju_j\ket j,\\
+\ket{e_{11}}&=f'_1\ket{A_1}+f'_2\ket{A_2}, & \ket{e_{10}}&=-\textstyle\sum_ju_{5-j}\ket j .
+\end{align*}
+\textbf{Full parity state.} Flipping the bulk is the same as flipping both probes, $FH_aF=H_{\bar a}$, so
+\[
+\boxed{\ \ket{\phi_a(t)}=e^{-iH_at}\ket P=\tfrac1{\sqrt2}\bigl(\ket{e_a(t)}+F\ket{e_{\bar a}(t)}\bigr)\ }\qquad \ket{\Psi(t)}=\tfrac12\sum_a\ket a\ket{\phi_a(t)}
+\]
+For example $\ket{\phi_{00}}=\tfrac1{\sqrt2}\bigl[f_1\ket{A_1}+f_2\ket{A_2}+f'_1F\ket{A_1}+f'_2F\ket{A_2}\bigr]$: the two halves carry \emph{different} phases,
+$e^{0.9147\,it}$ and $e^{1.0000\,it}$ for $\Delta=1$. Their difference is the local rotation, $2gm\simeq0.0854$.
+\end{frame}
+
+\begin{frame}{Example $N=4$, state P. The full $\Gamma_{ab}$}
+\footnotesize
+\textbf{One member.} Its overlaps $\Gamma^{+}_{ab}=\langle e_b|e_a\rangle$ involve four numbers:
+\begin{align*}
+z_1&=\langle e_{01}|e_{00}\rangle=\tfrac1{\sqrt2}\bigl[f_1(u_1-u_4)^*+f_2(u_2-u_3)^*\bigr], & r_1&=\langle e_{11}|e_{00}\rangle=f_1f_1'^*+f_2f_2'^*,\\
+q_1&=\langle e_{11}|e_{01}\rangle=\tfrac1{\sqrt2}\bigl[(u_1-u_4)f_1'^*+(u_2-u_3)f_2'^*\bigr], & s&=\langle e_{10}|e_{01}\rangle=-2\operatorname{Re}(u_1u_4^*+u_2u_3^*).
+\end{align*}
+\textbf{Both members.} $\langle\phi_b|\phi_a\rangle$ has four pieces. The cross terms vanish, because $\ket{e_a}$ has $M=1$ and $F\ket{e_{\bar b}}$ has $M=-1$:
+\[
+\Gamma_{ab}=\tfrac12\bigl(\Gamma^+_{ab}+\Gamma^+_{\bar a\bar b}\bigr).
+\]
+\[
+\boxed{\;\Gamma=\begin{pmatrix}1&z&z&r\\ z^*&1&s&z^*\\ z^*&s&1&z^*\\ r&z&z&1\end{pmatrix},\qquad z=\tfrac12(z_1+q_1^*),\quad r=\operatorname{Re}r_1\;}
+\]
+\begin{itemize}\setlength\itemsep{2pt}
+\item \textbf{Same form as for state G}, so the same negativity formula holds.
+\item \textbf{New physics in $z$ and $r$.} To leading order $z_1\simeq e^{-i\theta}e^{-i\Phi/2}$ and $q_1^*\simeq e^{+i\theta}e^{-i\Phi/2}$, with $\theta=gmt$: opposite local rotations, \emph{equal} entangling phase. Hence
+\[
+z\simeq\cos\theta\,e^{-i\Phi/2},\qquad r\simeq\cos2\theta,\qquad s\simeq1 .
+\]
+\item When $\theta=\tfrac\pi2$, $z=0$ and nothing is entangled. When $\theta=\pi,2\pi,\dots$ the local rotations cancel and $D=|\sin(\Phi/2)|$ again.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Example $N=4$, state P. Cumulants in each $M$ sector, then average}
+\footnotesize
+\textbf{First cumulant} in sector $M=\pm1$: $\ \kappa^{(\pm)}_{1,ab}=\mp i\,gmt\,\bigl[(s_A^a+s_B^a)-(s_A^b+s_B^b)\bigr]$. It is $\mp i\theta$ for $z$, $\mp2i\theta$ for $r$, $0$ for $s$.
+\smallskip
+
+\textbf{Second cumulant}, the same in both sectors. From $\ket e$ the edge spins reach one odd level ($o$, equal signs at sites 1 and 4) and two even levels ($\pm$, opposite signs):
+\[
+v_o=\frac1{4w_o},\qquad v_\pm=-\sqrt{\tfrac p2}\,\langle\pm|1\rangle,\qquad w_\pm=\tfrac14\pm\tfrac14\sqrt{(\Delta-1)^2+4}-E_e .
+\]
+So the formulas of state G hold with $\mathsf c\to o$. \textbf{Averaging the two sectors} only adds the cosines:
+\[
+\boxed{\;
+z_2=\cos\theta\;e^{-\frac{g^2}2C_{11}}e^{-i\Phi/2},\qquad
+r_2=\cos2\theta\;e^{-8g^2v_o^2\sin^2(w_ot/2)/w_o^2},\qquad
+s_2=\text{as for state G}\;}
+\]
+Dropping the tiny bulk oscillations leaves a formula for the whole plot:
+\[
+\mathcal N\simeq\tfrac14\Bigl[\sqrt{\sin^4\theta+4\cos^2\theta\,\sin^2(\Phi/2)}-\sin^2\theta\Bigr],\qquad \theta=gmt,\quad \Phi\simeq J_{\rm eff}t .
+\]
+\begin{center}
+\renewcommand{\arraystretch}{1.02}
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+ & $w_-$ & $w_o$ & $w_+$ & $v_-^2$ & $v_o^2$ & $v_+^2$ & $J_{\rm eff}/g^2$ & $\pi/J_{\rm eff}$\\
+\midrule
+$\Delta=1$ & $0.7071$ & $1.4142$ & $1.7071$ & $0.0183$ & $0.0313$ & $0.0183$ & $0.0290$ & $10822/J$\\
+$\Delta=\tfrac32$ & $0.7850$ & $1.6008$ & $1.8158$ & $0.0104$ & $0.0244$ & $0.0170$ & $0.0147$ & $21369/J$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Two clocks:} fast revivals every $\pi/(gm)\simeq70/J$, under a slow envelope of duration $2\pi/J_{\rm eff}$.
+\end{frame}
+
+\begin{frame}{Example $N=4$, state P. Exact evolution and the corrected approximation}
+\label{fr:ex4_plotP}
+\centering
+{\scriptsize\textcolor{onsetN!45}{\rule[1.5pt]{14pt}{2pt}}\ exact evolution\qquad
+  \textcolor{onsetT}{\rule[2pt]{4pt}{1pt}\,\rule[2pt]{4pt}{1pt}\,\rule[2pt]{4pt}{1pt}}\ two cumulants in each $M$ sector, then average}\\[1pt]
+\begin{tikzpicture}
+\begin{groupplot}[longt,height=1.25cm,xmin=0,group style={group size=2 by 2,horizontal sep=1.35cm,vertical sep=1.15cm},xlabel style={yshift=5pt},scaled y ticks=false]
+\nextgroupplot[title={first two revivals, $\Delta=1$},xmax=184,ymax=0.0125,ytick={0,.005,.01},yticklabel style={/pgf/number format/fixed,/pgf/number format/precision=4},xlabel={$Jt$}]
+\addplot[onsetN!45,line width=1.9pt] table[x=t,y=exact]{long_time/n4_revivals_d10.dat};
+\addplot[onsetT,dashed] table[x=t,y=cum]{long_time/n4_revivals_d10.dat};
+\nextgroupplot[title={first two revivals, $\Delta=\tfrac32$},xmax=176,ymax=0.0062,ytick={0,.0025,.005},yticklabel style={/pgf/number format/fixed,/pgf/number format/precision=4},xlabel={$Jt$}]
+\addplot[onsetN!45,line width=1.9pt] table[x=t,y=exact]{long_time/n4_revivals_d15.dat};
+\addplot[onsetT,dashed] table[x=t,y=cum]{long_time/n4_revivals_d15.dat};
+\nextgroupplot[title={height of every revival, $\Delta=1$},xmax=43.3,xlabel={$Jt/10^3$}]
+\addplot[onsetN!45,line width=1.9pt] table[x expr=\thisrow{t}/1000,y=exact]{long_time/n4_parity_d10.dat};
+\addplot[onsetT,dashed] table[x expr=\thisrow{t}/1000,y=cum]{long_time/n4_parity_d10.dat};
+\nextgroupplot[title={height of every revival, $\Delta=\tfrac32$},xmax=85.5,xlabel={$Jt/10^3$}]
+\addplot[onsetN!45,line width=1.9pt] table[x expr=\thisrow{t}/1000,y=exact]{long_time/n4_parity_d15.dat};
+\addplot[onsetT,dashed] table[x expr=\thisrow{t}/1000,y=cum]{long_time/n4_parity_d15.dat};
+\end{groupplot}
+\end{tikzpicture}
+\par\smallskip\raggedright\footnotesize
+\begin{itemize}\setlength\itemsep{1pt}
+\item \textbf{Top:} two fast peaks, low because $\Phi$ has hardly grown. Errors: at most $2.2\times10^{-4}$ and $1.0\times10^{-4}$.
+\item \textbf{Bottom:} the two slow peaks, $\mathcal N\simeq0.4996$--$0.4999$. Between revivals, $\mathcal N=0$.
+\item \textbf{Largest error at any time:} $0.036$ and $0.047$ in the first slow peak, $0.092$ and $0.122$ in the second.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Example $N=4$. Why the error is bounded (1): what is left out}
+\footnotesize
+\textbf{Exact.} In each block, the state stays almost entirely in \emph{one} exact level $\varepsilon_a$, because the edge fields are weak compared with the gaps (check A, slide~\ref{fr:eigenchecks}). So every overlap is one rotating term plus a small remainder:
+\[
+\Gamma_{ab}=W_{ab}\,e^{-i(\varepsilon_a-\varepsilon_b)t}+\text{(remainder)},\qquad 1-W_{ab}=O(g^2/w^2).
+\]
+\textbf{Two cumulants.} The same rotating term, with energies to second order, times a factor that only oscillates:
+\[
+\Gamma^{(2)}_{ab}=e^{-i(\varepsilon_a^{(2)}-\varepsilon_b^{(2)})t}\bigl[1+O(g^2/w^2)\bigr],\qquad
+\varepsilon_a^{(2)}=E+gm(s_A^a+s_B^a)-g^2\sum_m\frac{|\langle m|s_A^aS_1^z+s_B^aS_4^z|\psi\rangle|^2}{w_m},\quad \psi=g\text{ or }e.
+\]
+\textbf{Subtract.} The oscillating parts never grow. Only the energy error accumulates, and only linearly (check B there):
+\[
+\boxed{\;|\Gamma_{ab}-\Gamma^{(2)}_{ab}|\le A_{ab}+\delta\omega_{ab}\,t,\qquad \delta\omega_{ab}=\bigl|(\varepsilon_a-\varepsilon_a^{(2)})-(\varepsilon_b-\varepsilon_b^{(2)})\bigr|\;}
+\]
+\begin{itemize}\setlength\itemsep{2pt}
+\item \textbf{State G:} $F$ gives $\varepsilon_a(g)=\varepsilon_a(-g)$, so there is no $g^3$ term and $\delta\omega=O(g^4)$. For $r$ and $s$, $\varepsilon_{00}=\varepsilon_{11}$ and $\varepsilon_{01}=\varepsilon_{10}$: \textbf{no drift at all}.
+\item \textbf{State P:} one member has $\varepsilon_a(g)\ne\varepsilon_a(-g)$, so $\delta\omega=O(g^3)$. Here it is known in closed form:
+\[
+\varepsilon_{00}(g)=-\tfrac14+\tfrac g4-\tfrac14\sqrt{(\Delta+1-g)^2+4},\qquad \varepsilon_{11}(g)=\varepsilon_{00}(-g).
+\]
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Example $N=4$. Why the error is bounded (2): from $\Gamma$ to $\mathcal N$}
+\label{fr:ex4_bound}
+\footnotesize
+\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}%
+$\mathcal N=\max(0,-\lambda_{\min}(\rho_{AB}^{T_B}))$. An eigenvalue cannot move by more than the norm of the change (Weyl), and the partial transpose only reorders entries. Counting 8 entries $z$, 2 of $r$ and 2 of $s$:
+\[
+\boxed{\;|\mathcal N-\mathcal N_2|\le\tfrac14\|\Gamma-\Gamma^{(2)}\|_F=\tfrac14\sqrt{8|\delta z|^2+2(\delta r)^2+2(\delta s)^2}\;}\qquad |\delta z|\le A_z+\delta\omega_z t,\ \text{etc.}
+\]
+\vspace{-10pt}
+\begin{center}
+\renewcommand{\arraystretch}{1.0}\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & G, $\Delta=1$ & G, $\Delta=\tfrac32$ & P, $\Delta=1$ & P, $\Delta=\tfrac32$\\
+\midrule
+constants $A_z$, $A_r$, $A_s$ & .021, .007, .060 & .025, .005, .073 & .003, .003, .007 & .002, .002, .004\\
+drift $\delta\omega_z/J$ & $7.8\times10^{-6}$ & $1.2\times10^{-5}$ & $5.5\times10^{-6}$ & $3.7\times10^{-6}$\\
+drift $\delta\omega_r/J$ & $0$ & $0$ & $1.1\times10^{-5}$ & $7.4\times10^{-6}$\\
+\midrule
+end of the first slow peak, $Jt$ & 1662 & 1325 & 21644 & 42738\\
+\quad largest error\,/\,bound & 0.009\,/\,0.032 & 0.010\,/\,0.038 & 0.036\,/\,0.122 & 0.047\,/\,0.160\\
+end of the second slow peak, $Jt$ & 3324 & 2650 & 43289 & 85477\\
+\quad largest error\,/\,bound & 0.017\,/\,0.040 & 0.019\,/\,0.047 & 0.092\,/\,0.241 & 0.122\,/\,0.319\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}\setlength\itemsep{1pt}
+\item \textbf{State G:} peaks at $t\sim J/g^2$, drift $\sim g^4/J^3$, so the drift adds only $O(g^2/J^2)$.
+\item \textbf{State P:} over the first two fast revivals the bound is only $4.0\times10^{-3}$ and $2.3\times10^{-3}$. Its slow peaks take 13--32 times longer, so the drift adds up.
+\item \textbf{What would break it:} a coupled level within about $g$ of the initial one.
+\end{itemize}
 \end{frame}
 
 % ===================================================================
