@@ -68,8 +68,8 @@ Two cumulants & good, slow phase drift & accurate, error $\propto g^4$\\
 \end{center}
 \begin{enumerate}\setlength\itemsep{2pt}
 \item \textbf{The equation.} The probes obey an exact time-local master equation with three rates.
-\item \textbf{Long times.} A Markovian equation explains the negativity.
-\item \textbf{Birth.} For an \emph{excited} state, $N=6$ to $16$, no equation with $\gamma_k\ge0$ works. Two cumulants do.
+\item \textbf{Long times.} A unitary evolution with a constant Ising coupling explains the negativity.
+\item \textbf{Birth.} For an \emph{excited} state, $N=6$ to $16$, no equation with $\gamma_k\ge0$ gives the probe state. Two cumulants do.
 \end{enumerate}
 {\footnotesize Here \textbf{Markovian} means: all rates of the time-local master equation are non-negative at all times.\par}
 \end{frame}
@@ -103,7 +103,7 @@ r&=\Gamma_{00,11}\ \text{(real)}\\ s&=\Gamma_{01,10}\ \text{(real)}\\ z&=|z|\,e^
 \small
 As long as no overlap vanishes, the probes obey, exactly,
 \[
-\boxed{\;\dot\rho=-i\bigl[\dot\Phi(t)\,S_A^zS_B^z,\rho\bigr]+\sum_{k=+,-,3}\gamma_k(t)\Bigl(G_k\rho G_k-\tfrac12\{G_k^2,\rho\}\Bigr)\;}
+\boxed{\;\dot\rho=-i\bigl[\dot\Phi(t)\,S_A^zS_B^z,\rho\bigr]+\sum_{k=+,-,0}\gamma_k(t)\Bigl(G_k\rho G_k-\tfrac12\{G_k^2,\rho\}\Bigr)\;}
 \]
 \begin{center}
 \renewcommand{\arraystretch}{1.35}
@@ -113,13 +113,13 @@ Channel & Operator & Exact rate & What it damps\\
 \midrule
 common & $G_+=(S_A^z+S_B^z)/\sqrt2$ & $\gamma_+=-\dot r/r$ & the coherence $r$\\
 relative & $G_-=(S_A^z-S_B^z)/\sqrt2$ & $\gamma_-=-\dot s/s$ & the coherence $s$\\
-joint & $G_3=2S_A^zS_B^z$ & $\gamma_3=\tfrac12\bigl(\tfrac{\dot r}r+\tfrac{\dot s}s\bigr)-2\,\tfrac{d}{dt}\ln|z|$ & only $z$\\
+joint & $G_0=2S_A^zS_B^z$ & $\gamma_0=\tfrac12\bigl(\tfrac{\dot r}r+\tfrac{\dot s}s\bigr)-2\,\tfrac{d}{dt}\ln|z|$ & only $z$\\
 \bottomrule
 \end{tabular}
 \end{center}
 \begin{itemize}\setlength\itemsep{2pt}
 \item \textbf{The equation is unique.} The overlaps fix every rate, so there is no freedom to trade one form for another.
-\item \textbf{Two cumulants} give $\gamma_\pm=g^2(\dot C_{11}\pm\dot C_{1N})$, $\gamma_3=0$ and $\dot\Phi=-g^2\dot I_{1N}$.
+\item \textbf{Two cumulants} give $\gamma_\pm=g^2(\dot C_{11}\pm\dot C_{1N})$, $\gamma_0=0$ and $\dot\Phi=-g^2\dot I_{1N}$.
 \end{itemize}
 {\footnotesize Derivation: slides~\ref{a:tcl}--\ref{a:tcl2}. $C_{jk}$ is the edge noise and $I_{jk}$ the edge response, as in the 18 December deck.\par}
 \end{frame}
@@ -143,24 +143,29 @@ So the test is simple: \textbf{watch the coherences, not only the negativity.}\p
 {\footnotesize Why this holds for any equation with $\gamma_k\ge0$: slide~\ref{a:cp}.\par}
 \end{frame}
 
-\begin{frame}{2. Long times: a Markovian equation is enough}
+\begin{frame}{2. Long times: an effective unitary evolution is enough}
 \label{m:jeff}
-\small
-An isolated level $\ket k$ has discrete gaps $w_m=E_m-E_k$. With $v_{jm}=\bra mS_j^z\ket k$, two cumulants give
+\footnotesize\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}%
+\textbf{Full second-order equation.} It is not unitary. With gaps $w_m=E_m-E_k$ and $v_{jm}=\bra mS_j^z\ket k$,
 \[
-\underbrace{C_{11}(t)=\sum_mv_{1m}^2\frac{4\sin^2(w_mt/2)}{w_m^2}}_{\text{noise: stays bounded}}\qquad
+\dot\rho=-i\bigl[\dot\Phi(t)\,S_A^zS_B^z,\rho\bigr]+\sum_{k=\pm}\gamma_k(t)\Bigl(G_k\rho G_k-\tfrac12\{G_k^2,\rho\}\Bigr),\qquad
+\gamma_\pm=4g^2\sum_{m\in\pm}v_{1m}^2\,\frac{\sin w_mt}{w_m}.
+\]
+\textbf{What accumulates over time?} Here $m\in\pm$ are the levels that feed the common or the relative channel.
+\[
+\underbrace{\int_0^t\!\gamma_\pm\,dt'=4g^2\sum_{m\in\pm}v_{1m}^2\,\frac{1-\cos w_mt}{w_m^2}}_{\text{noise: stays bounded}}\qquad
 \underbrace{\Phi(t)=J_{\rm eff}\,t+2g^2\sum_mv_{1m}v_{Nm}\frac{\sin w_mt}{w_m^2}}_{\text{Ising phase: keeps growing}}
 \]
-Keep only what grows. All rates drop out:
+\textbf{Unitary limit.} Keep only the part that grows:
 \[
-\boxed{\;\dot\rho=-i\bigl[J_{\rm eff}\,S_A^zS_B^z,\rho\bigr],\qquad J_{\rm eff}=-2g^2\sum_m\frac{v_{1m}v_{Nm}}{w_m},\qquad \Neg(t)=\tfrac12\bigl|\sin(J_{\rm eff}t/2)\bigr|\;}
+\boxed{\;J_{\rm eff}\equiv-2g^2\sum_{m\ne k}\frac{\bra kS_1^z\ket m\bra mS_N^z\ket k}{E_m-E_k},\qquad
+\begin{aligned}\dot\rho&=-i\bigl[J_{\rm eff}\,S_A^zS_B^z,\rho\bigr],\quad U=e^{-iJ_{\rm eff}t\,S_A^zS_B^z}\\ \rho(t)&=U\rho(0)U^\dagger,\quad \Neg=\tfrac12\bigl|\sin(J_{\rm eff}t/2)\bigr|\end{aligned}\;}
 \]
-\begin{itemize}\setlength\itemsep{3pt}
-\item \textbf{Markovian in the strictest sense:} constant coefficients, all rates zero.
-\item \textbf{What is dropped is bounded.} The error in $\Neg$ is of order $(g/w)^2$ and does not grow.
-\item \textbf{The dropped rates are not small.} They oscillate, with both signs, and average to zero.
+\begin{itemize}\setlength\itemsep{2pt}
+\item \textbf{Meaning of $J_{\rm eff}$.} The probes shift the bulk level to $E_a$, with $a=00,01,10,11$. To second order in $g$, $J_{\rm eff}=E_{00}+E_{11}-E_{01}-E_{10}$. There is no noise, so this is Markovian only trivially.
+\item \textbf{This is an approximation.} The rates are not small at each instant, but they change sign and their integral stays of order $(g/w)^2$. The true probes remain slightly mixed.
 \end{itemize}
-{\footnotesize Derivation and error bound: slide~\ref{a:jeff}.\par}
+Derivation and error bound: slide~\ref{a:jeff}.\par
 \end{frame}
 
 \begin{frame}{2. The constant equation follows the long-time negativity}
@@ -218,80 +223,114 @@ first excited state, $\Delta=-\tfrac12$ & $6,8,10,12,14$ & $1714$--$2965$ & $0.0
 \end{itemize}
 \end{frame}
 
-\begin{frame}{3. An excited state with strong noise and a weak response}
-\label{m:state}
+\begin{frame}{3. second example}
+\label{m:example}
 \small
-\textbf{The state:} first excited level with $M=0$, at $\Delta=-\tfrac12$. It has close levels above \emph{and} below.
+\textbf{Goal.} Find a case where the bulk returns information while the entanglement appears and grows. There, no equation with $\gamma_k\ge0$ can reproduce the probe state, while two cumulants still work.
+\medskip
+
+\textbf{The system} is the same as before: two probes in $\ket{++}$ and a bulk chain of $N$ spins, coupled at the ends.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\scriptsize]
+\foreach \x in {1,...,8} {\fill[accent] (\x,0) circle (.12);}
+\foreach \x in {1,...,7} {\draw[accent,line width=.8pt] (\x+.12,0)--(\x+.88,0);}
+\fill[brick] (-.3,0) circle (.15) (9.3,0) circle (.15);
+\draw[brick,densely dashed,line width=.9pt] (-.15,0)--node[above]{$g$}(.88,0) (8.12,0)--node[above]{$g$}(9.15,0);
+\node[below=3pt] at (-.3,0) {probe $A$}; \node[below=3pt] at (9.3,0) {probe $B$};
+\node[below=3pt] at (4.5,0) {bulk: XXZ chain, $\Delta=-\tfrac12$, here $N=8$};
+\end{tikzpicture}
+\end{center}
+\textbf{What is new is the initial bulk state:} the first excited level $\ket k$ of the chain with total $S^z=0$, instead of its ground state. All other bulk levels are kept in the calculation.
+\medskip
+
+\textbf{What we compare}, for $N=6$ to $16$ and $g=0.1$:
+\begin{enumerate}\setlength\itemsep{1pt}
+\item the \textcolor{exactc}{exact} evolution of the probes,
+\item the \textcolor{cumc}{second-order cumulant expansion},
+\item a \textcolor{posc}{Markovian equation}: time-dependent rates $\tilde\gamma_k(t)\ge0$, chosen to entangle as much as possible.
+\end{enumerate}
+\end{frame}
+
+\begin{frame}{3. Why this state: strong noise, weak response}
+\label{m:state}
+\footnotesize
+The $N=8$ bulk has 70 levels with $S^z=0$. The probes disturb $\ket k$ by \textbf{virtual transitions} to other levels $\ket m$, with amplitude $v_{1m}=\bra mS_1^z\ket k$ and gap $w_m=E_m-E_k$. \textbf{Three of them carry $95\%$ of the noise.}
 \begin{columns}[c]
-\begin{column}{.33\linewidth}
+\begin{column}{.36\linewidth}
 \centering
 \begin{tikzpicture}[x=1cm,y=1cm,font=\scriptsize]
-\draw[line width=1pt] (0,0)--(1.7,0); \node[right] at (1.7,0) {ground state};
-\draw[line width=1.6pt,exactc] (0,1.15)--(1.7,1.15); \node[right,text=exactc] at (1.7,1.15) {\textbf{our state}};
-\draw[line width=1pt] (0,2.2)--(1.7,2.2);
-\draw[line width=1pt] (0,3.15)--(1.7,3.15);
-\draw[-{Latex},brick,line width=.9pt] (.45,1.15)--(.45,.05); \node[left,text=brick] at (.45,.55) {$-0.241$};
-\draw[-{Latex},accent,line width=.9pt] (.75,1.15)--(.75,2.15); \node[left,text=accent] at (.72,1.7) {$+0.225$};
-\draw[-{Latex},accent,line width=.9pt] (1.3,1.15)--(1.3,3.1); \node[right,text=accent] at (1.3,2.65) {$+0.426$};
+\draw[line width=1.2pt] (0,0.000)--(1.7,0.000);
+\draw[line width=1.2pt] (0,2.093)--(1.7,2.093);
+\draw[muted!45,line width=.6pt] (0,2.243)--(1.7,2.243);
+\draw[line width=1.2pt] (0,2.998)--(1.7,2.998);
+\draw[muted!45,line width=.6pt] (0,3.527)--(1.7,3.527);
+\draw[muted,line width=.6pt] (0,3.593)--(1.7,3.593);
+\draw[line width=1.8pt,exactc] (0,1.083)--(1.7,1.083); \node[right,text=exactc] at (1.7,1.083) {\textbf{initial level $\ket k$}};
+\node[right] at (1.7,0) {ground state};
+\draw[-{Latex},brick,line width=.9pt] (.45,1.083)--(.45,.04); \node[left,text=brick] at (.42,.5) {$-0.241$};
+\draw[-{Latex},accent,line width=.9pt] (.75,1.083)--(.75,2.063); \node[left,text=accent] at (.72,1.62) {$+0.225$};
+\draw[-{Latex},accent,line width=.9pt] (1.3,1.083)--(1.3,2.968); \node[right,text=accent] at (1.7,2.998) {$+0.425$};
+\node[text=muted] at (.85,3.85) {$\vdots$}; \node[right,text=muted] at (1.7,3.8) {61 more levels};
 \end{tikzpicture}\\
-{\scriptsize $N=8$, gaps in units of $J$}
+{\scriptsize gaps in units of $J$; gray: weak or no coupling}
 \end{column}
-\begin{column}{.63\linewidth}
-\footnotesize
-\setlength{\tabcolsep}{4pt}\begin{tabular}{@{}lccc@{}}
+\begin{column}{.61\linewidth}
+\setlength{\tabcolsep}{4pt}\begin{tabular}{@{}lcccc@{}}
 \toprule
-$N=8$: level at $w_m$ & $-0.241$ & $+0.225$ & $+0.426$\\
+Level at $w_m=$ & $-0.241$ & $+0.225$ & $+0.425$ & all others\\
 \midrule
-share of the noise, $\propto v_{1m}^2/w_m^2$ & $29\%$ & $57\%$ & $10\%$\\
-part of $J_{\rm eff}/g^2$, $\;-2v_{1m}v_{Nm}/w_m$ & \textcolor{brick}{$-0.34$} & $+0.63$ & $-0.20$\\
+share of the noise & $29\%$ & $57\%$ & $10\%$ & $5\%$\\
+part of $J_{\rm eff}/g^2$ & \textcolor{brick}{$-0.34$} & $+0.63$ & \textcolor{brick}{$-0.20$} & $+0.07$\\
 \bottomrule
 \end{tabular}
 \begin{itemize}\setlength\itemsep{3pt}
-\item \textbf{Noise adds up:} it depends on $w_m^2$, so levels above and below both increase it.
-\item \textbf{Response cancels:} it depends on the sign of $w_m$. In total $J_{\rm eff}=0.16\,g^2$.
+\item \textbf{Noise adds up.} Each level gives $v_{1m}^2/w_m^2>0$, whether it lies above or below.
+\item \textbf{Response cancels.} Each level gives $-2v_{1m}v_{Nm}/w_m$, with either sign. The sum is only $J_{\rm eff}=0.16\,g^2$.
 \end{itemize}
 \end{column}
 \end{columns}
 \smallskip
-A ground state has no levels below, so it lacks this cancellation. Here \textbf{the records win at first}, and the probes can become entangled only when the bulk gives those records back.
-\smallskip
-
-{\footnotesize Both neighbours are at $|w|\simeq0.23$, so they return together, after $\tret\simeq2\pi/0.23\simeq27/J$. The same structure holds for $N=6$ to $16$. The state is equivalent to the second-highest $M=0$ level at $\Delta=+\tfrac12$ (rotate every other spin by $\pi$ about $z$ and change the sign of $H_E$).\par}
+\textbf{Why excited?} The level below adds noise but reduces the response. A ground state has no level below.\\[3pt]
+\textbf{What we expect.} First the noise hides the weak Ising signal: no entanglement. The two nearest gaps are almost equal, $|w|\simeq0.23$, so their noise fades together and is almost gone at $\tret\simeq2\pi/0.23\simeq27/J$. Entanglement can appear while it fades.
 \end{frame}
 
-\begin{frame}{3. $N=8$: entanglement is born while the rate is negative}
+\begin{frame}{3. $N=8$: entanglement grows while the bulk returns its record}
 \label{m:n8}
 \begin{columns}[c]
-\begin{column}{.56\linewidth}
+\begin{column}{.54\linewidth}
 \centering
-{\scriptsize\thick\ exact\qquad\dash{cumc}\ two cumulants}\\[1pt]
+{\scriptsize\thick\ exact\quad\dash{cumc}\ two cumulants}\\[1pt]
 \begin{tikzpicture}
-\begin{groupplot}[small,width=.84\linewidth,height=1.42cm,xmin=0,xmax=40,group style={group size=1 by 3,vertical sep=.42cm,xticklabels at=edge bottom},ylabel style={yshift=-3pt}]
+\begin{groupplot}[small,width=.82\linewidth,height=1.05cm,xmin=0,xmax=40,group style={group size=1 by 4,vertical sep=.3cm,xticklabels at=edge bottom},ylabel style={yshift=-3pt}]
 \nextgroupplot[ymin=.8,ymax=1.02,ytick={.85,1},ylabel={$s$}]
-\draw[muted,densely dotted] (axis cs:13.55,0)--(axis cs:13.55,2) (axis cs:27.1,0)--(axis cs:27.1,2);
+\draw[muted,densely dotted] (axis cs:13.55,\pgfkeysvalueof{/pgfplots/ymin})--(axis cs:13.55,\pgfkeysvalueof{/pgfplots/ymax}) (axis cs:27.1,\pgfkeysvalueof{/pgfplots/ymin})--(axis cs:27.1,\pgfkeysvalueof{/pgfplots/ymax});
 \addplot[ex] table[x=t,y=s]{data/win_N8_g10.dat};\addplot[cu] table[x=t,y=scum]{data/win_N8_g10.dat};
 \nextgroupplot[ymin=-.028,ymax=.028,ytick={-.02,0,.02},ylabel={$\gamma_-/J$}]
 \fill[brick!12] (axis cs:13.55,-.03) rectangle (axis cs:27.1,0);
 \draw[muted] (axis cs:0,0)--(axis cs:40,0);
-\draw[muted,densely dotted] (axis cs:13.55,-1)--(axis cs:13.55,1) (axis cs:27.1,-1)--(axis cs:27.1,1);
+\draw[muted,densely dotted] (axis cs:13.55,\pgfkeysvalueof{/pgfplots/ymin})--(axis cs:13.55,\pgfkeysvalueof{/pgfplots/ymax}) (axis cs:27.1,\pgfkeysvalueof{/pgfplots/ymin})--(axis cs:27.1,\pgfkeysvalueof{/pgfplots/ymax});
 \addplot[ex] table[x=t,y=gm]{data/win_N8_g10.dat};\addplot[cu] table[x=t,y=gmcum]{data/win_N8_g10.dat};
+\nextgroupplot[ymin=0,ymax=.031,ytick={0,.01,.02,.03},ylabel={$D$, thr.}]
+\draw[muted,densely dotted] (axis cs:13.55,\pgfkeysvalueof{/pgfplots/ymin})--(axis cs:13.55,\pgfkeysvalueof{/pgfplots/ymax}) (axis cs:27.1,\pgfkeysvalueof{/pgfplots/ymin})--(axis cs:27.1,\pgfkeysvalueof{/pgfplots/ymax});
+\addplot[accent,line width=1.1pt] table[x=t,y expr={\thisrow{absz}*abs(sin(deg(\thisrow{phi}/2)))}]{data/win_N8_g10.dat};\addplot[brick,densely dashed,line width=1.1pt] table[x=t,y expr={0.5*sqrt(max(0,(1-\thisrow{s})*(1-\thisrow{r})))}]{data/win_N8_g10.dat};
 \nextgroupplot[ymin=0,ymax=.0125,ytick={0,.005,.01},ylabel={$\Neg$},xlabel={$Jt$},xlabel style={yshift=4pt}]
-\draw[muted,densely dotted] (axis cs:13.55,-1)--(axis cs:13.55,1) (axis cs:27.1,-1)--(axis cs:27.1,1);
+\draw[muted,densely dotted] (axis cs:13.55,\pgfkeysvalueof{/pgfplots/ymin})--(axis cs:13.55,\pgfkeysvalueof{/pgfplots/ymax}) (axis cs:27.1,\pgfkeysvalueof{/pgfplots/ymin})--(axis cs:27.1,\pgfkeysvalueof{/pgfplots/ymax});
 \addplot[ex] table[x=t,y=exact]{data/win_N8_g10.dat};\addplot[cu] table[x=t,y=cum]{data/win_N8_g10.dat};
 \end{groupplot}
-\end{tikzpicture}
+\end{tikzpicture}\\
+{\scriptsize third panel: \solid{accent}\ signal $D$\quad\dash{brick}\ threshold $\sqrt{\ell_{00}\ell_{01}}$}
 \end{column}
-\begin{column}{.41\linewidth}
+\begin{column}{.42\linewidth}
 \footnotesize
-$\Delta=-\tfrac12$, $g=0.1$, first excited state.
-\begin{enumerate}\setlength\itemsep{5pt}
-\item \textbf{The bulk takes a record.} $s$ falls to $0.837$ at $Jt=13.6$. No entanglement yet.
-\item \textbf{The bulk gives it back.} $s$ returns to $0.993$ at $J\tret=27.1$. This forces $\gamma_-<0$ in the shaded interval.
-\item \textbf{Birth happens there.} $J\tb=14.35$ exact, $14.25$ with two cumulants. $\Neg$ is $0.0102$ at $\tret$.
-\item \textbf{A second record ends it.} When $s$ falls again, $\Neg$ returns to zero.
+\textbf{Entangled when} $D>\sqrt{\ell_{00}\ell_{01}}$: the signal must exceed what the records hide.
+\begin{enumerate}\setlength\itemsep{3pt}
+\item \textbf{Record taken,} $\gamma_->0$. $s$ falls to $0.837$ and the signal is hidden.
+\item \textbf{Birth} at $Jt=14.35$ ($14.25$ with two cumulants). $\ell_{00}$ has just been returned ($\gamma_+<0$), and the signal crosses the threshold.
+\item \textbf{Growth,} $\gamma_-<0$. The large record $\ell_{01}$ is erased. $\Neg$ peaks at $0.0106$, just after the return.
+\item \textbf{Death,} $\gamma_->0$ again. The signal barely changes, but a new record hides it at $Jt\simeq35$.
 \end{enumerate}
-\medskip
-\textbf{Two cumulants follow all three curves}, including the negative rate.
+\smallskip
+\textbf{The sign of a rate is not a measure of entanglement.} It only tells whether a record grows or shrinks.
 \end{column}
 \end{columns}
 \end{frame}
@@ -336,10 +375,50 @@ $-\!\int\gamma_-\,dt$ over the return & $0.152$ & $0.170$ & $0.183$ & $0.192$ & 
 \textbf{The total negative weight is fixed by the return of $s$}, $\int\gamma_-dt=-\ln(s_{\rm return}/s_{\rm dip})$. It does not fade with size; it grows slightly. The rate itself gets weaker, because the return takes longer.
 \end{frame}
 
+\begin{frame}{3. The Markovian equation that we compare with}
+\label{m:comp}
+\footnotesize\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}%
+We keep the form of the exact equation, but allow only non-negative, \textbf{time-dependent} rates:
+\[
+\boxed{\;\dot\rho=-i\bigl[\dot\Phi(t)\,S_A^zS_B^z,\rho\bigr]+\sum_{k=\pm}\tilde\gamma_k(t)\Bigl(G_k\rho G_k-\tfrac12\{G_k^2,\rho\}\Bigr),\qquad \tilde\gamma_\pm(t)\ge0,\quad\tilde\gamma_0=0\;}
+\]
+\begin{columns}[c]
+\begin{column}{.5\linewidth}
+\begin{itemize}\setlength\itemsep{2pt}
+\item \textbf{Ising phase} $\Phi(t)$: the exact one.
+\item \textbf{Jump operators:} $G_\pm=(S_A^z\pm S_B^z)/\sqrt2$.
+\item \textbf{Rates:} the exact rate while the coherence reaches new minima, zero otherwise:
+\[
+\tilde\gamma_-(t)=\begin{cases}\gamma_-(t)&\text{if }s(t)=\min_{t'\le t}s(t')\\0&\text{otherwise}\end{cases}
+\]
+Same rule for $\tilde\gamma_+$ with $r$.
+\end{itemize}
+\end{column}
+\begin{column}{.47\linewidth}
+\centering
+{\scriptsize $N=8$, $g=0.1$:\quad\thick\ exact\quad\solid{posc}\ comparison}\\[1pt]
+\begin{tikzpicture}
+\begin{groupplot}[small,width=.8\linewidth,height=1.1cm,xmin=0,xmax=40,group style={group size=1 by 2,vertical sep=.3cm,xticklabels at=edge bottom},ylabel style={yshift=-3pt}]
+\nextgroupplot[ymin=-.028,ymax=.028,ytick={-.02,0,.02},ylabel={rate$/J$}]
+\draw[muted] (axis cs:0,0)--(axis cs:40,0);
+\addplot[ex] table[x=t,y=gm]{data/win_N8_g10.dat};
+\addplot[po,restrict x to domain=0:13.5] table[x=t,y=gm]{data/win_N8_g10.dat};\addplot[po] coordinates {(13.5,0)(40,0)};
+\nextgroupplot[ymin=.8,ymax=1.02,ytick={.85,1},ylabel={$s$},xlabel={$Jt$},xlabel style={yshift=4pt}]
+\addplot[ex] table[x=t,y=s]{data/win_N8_g10.dat};
+\addplot[po,restrict x to domain=0:13.6] table[x=t,y=s]{data/win_N8_g10.dat};\addplot[po] coordinates {(13.6,.8375)(40,.8375)};
+\end{groupplot}
+\end{tikzpicture}
+\end{column}
+\end{columns}
+\smallskip
+\textbf{Its solution:} $\tilde s=\min_{t'\le t}s(t')$, $\;\tilde r=\min_{t'\le t}r(t')$, $\;|\tilde z|=(\tilde r\tilde s)^{1/4}$. Records are \textbf{never returned}.\\[2pt]
+\textbf{Why this one?} Among all equations with $\gamma_k(t)\ge0$, the exact $\Phi(t)$, and $r,s$ never above the exact ones, it gives the \textbf{largest $\Neg$ at every time} (slide~\ref{a:best}). This includes constant rates.
+\end{frame}
+
 \begin{frame}{3. Without negative rates the entanglement is lost}
 \label{m:sizes}
 \centering
-{\scriptsize\thick\ exact\quad\dash{cumc}\ two cumulants\quad\solid{posc}\ best equation with $\gamma_k\ge0$\quad\dott{muted}\ constant $J_{\rm eff}$, no noise}\\[1pt]
+{\scriptsize\thick\ exact\quad\dash{cumc}\ two cumulants\quad\solid{posc}\ Markovian comparison, $\tilde\gamma_k(t)\ge0$\quad\dott{muted}\ constant $J_{\rm eff}$, no noise}\\[1pt]
 \begin{tikzpicture}
 \begin{groupplot}[small,width=.4\linewidth,height=1.42cm,xmin=0,ymin=0,ymax=.0155,ytick={0,.005,.01,.015},ylabel={$\Neg$},ylabel style={yshift=-3pt},xlabel={$Jt$},xlabel style={yshift=4pt},
  group style={group size=2 by 2,horizontal sep=1.35cm,vertical sep=.9cm,xlabels at=edge bottom}]
@@ -362,7 +441,7 @@ $-\!\int\gamma_-\,dt$ over the return & $0.152$ & $0.170$ & $0.183$ & $0.192$ & 
 \end{groupplot}
 \end{tikzpicture}
 \par\smallskip\raggedright\footnotesize
-\textbf{Best equation with $\gamma_k\ge0$:} it has the exact Ising phase $\Phi(t)$ and reproduces the dips of $r$ and $s$. Among all such equations, the green curve is the largest possible $\Neg$ (slide~\ref{a:best}).
+\textbf{Green:} the equation of slide~\ref{m:comp}, with the exact $\Phi(t)$, the exact dips of $r$ and $s$, and time-dependent rates $\tilde\gamma_\pm(t)\ge0$. No other equation of this kind gives a larger $\Neg$.
 \begin{itemize}\setlength\itemsep{1pt}
 \item \textbf{$N\ge8$: no entanglement at all in this window,} while the exact $\Neg$ grows to $0.010$. For $N=6$ it gives less than a tenth.
 \item \textbf{Constant $J_{\rm eff}$} fails differently: it predicts entanglement from $t=0$, long before the birth.
@@ -399,102 +478,9 @@ Take the exact rates and set the negative parts to zero. The records stay for go
 the noise first blocks the entanglement and then steps aside. Only a rate that changes sign can do that.
 \medskip
 
-\textbf{Is there a compromise in between?} Tuning the noise cannot rescue it either. The next slide shows why.
+\textbf{Is there a compromise in between?} No: a correct birth time limits the later $\Neg$ (slide~\ref{m:bound}).
 \end{column}
 \end{columns}
-\end{frame}
-
-\begin{frame}{3. A correct birth time limits the entanglement that follows}
-\label{m:bound}
-\small
-Take \emph{any} rates $\gamma_\pm,\gamma_3\ge0$, with the exact phase $\Phi(t)$. If the probes are not entangled before $\tb$, then afterwards
-\[
-\boxed{\;\Neg(t)\le\tfrac12\Bigl[\,|\sin\tfrac{\Phi(t)}2|-\max_{t'\le\tb}|\sin\tfrac{\Phi(t')}2|\,\Bigr]_+\;}
-\]
-\textbf{Idea.} Before $\tb$ the records must hide the signal: $\ell_{00}\ell_{01}\ge D^2$. With $\gamma_k\ge0$ those records can never shrink, so they still hide that much signal later. Only the \emph{increase} of the signal can count (proof: slide~\ref{a:bound}).
-\begin{center}
-\footnotesize
-\renewcommand{\arraystretch}{1.1}
-\begin{tabular}{@{}lcccccc@{}}
-\toprule
-$\Neg$ at the return $\tret$, $g=0.1$ & $N=6$ & $8$ & $10$ & $12$ & $14$ & $16$\\
-\midrule
-exact & $0.0109$ & $0.0102$ & $0.0103$ & $0.0106$ & $0.0104$ & $0.0102$\\
-two cumulants & $0.0109$ & $0.0103$ & $0.0104$ & $0.0107$ & $0.0105$ & $0.0103$\\
-\textcolor{posc}{upper bound for any $\gamma_k\ge0$} & \textcolor{posc}{$0.0089$} & \textcolor{posc}{$0.0069$} & \textcolor{posc}{$0.0051$} & \textcolor{posc}{$0$} & \textcolor{posc}{$0$} & \textcolor{posc}{$0$}\\
-\bottomrule
-\end{tabular}
-\end{center}
-\textbf{The exact negativity exceeds the bound at every size.} So birth time, Ising phase and later growth cannot all come from non-negative rates. This argument does not even use the coherence $s$.
-\end{frame}
-
-\begin{frame}{3. Two cumulants remain valid through this window}
-\label{m:valid}
-\begin{columns}[c]
-\begin{column}{.5\linewidth}
-\centering
-\begin{tikzpicture}
-\begin{axis}[small,width=.8\linewidth,height=2.0cm,xmin=0,xmax=70,ymin=0,ymax=.0075,ytick={0,.0025,.005,.0075},yticklabel style={/pgf/number format/precision=4},ylabel={error in $\Gamma$},xlabel={$Jt$},xlabel style={yshift=4pt},title={error up to time $t$, $g=0.1$},
- legend style={font=\tiny,draw=none,fill=none,at={(.98,.02)},anchor=south east,legend columns=2,row sep=-3pt}]
-\addplot[accent] table[x=t,y=errG]{data/win_N6_g10.dat};\addlegendentry{$N=6$}
-\addplot[cumc] table[x=t,y=errG]{data/win_N8_g10.dat};\addlegendentry{$N=8$}
-\addplot[posc] table[x=t,y=errG]{data/win_N12_g10.dat};\addlegendentry{$N=12$}
-\addplot[exactc] table[x=t,y=errG]{data/win_N16_g10.dat};\addlegendentry{$N=16$}
-\end{axis}
-\end{tikzpicture}\\[2pt]
-\begin{tikzpicture}
-\begin{axis}[small,width=.8\linewidth,height=2.0cm,xmode=log,ymode=log,xmin=.045,xmax=.22,ymin=1e-5,ymax=.6,xtick={.05,.1,.15,.2},xticklabels={0.05,0.1,0.15,0.2},ytick={1e-4,1e-3,1e-2,1e-1},minor tick style={draw=none},xlabel={$g/J$},xlabel style={yshift=4pt},title={$N=12$, at the return of $s$},
- legend style={font=\tiny,draw=none,fill=none,at={(.98,.02)},anchor=south east,row sep=-3pt}]
-\addplot[posc,mark=*,mark size=1.4pt] table[x=g,y=floor]{data/scaling_N12.dat};\addlegendentry{floor of any $\gamma_k\ge0$, $\propto g^2$}
-\addplot[cumc,mark=square*,mark size=1.4pt] table[x=g,y=err]{data/scaling_N12.dat};\addlegendentry{error of two cumulants, $\propto g^4$}
-\end{axis}
-\end{tikzpicture}
-\end{column}
-\begin{column}{.47\linewidth}
-\footnotesize
-Error: largest difference in $r$, $s$ or $z$ from the exact evolution.
-\begin{itemize}\setlength\itemsep{6pt}
-\item \textbf{Small and nearly independent of size.} It stays below $0.008$ up to $Jt=70$ for $N=6$ to $16$.
-\item \textbf{Controlled by $g$.} Spin-flip symmetry removes the third cumulant, so the first neglected term is of order $g^4$ (slide~\ref{a:err}).
-\item \textbf{The memory effect is of order $g^2$.} It is the change of $s$, half of which no equation with $\gamma_k\ge0$ can follow.
-\item \textbf{So the two always separate at small $g$:}
-\[
-\frac{\text{Markovian floor}}{\text{cumulant error}}\propto\frac1{g^2}.
-\]
-At $g=0.1$ this ratio is about $17$.
-\end{itemize}
-\end{column}
-\end{columns}
-\end{frame}
-
-\begin{frame}{3. Choosing the coupling}
-\label{m:coupling}
-\small
-All values at the first return of $s$. Errors are the largest up to that time.
-\begin{center}
-\footnotesize
-\renewcommand{\arraystretch}{1.08}
-\begin{tabular}{@{}llcccccc@{}}
-\toprule
- & & & \multicolumn{2}{c}{Birth $J\tb$} & & \multicolumn{2}{c}{Error in $\Gamma$}\\
- & $g/J$ & $s$ at the dip & exact & cumulants & $\Neg$ exact\,/\,cumulants & cumulants & any $\gamma_k\ge0$\\
-\midrule
-$N=8$ & $0.05$ & $0.958$ & $14.30$ & $14.25$ & $0.0026\,/\,0.0026$ & $0.0003$ & $\ge0.020$\\
-$J\tret=27.1$ & $0.10$ & $0.837$ & $14.35$ & $14.25$ & $0.0102\,/\,0.0103$ & $0.004$ & $\ge0.078$\\
- & $0.15$ & $0.659$ & $14.40$ & $14.25$ & $0.0225\,/\,0.0230$ & $0.020$ & $\ge0.162$\\
- & $0.20$ & $0.450$ & $14.55$ & $14.30$ & $0.0391\,/\,0.0406$ & $0.053$ & $\ge0.261$\\
-\midrule
-$N=16$ & $0.05$ & $0.949$ & $42.90$ & $42.90$ & $0.0026\,/\,0.0026$ & $0.0004$ & $\ge0.024$\\
-$J\tret=51.3$ & $0.10$ & $0.809$ & $42.90$ & $42.90$ & $0.0102\,/\,0.0103$ & $0.005$ & $\ge0.092$\\
- & $0.15$ & $0.606$ & $42.90$ & $42.90$ & $0.0225\,/\,0.0230$ & $0.024$ & $\ge0.188$\\
- & $0.20$ & $0.378$ & $42.90$ & $42.95$ & $0.0390\,/\,0.0404$ & $0.062$ & $\ge0.295$\\
-\bottomrule
-\end{tabular}
-\end{center}
-\begin{itemize}\setlength\itemsep{2pt}
-\item \textbf{$g=0.1$ is a good compromise:} error in $\Gamma$ about $0.005$, and a coherence that visibly falls and returns.
-\item \textbf{Larger $g$} gives more entanglement ($\propto g^2$) and a larger floor, but the cumulant error grows as $g^4$. $\Neg$ itself is still within $4\%$ at $g=0.2$.
-\end{itemize}
 \end{frame}
 
 \begin{frame}{Which description works when?}
@@ -508,9 +494,9 @@ First excited state, $\Delta=-\tfrac12$, $g=0.1$:
 \toprule
 Time & What the probes do & Two cumulants & Rates $\gamma_k\ge0$\\
 \midrule
-until the dip of $s$ & lose coherence & \textcolor{posc}{accurate} & \textcolor{posc}{$\gamma_-\ge0$, no conflict yet}\\
+until the dip of $s$ & lose coherence & \textcolor{posc}{accurate} & \textcolor{brick}{fail already:} $\gamma_+<0$ at times\\
 dip to return, $Jt\simeq10$--$50$ & \textbf{entanglement is born and grows} & \textcolor{posc}{\textbf{accurate}, error $\propto g^4$} & \textcolor{brick}{\textbf{impossible}}\\
-$t\sim\pi/|J_{\rm eff}|$, $Jt\simeq2000$--$3000$ & $\Neg$ reaches about $\tfrac12$ & \textcolor{posc}{good}, error in $\Neg\lesssim0.05$ & \textcolor{posc}{good for $\Neg$} with constant $J_{\rm eff}$; ripples of $s$ missed\\
+$t\sim\pi/|J_{\rm eff}|$, $Jt\simeq1700$--$3000$ & $\Neg$ reaches about $\tfrac12$ & \textcolor{posc}{good}, error in $\Neg\lesssim0.05$ & \textcolor{posc}{good for $\Neg$} with constant $J_{\rm eff}$; ripples of $s$ missed\\
 $t\gtrsim J^3/g^4$ & keep turning & \textcolor{brick}{phase drifts} & \textcolor{posc}{good for $\Neg$} if $J_{\rm eff}$ is exact\\
 \bottomrule
 \end{tabular}
@@ -524,19 +510,49 @@ $t\gtrsim J^3/g^4$ & keep turning & \textcolor{brick}{phase drifts} & \textcolor
 \begin{frame}{Conclusions}
 \label{m:end}
 \small
-\begin{enumerate}\setlength\itemsep{5pt}
-\item \textbf{Large, slow entanglement needs no memory.} The Markovian equation $\dot\rho=-i[J_{\rm eff}S_A^zS_B^z,\rho]$ explains $\Neg(t)$ up to its maximum.
-\item \textbf{Its birth does.} For the first excited state at $\Delta=-\tfrac12$, $N=6$ to $16$, the exact time-local equation must have $\gamma_-<0$ while the entanglement grows.
-\item \textbf{Two cumulants describe both,} with an error of order $g^4$ during the birth.
+\textbf{What we found}
+\begin{enumerate}\setlength\itemsep{4pt}
+\item \textbf{At long times, the bulk acts as a constant Ising coupling.} The unitary equation $\dot\rho=-i[J_{\rm eff}S_A^zS_B^z,\rho]$ reproduces the slow rise of $\Neg$ to about $\tfrac12$. No noise and no memory are needed.
+\item \textbf{At short times, the bulk's memory matters.} In our excited-state example ($\Delta=-\tfrac12$, $N=6$ to $16$), the bulk first takes information from the probes and then returns it. The entanglement appears and mostly grows during this return ($\gamma_-<0$).
+\item \textbf{The second-order cumulant expansion works in both regimes.} During the birth its error is of order $g^4$ (slide~\ref{m:valid}).
 \end{enumerate}
 \medskip
-\textbf{What we may claim, and what we may not}
+\textbf{How we know that memory is needed in the example}
 \begin{itemize}\setlength\itemsep{4pt}
-\item \textcolor{posc}{\textbf{Yes:}} no equation with $\gamma_k\ge0$ reproduces the probe state $\rho_{AB}(t)$.
-\item \textcolor{posc}{\textbf{Yes:}} none with the correct Ising phase reproduces both the birth time and the later $\Neg$.
-\item \textcolor{brick}{\textbf{No:}} ``the curve $\Neg(t)$ alone proves memory''. A freely chosen phase $\Phi_{\rm fit}(t)$, without noise, can imitate any $\Neg(t)$. One must also measure $\Phi$ or $s$ (slide~\ref{a:fit}).
+\item The coherence $s$ falls and then recovers. With rates $\gamma_k(t)\ge0$ it could never recover.
+\item With $\gamma_k(t)\ge0$ and the exact Ising phase, a correct birth time gives too little entanglement afterwards (slide~\ref{m:bound}).
+\item \textcolor{brick}{\textbf{Caution:}} the curve $\Neg(t)$ alone is not enough. An equation without memory can reproduce it if its Ising phase is chosen freely. We must also know $s$ or $\Phi$ (slide~\ref{a:fit}).
 \end{itemize}
-{\footnotesize The entanglement in this window is small: $\Neg\simeq0.01$ at $g=0.1$ and $0.04$ at $g=0.2$.\par}
+\end{frame}
+
+\begin{frame}{Outlook: beyond entanglement}
+\label{m:outlook}
+\footnotesize\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}%
+Two cumulants give the full probe state $\rho_{AB}(t)$, for any initial probe state. \textbf{Entanglement is only one property we can read from it.} Within the same regime of validity:
+\medskip
+
+\textbf{Properties of the probes}
+\begin{itemize}\setlength\itemsep{1pt}
+\item \textbf{Loss and return of coherence:} when the probes become mixed, then purer again.
+\item \textbf{Information flow:} what the bulk learns about the probes, and when it gives it back.
+\item \textbf{Response to control:} how the past of the bulk changes the effect of a pulse on the probes.
+\end{itemize}
+\smallskip
+\textbf{Properties of the bulk.} The probe coherences $r,s$ and the Ising phase $\Phi$ measure the edge correlations:
+\[
+\boxed{\;
+\begin{aligned}
+\operatorname{Re}\langle S_1^z(t)S_1^z\rangle&\simeq-\tfrac1{4g^2}\,\partial_t^2\ln(rs)&&\text{noise at one end}\\
+\operatorname{Re}\langle S_1^z(t)S_N^z\rangle&\simeq-\tfrac1{4g^2}\,\partial_t^2\ln(r/s)&&\text{noise shared by both ends}\\
+\operatorname{Im}\langle S_1^z(t)S_N^z\rangle&\simeq\tfrac1{2g^2}\,\partial_t^2\Phi&&\text{response of one end to the other}
+\end{aligned}\;}
+\]
+\begin{itemize}\setlength\itemsep{1pt}
+\item \textbf{Excitations:} the gaps $E_m-E_k$ are the frequencies of these functions.
+\item \textbf{Spin transport:} the end-to-end functions tell how a spin disturbance travels through the chain.
+\end{itemize}
+\smallskip
+\textbf{Larger chains.} \emph{Birth} ($Jt\sim N$): matrix-product time evolution of the edge correlations. \emph{Long times:} no time evolution; static DMRG energies with edge fields give $J_{\rm eff}=E_{00}+E_{11}-E_{01}-E_{10}$.
 \end{frame}
 
 \appendix
@@ -547,12 +563,14 @@ $t\gtrsim J^3/g^4$ & keep turning & \textcolor{brick}{phase drifts} & \textcolor
 \item[Master equation] From the overlaps to the three rates (slides~\ref{a:tcl}--\ref{a:solve}).
 \item[Second order] The rates from two cumulants, and why they must change sign (slide~\ref{a:tcl2}).
 \item[Non-negative rates] What they allow for any equation (slide~\ref{a:cp}).
-\item[Best equation, bound] Proofs of the two entanglement limits (slides~\ref{a:best} and~\ref{a:bound}).
+\item[Comparison, bound] The two entanglement limits, with proofs (slides~\ref{a:best}--\ref{a:bound}).
 \item[Constant $J_{\rm eff}$] Derivation and error bound (slide~\ref{a:jeff}).
 \item[Negativity] The formula in $r,s,z$ (slide~\ref{a:neg}).
-\item[Cumulant error] Why it is of order $g^4$ (slide~\ref{a:err}).
+\item[Cumulant error] Its size, choice of $g$, and why it is of order $g^4$ (slides~\ref{m:valid}--\ref{a:err}).
 \item[Limits of the claim] Fitting $\Neg$ alone, and the small chain $N=4$ (slides~\ref{a:fit} and~\ref{a:n4}).
 \item[Numerics] Method, checks and full table (slide~\ref{a:num}).
+\item[Refinements] A bound without a birth time, and precise statements (slides~\ref{a:two} and~\ref{a:precise}).
+\item[Choi state] The same results as properties of the channel (slides~\ref{a:choi} and~\ref{a:choi2}).
 \end{description}
 \end{frame}
 
@@ -596,7 +614,7 @@ L_{ab}=-i(h_a-h_b)+\sum_k\gamma_k\Bigl[G_k(a)G_k(b)-\tfrac12G_k(a)^2-\tfrac12G_k
 \end{itemize}
 \textbf{For our symmetric states} we try
 \[
-G_+=\tfrac1{\sqrt2}\operatorname{diag}(1,0,0,-1),\qquad G_-=\tfrac1{\sqrt2}\operatorname{diag}(0,1,-1,0),\qquad G_3=\tfrac12\operatorname{diag}(1,-1,-1,1),
+G_+=\tfrac1{\sqrt2}\operatorname{diag}(1,0,0,-1),\qquad G_-=\tfrac1{\sqrt2}\operatorname{diag}(0,1,-1,0),\qquad G_0=\tfrac12\operatorname{diag}(1,-1,-1,1),
 \]
 that is, $(S_A^z+S_B^z)/\sqrt2$, $(S_A^z-S_B^z)/\sqrt2$ and $2S_A^zS_B^z$, in the order $00,01,10,11$.
 \end{frame}
@@ -612,7 +630,7 @@ L=\begin{pmatrix}0&L_z&L_z&L_r\\ L_z^*&0&L_s&L_z^*\\ L_z^*&L_s&0&L_z^*\\ L_r&L_z
 \begin{align*}
 K_{++}&=\tfrac12\bigl(L_{00,00}+L_{11,11}-L_{00,11}-L_{11,00}\bigr)=-L_r,\\
 K_{--}&=\tfrac12\bigl(L_{01,01}+L_{10,10}-L_{01,10}-L_{10,01}\bigr)=-L_s,\\
-K_{33}&=\tfrac14\bigl(2L_r+2L_s-4L_z-4L_z^*\bigr)=\tfrac12(L_r+L_s)-2\operatorname{Re}L_z .
+K_{00}&=\tfrac14\bigl(2L_r+2L_s-4L_z-4L_z^*\bigr)=\tfrac12(L_r+L_s)-2\operatorname{Re}L_z .
 \end{align*}
 \textbf{Off-diagonal elements} all vanish: rows $00$ and $11$ of $L$ agree on the entries $01,10$, and rows $01$ and $10$ agree on the entries $00,11$. For example $K_{+-}=\tfrac12(L_z-L_z-L_z+L_z)=0$.
 \medskip
@@ -633,18 +651,18 @@ Insert the three rates into $L_{ab}$ and integrate:
 \begin{tabular}{@{}lcccl@{}}
 \toprule
 Coherence & \multicolumn{3}{c}{$(G_k(a)-G_k(b))^2$} & Solution\\
- & $+$ & $-$ & $3$ & \\
+ & $+$ & $-$ & $0$ & \\
 \midrule
 $r$: $00,11$ & $2$ & $0$ & $0$ & $r=\exp\bigl[-\int_0^t\gamma_+\bigr]$\\
 $s$: $01,10$ & $0$ & $2$ & $0$ & $s=\exp\bigl[-\int_0^t\gamma_-\bigr]$\\
-$z$: $00,01$ & $\tfrac12$ & $\tfrac12$ & $1$ & $|z|=\exp\bigl[-\tfrac14\int_0^t(\gamma_++\gamma_-)-\tfrac12\int_0^t\gamma_3\bigr]$\\
+$z$: $00,01$ & $\tfrac12$ & $\tfrac12$ & $1$ & $|z|=\exp\bigl[-\tfrac14\int_0^t(\gamma_++\gamma_-)-\tfrac12\int_0^t\gamma_0\bigr]$\\
 \bottomrule
 \end{tabular}
 \end{center}
 Each coherence decays with $\tfrac12\sum_k\gamma_k(G_k(a)-G_k(b))^2$. Two consequences are used in the proofs:
 \begin{itemize}\setlength\itemsep{3pt}
 \item If all $\gamma_k\ge0$, then $r$, $s$ and $|z|$ never increase.
-\item If $\gamma_3\ge0$, then $|z|\le(rs)^{1/4}$, with equality for $\gamma_3=0$.
+\item If $\gamma_0\ge0$, then $|z|\le(rs)^{1/4}$, with equality for $\gamma_0=0$.
 \end{itemize}
 \textbf{Check.} The rates computed from the full $4\times4$ matrix $\Gamma$ agree with these formulas to $2\times10^{-7}$ (finite differences), and the off-diagonal elements of $K$ are below $10^{-13}$, for $N=4$ to $10$.
 \end{frame}
@@ -658,7 +676,7 @@ Two cumulants give, with $C_{jk}$ the noise and $I_{jk}$ the response of the edg
 \]
 \textbf{Differentiate:}
 \[
-\boxed{\;\gamma_\pm=g^2\bigl(\dot C_{11}\pm\dot C_{1N}\bigr),\qquad \gamma_3=-g^2\dot C_{11}+g^2\dot C_{11}=0,\qquad \dot\Phi=-g^2\dot I_{1N}\;}
+\boxed{\;\gamma_\pm=g^2\bigl(\dot C_{11}\pm\dot C_{1N}\bigr),\qquad \gamma_0=-g^2\dot C_{11}+g^2\dot C_{11}=0,\qquad \dot\Phi=-g^2\dot I_{1N}\;}
 \]
 \textbf{For an eigenstate.} Reflection symmetry gives $v_{Nm}=\sigma_mv_{1m}$ with $\sigma_m=\pm1$. Each level feeds only one channel:
 \[
@@ -693,17 +711,17 @@ A completely positive, trace-preserving step can never increase a trace distance
 \]
 \end{frame}
 
-\begin{frame}{Best equation with $\gamma_k\ge0$: the green curves}
+\begin{frame}{Why the Markovian comparison gives the largest $\Neg$}
 \label{a:best}
 \small
-\textbf{Claim.} Consider all equations with $\gamma_\pm,\gamma_3\ge0$ and the exact phase $\Phi(t)$ that reproduce the minima of the exact $r$ and $s$. The largest negativity at each time is obtained with
+\textbf{Claim.} Consider all equations with $\gamma_\pm,\gamma_0\ge0$ and the exact phase $\Phi(t)$ whose $r$ and $s$ fall at least as low as the exact ones. The largest negativity at each time is obtained with
 \[
 \tilde r(t)=\min_{t'\le t}r(t'),\qquad \tilde s(t)=\min_{t'\le t}s(t'),\qquad |\tilde z(t)|=(\tilde r\tilde s)^{1/4}.
 \]
 \textbf{Proof.}
 \begin{enumerate}\setlength\itemsep{4pt}
 \item With $\gamma_\pm\ge0$, $\tilde r$ and $\tilde s$ cannot increase. After a minimum they stay at or below it, so the curves above are the largest possible ones.
-\item With $\gamma_3\ge0$, $|\tilde z|\le(\tilde r\tilde s)^{1/4}$. The largest value needs $\gamma_3=0$.
+\item With $\gamma_0\ge0$, $|\tilde z|\le(\tilde r\tilde s)^{1/4}$. The largest value needs $\gamma_0=0$.
 \item $\Neg=\tfrac14[\sqrt{(\ell_{00}-\ell_{01})^2+4D^2}-(\ell_{00}+\ell_{01})]_+$ grows with $D$ and decreases with each record, since
 \[
 \frac{\partial\Neg}{\partial\ell_{00}}=\tfrac14\Bigl[\frac{\ell_{00}-\ell_{01}}{\sqrt{(\ell_{00}-\ell_{01})^2+4D^2}}-1\Bigr]\le0 .
@@ -713,10 +731,34 @@ So the largest $\tilde r,\tilde s,|\tilde z|$ give the largest $\Neg$. $\square$
 \textbf{How much must such an equation miss the dip} to reach the exact $\Neg(\tret)$? At $g=0.1$ its $s$ (or $r$) must be too large by $0.13$ ($N=6$), $0.15$ ($N=8$) and $0.17$ ($N=16$). Two cumulants are off by $0.005$.
 \end{frame}
 
+\begin{frame}{A correct birth time limits the entanglement that follows}
+\label{m:bound}
+\small
+Take \emph{any} rates $\gamma_\pm,\gamma_0\ge0$, with the exact phase $\Phi(t)$. If the probes are not entangled before $\tb$, then afterwards
+\[
+\boxed{\;\Neg(t)\le\tfrac12\Bigl[\,|\sin\tfrac{\Phi(t)}2|-\max_{t'\le\tb}|\sin\tfrac{\Phi(t')}2|\,\Bigr]_+\;}
+\]
+\textbf{Idea.} Before $\tb$ the records must hide the signal: $\ell_{00}\ell_{01}\ge D^2$. With $\gamma_k\ge0$ those records can never shrink, so they still hide that much signal later. Only the \emph{increase} of the signal can count (proof: slide~\ref{a:bound}).
+\begin{center}
+\footnotesize
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+$\Neg$ at the return $\tret$, $g=0.1$ & $N=6$ & $8$ & $10$ & $12$ & $14$ & $16$\\
+\midrule
+exact & $0.0109$ & $0.0102$ & $0.0103$ & $0.0106$ & $0.0104$ & $0.0102$\\
+two cumulants & $0.0109$ & $0.0103$ & $0.0104$ & $0.0107$ & $0.0105$ & $0.0103$\\
+\textcolor{posc}{upper bound for any $\gamma_k\ge0$} & \textcolor{posc}{$0.0089$} & \textcolor{posc}{$0.0070$} & \textcolor{posc}{$0.0052$} & \textcolor{posc}{$0$} & \textcolor{posc}{$0$} & \textcolor{posc}{$0$}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{The exact negativity exceeds the bound at every size.} So birth time, Ising phase and later growth cannot all come from non-negative rates. This argument does not even use the coherence $s$.
+\end{frame}
+
 \begin{frame}{Proof of the birth-time bound}
 \label{a:bound}
 \small
-\textbf{Assume} $\gamma_\pm,\gamma_3\ge0$, the exact $\Phi(t)$, and $\Neg=0$ for all $t'\le\tb$. Write $S(t)=|\sin(\Phi(t)/2)|$, so $D=|z|S$.
+\textbf{Assume} $\gamma_\pm,\gamma_0\ge0$, the exact $\Phi(t)$, and $\Neg=0$ for all $t'\le\tb$. Write $S(t)=|\sin(\Phi(t)/2)|$, so $D=|z|S$.
 \begin{enumerate}\setlength\itemsep{5pt}
 \item \textbf{Before birth the records hide the signal:} $\ell_{00}(t')\,\ell_{01}(t')\ge D(t')^2$ for $t'\le\tb$.
 \item \textbf{Records never shrink}, because $r$ and $s$ never grow. For $t>\tb$, $\;p\equiv\ell_{00}(t)\ell_{01}(t)\ge D(t')^2$.
@@ -731,7 +773,7 @@ This holds for every $t'\le\tb$. Choose the one with the largest $S(t')$:
 \[
 \Neg(t)\le\tfrac12\bigl[S(t)-\max_{t'\le\tb}S(t')\bigr]_+ .\qquad\square
 \]
-{\footnotesize \textbf{Check:} none of about $37\,000$ random equations with $\gamma_k\ge0$ and a random phase exceeds the bound. \textbf{Scope:} equations with the symmetry of the exact state, that is, the three channels $G_+,G_-,G_3$.\par}
+{\footnotesize \textbf{Check:} none of about $37\,000$ random equations with $\gamma_k\ge0$ and a random phase exceeds the bound. \textbf{Scope:} equations with the symmetry of the exact state, that is, the three channels $G_+,G_-,G_0$.\par}
 \end{frame}
 
 \begin{frame}{Constant $J_{\rm eff}$. Derivation and error bound}
@@ -780,6 +822,75 @@ The other block contains $1+r$, $1+s$ and $\operatorname{Re}z$ and is never nega
 \medskip
 
 {\footnotesize Checked against the numerical partial transpose to $3\times10^{-14}$, $N=4$ to $10$.\par}
+\end{frame}
+
+\begin{frame}{Two cumulants remain valid through this window}
+\label{m:valid}
+\begin{columns}[c]
+\begin{column}{.5\linewidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[small,width=.8\linewidth,height=2.0cm,xmin=0,xmax=70,ymin=0,ymax=.0075,ytick={0,.0025,.005,.0075},yticklabel style={/pgf/number format/precision=4},ylabel={error in $\Gamma$},xlabel={$Jt$},xlabel style={yshift=4pt},title={error up to time $t$, $g=0.1$},
+ legend style={font=\tiny,draw=none,fill=none,at={(.98,.02)},anchor=south east,legend columns=2,row sep=-3pt}]
+\addplot[accent] table[x=t,y=errG]{data/win_N6_g10.dat};\addlegendentry{$N=6$}
+\addplot[cumc] table[x=t,y=errG]{data/win_N8_g10.dat};\addlegendentry{$N=8$}
+\addplot[posc] table[x=t,y=errG]{data/win_N12_g10.dat};\addlegendentry{$N=12$}
+\addplot[exactc] table[x=t,y=errG]{data/win_N16_g10.dat};\addlegendentry{$N=16$}
+\end{axis}
+\end{tikzpicture}\\[2pt]
+\begin{tikzpicture}
+\begin{axis}[small,width=.8\linewidth,height=2.0cm,xmode=log,ymode=log,xmin=.045,xmax=.22,ymin=1e-5,ymax=.6,xtick={.05,.1,.15,.2},xticklabels={0.05,0.1,0.15,0.2},ytick={1e-4,1e-3,1e-2,1e-1},minor tick style={draw=none},xlabel={$g/J$},xlabel style={yshift=4pt},title={$N=12$, at the return of $s$},
+ legend style={font=\tiny,draw=none,fill=none,at={(.98,.02)},anchor=south east,row sep=-3pt}]
+\addplot[posc,mark=*,mark size=1.4pt] table[x=g,y=floor]{data/scaling_N12.dat};\addlegendentry{floor of any $\gamma_k\ge0$, $\propto g^2$}
+\addplot[cumc,mark=square*,mark size=1.4pt] table[x=g,y=err]{data/scaling_N12.dat};\addlegendentry{error of two cumulants, $\propto g^4$}
+\end{axis}
+\end{tikzpicture}
+\end{column}
+\begin{column}{.47\linewidth}
+\footnotesize
+Error: largest difference in $r$, $s$ or $z$ from the exact evolution.
+\begin{itemize}\setlength\itemsep{6pt}
+\item \textbf{Small and nearly independent of size.} It stays below $0.008$ up to $Jt=70$ for $N=6$ to $16$.
+\item \textbf{Controlled by $g$.} Spin-flip symmetry removes the third cumulant, so the first neglected term is of order $g^4$ (slide~\ref{a:err}).
+\item \textbf{The memory effect is of order $g^2$.} It is the change of $s$, half of which no equation with $\gamma_k\ge0$ can follow.
+\item \textbf{So the two always separate at small $g$:}
+\[
+\frac{\text{Markovian floor}}{\text{cumulant error}}\propto\frac1{g^2}.
+\]
+At $g=0.1$ this ratio is about $17$.
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Choosing the coupling}
+\label{m:coupling}
+\small
+All values at the first return of $s$. Errors are the largest up to that time.
+\begin{center}
+\footnotesize
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}llcccccc@{}}
+\toprule
+ & & & \multicolumn{2}{c}{Birth $J\tb$} & & \multicolumn{2}{c}{Error in $\Gamma$}\\
+ & $g/J$ & $s$ at the dip & exact & cumulants & $\Neg$ exact\,/\,cumulants & cumulants & any $\gamma_k\ge0$\\
+\midrule
+$N=8$ & $0.05$ & $0.958$ & $14.30$ & $14.25$ & $0.0026\,/\,0.0026$ & $0.0003$ & $\ge0.020$\\
+$J\tret=27.1$ & $0.10$ & $0.837$ & $14.35$ & $14.25$ & $0.0102\,/\,0.0103$ & $0.004$ & $\ge0.078$\\
+ & $0.15$ & $0.659$ & $14.40$ & $14.25$ & $0.0225\,/\,0.0230$ & $0.020$ & $\ge0.162$\\
+ & $0.20$ & $0.450$ & $14.55$ & $14.30$ & $0.0391\,/\,0.0406$ & $0.053$ & $\ge0.261$\\
+\midrule
+$N=16$ & $0.05$ & $0.949$ & $42.90$ & $42.90$ & $0.0026\,/\,0.0026$ & $0.0004$ & $\ge0.024$\\
+$J\tret=51.3$ & $0.10$ & $0.809$ & $42.90$ & $42.90$ & $0.0102\,/\,0.0103$ & $0.005$ & $\ge0.092$\\
+ & $0.15$ & $0.606$ & $42.90$ & $42.90$ & $0.0225\,/\,0.0230$ & $0.024$ & $\ge0.188$\\
+ & $0.20$ & $0.378$ & $42.90$ & $42.95$ & $0.0390\,/\,0.0404$ & $0.062$ & $\ge0.295$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}\setlength\itemsep{2pt}
+\item \textbf{$g=0.1$ is a good compromise:} error in $\Gamma$ about $0.005$, and a coherence that visibly falls and returns.
+\item \textbf{Larger $g$} gives more entanglement ($\propto g^2$) and a larger floor, but the cumulant error grows as $g^4$. $\Neg$ itself is still within $4\%$ at $g=0.2$.
+\end{itemize}
 \end{frame}
 
 \begin{frame}{Why the cumulant error is of order $g^4$}
@@ -845,7 +956,7 @@ Both are elements of the two-probe density matrix, so state tomography of the pr
 \begin{columns}[c]
 \begin{column}{.5\linewidth}
 \centering
-{\scriptsize\thick\ exact\quad\dash{cumc}\ two cumulants\quad\solid{posc}\ best $\gamma_k\ge0$}\\[1pt]
+{\scriptsize\thick\ exact\quad\dash{cumc}\ two cumulants\quad\solid{posc}\ Markovian comp.}\\[1pt]
 \begin{tikzpicture}
 \begin{groupplot}[small,width=.82\linewidth,height=1.75cm,xmin=0,xmax=30,group style={group size=1 by 2,vertical sep=.5cm,xticklabels at=edge bottom},ylabel style={yshift=-3pt}]
 \nextgroupplot[ymin=.85,ymax=1.02,ytick={.9,1},ylabel={$s$},title={first excited state, $\Delta=-\tfrac12$, $g=0.1$}]
@@ -885,17 +996,106 @@ $s$ at the dip & .892 & .854 & .837 & .826 & .819 & .813 & .809\\
 $s$ at $\tret$ & .982 & .994 & .993 & .992 & .992 & .992 & .992\\
 birth $J\tb$: exact & 2.45 & 11.25 & 14.35 & 18.25 & 31.35 & 37.25 & 42.90\\
 \quad two cumulants & 2.45 & 11.25 & 14.25 & 18.05 & 31.30 & 37.25 & 42.90\\
-\quad best $\gamma_k\ge0$ & 2.45 & 15.80 & 42.80 & 53.05 & 63.15 & $>70$ & $>70$\\
+\quad Markovian comparison & 2.45 & 15.80 & 42.80 & 53.05 & 63.15 & $>70$ & $>70$\\
 $\Neg(\tret)$: exact & .0091 & .0109 & .0102 & .0103 & .0106 & .0104 & .0102\\
 \quad two cumulants & .0092 & .0109 & .0103 & .0104 & .0107 & .0105 & .0103\\
-\quad best $\gamma_k\ge0$ (largest up to $\tret$) & .0039 & .0010 & 0 & 0 & 0 & 0 & 0\\
-\quad bound from the birth time & .0112 & .0089 & .0069 & .0051 & 0 & 0 & 0\\
+\quad Markovian comp.\ (largest up to $\tret$) & .0039 & .0010 & 0 & 0 & 0 & 0 & 0\\
+\quad bound from the birth time & .0112 & .0089 & .0070 & .0052 & 0 & 0 & 0\\
 error in $\Gamma$: two cumulants & .003 & .004 & .004 & .005 & .005 & .005 & .005\\
 \quad floor of any $\gamma_k\ge0$ & .045 & .070 & .078 & .083 & .087 & .089 & .092\\
 \bottomrule
 \end{tabular}
 \end{center}
 Birth is the first time with $\Neg>10^{-6}$. \textbf{Not covered:} odd $N$, where the edges are polarized and local rotations appear.
+\end{frame}
+
+\begin{frame}{Refinements: a bound between any two times}
+\label{a:two}
+\small\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}%
+\textbf{Two-time bound.} Take $\gamma_\pm,\gamma_0\ge0$ and the exact $\Phi(t)$. With $S=|\sin(\Phi/2)|$, for any $u<t$,
+\[
+\boxed{\;\Neg(t)-\Neg(u)\le\tfrac12\bigl[S(t)-S(u)\bigr]_+\;}
+\]
+\textbf{Proof.} From $u$ to $t$ the records can only grow and $|z|$ can only fall. Both lower $\Neg$, so the largest $\Neg(t)$ is found by keeping them at their values at $u$. Then only $S$ changes. Since $D=|z|S$, $|z|\le1$ and $0\le\partial\Neg/\partial D\le\tfrac12$, the bound follows. $\square$
+\medskip
+
+\textbf{Why it is better.} It needs no exact birth time. Two measured values of $\Neg$ and $\Phi$ are enough. Here $\Neg(u)=0$, $g=0.1$:
+\begin{center}
+\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+ & $N=6$ & $8$ & $10$ & $12$ & $14$ & $16$\\
+\midrule
+$Ju$ & $11.2$ & $14.2$ & $18.2$ & $28.6$ & $32.2$ & $35.6$\\
+$Jt$ & $21.4$ & $27.2$ & $33.4$ & $39.6$ & $45.4$ & $51.2$\\
+exact increase of $\Neg$ & $0.0109$ & $0.0102$ & $0.0104$ & $0.0106$ & $0.0104$ & $0.0102$\\
+\textcolor{posc}{largest increase with $\gamma_k\ge0$} & \textcolor{posc}{$0.0090$} & \textcolor{posc}{$0.0071$} & \textcolor{posc}{$0.0052$} & \textcolor{posc}{$0$} & \textcolor{posc}{$0$} & \textcolor{posc}{$0$}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{The exact increase is larger than allowed at every size.} For $N\ge12$ the signal at $t$ is not even larger than it was before the birth, so no growth at all is allowed.
+\end{frame}
+
+\begin{frame}{Refinements: precise statements behind the main slides}
+\label{a:precise}
+\small
+\begin{itemize}\setlength\itemsep{9pt}
+\item \textbf{Birth.} The quoted times are the first grid point with $\Neg>10^{-6}$. For $N=6,8,10$ the true crossings are $11.240$, $14.300$ and $18.211$ (two cumulants: $11.200$, $14.236$, $18.037$).
+\item \textbf{Peak.} For $N=8$, $s$ is largest at $Jt=27.04$ and $\Neg$ at $28.48$. The last part of the growth has $\gamma_->0$.
+\item \textbf{Before the dip} $\gamma_+$ is already negative at times: $\gamma_+=-0.0029J$ at $Jt=12$, $N=8$.
+\item \textbf{The Markovian comparison} is optimal within a class: the three channels $G_\pm,G_0$, the exact $\Phi(t)$, and $r,s$ not above the exact ones at any earlier time.
+\item \textbf{Bulk correlations from $r,s,\Phi$} are second-order formulas. With exact data their error is $O(g^2)$.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Choi state 1. The overlaps are the channel}
+\label{a:choi}
+\small
+\textbf{Schur channel.} The coupling conserves $S_A^z$ and $S_B^z$, so each coherence is multiplied by one overlap:
+\[
+\mathcal E_t[\rho]=\Gamma(t)\circ\rho,\qquad \bigl(\mathcal E_t[\rho]\bigr)_{ab}=\Gamma_{ab}(t)\,\rho_{ab},\qquad a,b\in\{00,01,10,11\}.
+\]
+\textbf{Choi state.} Give each probe a copy, $A'$ and $B'$, and act on one half of $\ket\Omega=\tfrac12\sum_a\ket a\ket a$:
+\[
+\boxed{\;\mathcal J(t)=(\mathcal E_t\otimes1)\bigl[\ket\Omega\bra\Omega\bigr]=\tfrac14\sum_{ab}\Gamma_{ab}(t)\,\ket{aa}\bra{bb}\;}
+\]
+Only the $4\times4$ block on the states $\ket{aa}$ is nonzero, and it equals $\Gamma/4$.
+\begin{itemize}\setlength\itemsep{4pt}
+\item \textbf{We already have it.} From $\ket{++}$, $\rho_{AB}(t)=\Gamma(t)/4$ is the same matrix. This one state contains the whole channel.
+\item \textbf{Two cumulants use the same information:} replace $\Gamma_{ab}$ by $\Gamma^{(2)}_{ab}=e^{\kappa^{(2)}_{ab}}$, built from the edge noise and the edge response.
+\item \textbf{The result is always a physical channel.} $\Gamma^{(2)}$ consists of phases times the exponential of a positive noise matrix, so $\Gamma^{(2)}\ge0$, with unit diagonal.
+\end{itemize}
+{\footnotesize Valid if the probes and the bulk start uncorrelated.\par}
+\end{frame}
+
+\begin{frame}{Choi state 2. Records, entanglement and memory}
+\label{a:choi2}
+\footnotesize\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}%
+\textbf{Records are weights of noise operators.} For our symmetric states, two eigenvectors of $\Gamma/4$ do not depend on time:
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Eigenvector & Weight & Kraus operator proportional to\\
+\midrule
+$(\ket{00}-\ket{11})/\sqrt2$ & $\ell_{00}/2$ & $S_A^z+S_B^z$\\
+$(\ket{01}-\ket{10})/\sqrt2$ & $\ell_{01}/2$ & $S_A^z-S_B^z$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Entanglement belongs to the channel.} The step $\ket a\to\ket{aa}$ is local on each probe, so
+\[
+\Neg_{AA'|BB'}\bigl[\mathcal J(t)\bigr]=\Neg(t).
+\]
+If $\Neg=0$, $\mathcal J$ is separable (its block is effectively two qubits). Then the channel cannot entangle \emph{any} product state.
+\begin{center}
+\fbox{\parbox{.84\linewidth}{\centering\textbf{Before $\tb$, no unentangled initial state of the probes becomes entangled.}\\ The birth time is a property of the dynamics, not of $\ket{++}$.}}
+\end{center}
+\textbf{Memory is seen in the steps.} The map from $0$ to $t$ always has $\mathcal J\ge0$. The step from $t_1$ to $t_2$ has the block $\tfrac14\Gamma_{ab}(t_2)/\Gamma_{ab}(t_1)$. If $s$ grows, one of its eigenvalues is
+\[
+\tfrac14\Bigl[1-\frac{s(t_2)}{s(t_1)}\Bigr]<0 .
+\]
+That step is not a physical channel. For $t_2\to t_1$ this is $\gamma_-<0$.
 \end{frame}
 
 \end{document}
