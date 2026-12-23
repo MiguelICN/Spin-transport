@@ -555,6 +555,102 @@ Two cumulants give the full probe state $\rho_{AB}(t)$, for any initial probe st
 \textbf{Larger chains.} \emph{Birth} ($Jt\sim N$): matrix-product time evolution of the edge correlations. \emph{Long times:} no time evolution; static DMRG energies with edge fields give $J_{\rm eff}=E_{00}+E_{11}-E_{01}-E_{10}$.
 \end{frame}
 
+\begin{frame}{4. Final example: a poorly isolated initial state}
+\label{m:iso}
+\small
+\textbf{Goal.} See how the cumulant expansion stops working, and why. We keep $N=8$ (70 levels), $g=0.1$ and the ground state as initial state. \textbf{We only increase $\Delta$.}
+\begin{columns}[c]
+\begin{column}{.38\linewidth}
+\centering
+\begin{tikzpicture}[x=.92cm,y=1cm,font=\scriptsize]
+\draw[line width=1.6pt,exactc] (0,0)--(1.3,0); \draw[line width=1.2pt] (0,1.55)--(1.3,1.55);
+\draw[{Latex}-{Latex},accent] (.65,.06)--node[right]{$w$}(.65,1.49);
+\node at (.65,-.4) {$\Delta=1$: isolated};
+\draw[line width=1.6pt,exactc] (2.9,0)--(4.2,0); \draw[line width=1.2pt] (2.9,.34)--(4.2,.34);
+\draw[accent] (4.3,0)--(4.4,0)--(4.4,.34)--(4.3,.34); \node[right,text=accent] at (4.4,.17) {$w$};
+\node at (3.55,-.4) {$\Delta=4$: doublet};
+\node[text=muted] at (3.55,.8) {$\uparrow\downarrow\uparrow\downarrow\cdots\;\pm\;\downarrow\uparrow\downarrow\uparrow\cdots$};
+\end{tikzpicture}
+\end{column}
+\begin{column}{.6\linewidth}
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+$\Delta$ & $1$ & $2$ & $3$ & $4$\\
+\midrule
+gap $w/J$ to nearest coupled level & $0.39$ & $0.27$ & $0.15$ & $0.08$\\
+matrix element $|v|$ & $0.28$ & $0.35$ & $0.41$ & $0.44$\\
+$x=2g|v|/w$ & $0.14$ & $0.26$ & $0.54$ & $1.04$\\
+\bottomrule
+\end{tabular}
+\end{column}
+\end{columns}
+\medskip
+\begin{itemize}\setlength\itemsep{4pt}
+\item \textbf{Large $\Delta$ favours N\'eel order.} There are two such orders, up--down and down--up. The ground state and its partner are their sum and difference, so their gap closes.
+\item \textbf{Matrix element} $v=\bra mS_1^z\ket k$ (not a velocity): how strongly the edge spin connects the initial level $\ket k$ to its partner $\ket m$. It is large here, because $S_1^z$ has opposite sign in the two orders.
+\item \textbf{Isolation is a comparison:} $x$ sets the disturbance $g|v|$ against the gap $w$.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{4. The expansion fails when the gap no longer protects the state}
+\label{m:isoplot}
+\centering
+{\scriptsize\thick\ exact\quad\dash{cumc}\ two cumulants\quad\dott{posc}\ only the two nearest levels, solved exactly}\\[1pt]
+\begin{tikzpicture}
+\begin{groupplot}[small,width=.26\linewidth,height=1.45cm,xmin=0,xmax=120,ylabel style={yshift=-3pt},xlabel style={yshift=4pt},group style={group size=3 by 2,horizontal sep=.85cm,vertical sep=.35cm,xticklabels at=edge bottom}]
+\nextgroupplot[ymin=-.2,ymax=1.08,ytick={0,.5,1},ylabel={$s$},title={$\Delta=1$, $x=0.14$}]
+\draw[muted!60] (axis cs:0,0)--(axis cs:120,0);
+\addplot[ex] table[x=t,y=s]{data/iso_N8_D10.dat};\addplot[cu] table[x=t,y=s2]{data/iso_N8_D10.dat};
+\addplot[posc,densely dotted,line width=1pt] table[x=t,y=stl]{data/iso_N8_D10.dat};
+\nextgroupplot[ymin=-.2,ymax=1.08,ytick={0,.5,1},title={$\Delta=3$, $x=0.54$}]
+\draw[muted!60] (axis cs:0,0)--(axis cs:120,0);
+\addplot[ex] table[x=t,y=s]{data/iso_N8_D30.dat};\addplot[cu] table[x=t,y=s2]{data/iso_N8_D30.dat};
+\addplot[posc,densely dotted,line width=1pt] table[x=t,y=stl]{data/iso_N8_D30.dat};
+\nextgroupplot[ymin=-.2,ymax=1.08,ytick={0,.5,1},title={$\Delta=4$, $x=1.04$}]
+\draw[muted!60] (axis cs:0,0)--(axis cs:120,0);
+\addplot[ex] table[x=t,y=s]{data/iso_N8_D40.dat};\addplot[cu] table[x=t,y=s2]{data/iso_N8_D40.dat};
+\addplot[posc,densely dotted,line width=1pt] table[x=t,y=stl]{data/iso_N8_D40.dat};
+\nextgroupplot[ymin=0,ymax=.55,ytick={0,.25,.5},ylabel={$\Neg$},xlabel={$Jt$}]
+\addplot[ex] table[x=t,y=n]{data/iso_N8_D10.dat};\addplot[cu] table[x=t,y=n2]{data/iso_N8_D10.dat};
+\nextgroupplot[ymin=0,ymax=.55,ytick={0,.25,.5},xlabel={$Jt$}]
+\addplot[ex] table[x=t,y=n]{data/iso_N8_D30.dat};\addplot[cu] table[x=t,y=n2]{data/iso_N8_D30.dat};
+\nextgroupplot[ymin=0,ymax=.55,ytick={0,.25,.5},xlabel={$Jt$}]
+\addplot[ex] table[x=t,y=n]{data/iso_N8_D40.dat};\addplot[cu] table[x=t,y=n2]{data/iso_N8_D40.dat};
+\end{groupplot}
+\end{tikzpicture}
+\par\smallskip\raggedright\footnotesize
+\begin{itemize}\setlength\itemsep{3pt}
+\item \textbf{$\Delta=1$, isolated:} two cumulants follow the exact curves over the whole window.
+\item \textbf{$\Delta=3$:} good at first, then \textbf{out of step}. The exact $s$ returns earlier than predicted.
+\item \textbf{$\Delta=4$, almost degenerate:} the \textbf{dip has the wrong size too}. The exact $s$ becomes negative. The exponential of a real cumulant never can.
+\item \textbf{The beginning is correct at every $\Delta$.} The error needs time to build up.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{4. Why it fails: the bulk jumps back and forth}
+\label{m:isowhy}
+\footnotesize\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}%
+Near the doublet only two bulk levels matter. That problem can be solved exactly (slide~\ref{a:iso}):
+\[
+\boxed{\;s_{\rm exact}=1-\frac{2x^2}{1+x^2}\,\sin^2\!\Bigl(\tfrac{wt}2\sqrt{1+x^2}\Bigr),\qquad s_{\rm two\ cumulants}=\exp\!\Bigl[-2x^2\sin^2\tfrac{wt}2\Bigr],\qquad x=\frac{2g|v|}w\;}
+\]
+\textbf{What two cumulants keep:} one visit to the other level and back, at the \emph{unperturbed} gap $w$. Repeated visits are treated as independent.
+\smallskip
+
+\textbf{What they miss:} the probes keep acting during a visit. For $x\ll1$ visits are rare and this is harmless. For $x\sim1$ the bulk really moves between the two levels.
+\smallskip
+
+\textbf{Two failures, in this order}
+\begin{enumerate}\setlength\itemsep{2pt}
+\item \textbf{Wrong frequency.} The gap grows from $w$ to $w\sqrt{1+x^2}$. The error builds up over a time $\sim2/(wx^2)$. It exceeds $0.05$ in $\Gamma$ at $Jt=98$, $23$, $11$ for $\Delta=2,3,4$, and never up to $120$ for $\Delta=1$.
+\item \textbf{Wrong size.} The exact dip saturates at $(1-x^2)/(1+x^2)$, the cumulant one at $e^{-2x^2}$. This needs $x\sim1$.
+\end{enumerate}
+\begin{center}
+\fbox{\textbf{A small $g$ is not enough:} two cumulants need $2g|v|\ll w$, and times $t\ll2/(wx^2)$.}
+\end{center}
+\end{frame}
+
 \appendix
 
 \begin{frame}{Appendix}
@@ -570,6 +666,7 @@ Two cumulants give the full probe state $\rho_{AB}(t)$, for any initial probe st
 \item[Limits of the claim] Fitting $\Neg$ alone, and the small chain $N=4$ (slides~\ref{a:fit} and~\ref{a:n4}).
 \item[Numerics] Method, checks and full table (slide~\ref{a:num}).
 \item[Refinements] A bound without a birth time, and precise statements (slides~\ref{a:two} and~\ref{a:precise}).
+\item[Poor isolation] The two-level solution (slide~\ref{a:iso}).
 \item[Choi state] The same results as properties of the channel (slides~\ref{a:choi} and~\ref{a:choi2}).
 \end{description}
 \end{frame}
@@ -1045,6 +1142,30 @@ exact increase of $\Neg$ & $0.0109$ & $0.0102$ & $0.0104$ & $0.0106$ & $0.0104$ 
 \item \textbf{Before the dip} $\gamma_+$ is already negative at times: $\gamma_+=-0.0029J$ at $Jt=12$, $N=8$.
 \item \textbf{The Markovian comparison} is optimal within a class: the three channels $G_\pm,G_0$, the exact $\Phi(t)$, and $r,s$ not above the exact ones at any earlier time.
 \item \textbf{Bulk correlations from $r,s,\Phi$} are second-order formulas. With exact data their error is $O(g^2)$.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Poorly isolated state: the two-level solution}
+\label{a:iso}
+\footnotesize\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}%
+\textbf{Reduction.} Keep $\ket k$ and its partner $\ket m$. Reflection gives $v_N=-v_1$ here, so the edge field $\tfrac g2(\pm S_1^z\pm S_N^z)$ acts only for $01$ and $10$, with matrix elements $\pm\lambda$, $\lambda=gv_1$:
+\[
+H_{00}=H_{11}=\begin{pmatrix}0&0\\0&w\end{pmatrix},\qquad H_{01},H_{10}=\begin{pmatrix}0&\pm\lambda\\ \pm\lambda&w\end{pmatrix},\qquad \Omega=\sqrt{w^2+4\lambda^2}=w\sqrt{1+x^2}.
+\]
+\textbf{Evolution} from $\ket k$, with $c=\cos\tfrac{\Omega t}2$, $q=\sin\tfrac{\Omega t}2$: $\;\ket{\phi_{01,10}}=e^{-iwt/2}\bigl[(c+i\tfrac w\Omega q)\ket k\mp i\tfrac{2\lambda}\Omega q\ket m\bigr]$.\\[3pt]
+\textbf{Overlaps:}
+\[
+r=1,\qquad s=|c+i\tfrac w\Omega q|^2-\tfrac{4\lambda^2}{\Omega^2}q^2=1-\frac{2x^2}{1+x^2}\sin^2\tfrac{\Omega t}2,\qquad z=e^{iwt/2}\bigl(c-i\tfrac w\Omega q\bigr).
+\]
+\textbf{Two cumulants} replace $\Omega\to w$ and exponentiate: $s^{(2)}=\exp[-2x^2\sin^2(wt/2)]$. The minima differ only at order $x^6$, but $\Omega\simeq w(1+x^2/2)$ differs already at order $x^2$.\\[3pt]
+\textbf{Slow Ising coupling.} The levels of $01,10$ shift by $(w-\Omega)/2$, so
+\[
+J_{\rm eff}=\Omega-w=w\bigl(\sqrt{1+x^2}-1\bigr),\qquad\text{second order: }\tfrac12wx^2=\frac{2g^2v_1^2}w .
+\]
+As $w\to0$ the second-order value diverges, while the exact one stays at $2g|v_1|$.
+\begin{itemize}\setlength\itemsep{1pt}
+\item \textbf{Validity here:} the partner carries $76\%$ ($\Delta=1$), $95\%$ ($2$) and $\ge99\%$ ($3,4$) of the noise.
+\item \textbf{If $s$ reaches zero} ($\Delta=4$), the rate $\gamma_-=-\dot s/s$ diverges: the time-local equation breaks down too.
 \end{itemize}
 \end{frame}
 
